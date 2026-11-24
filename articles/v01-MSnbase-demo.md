@@ -403,7 +403,7 @@ data from SRM/MRM experiments.
 `mtof_tic`
 
     ## MChromatograms with 1 row and 1 column
-    ##      4f307fac1468_7860
+    ##      4f3055dc4f03_7860
     ##         <Chromatogram>
     ## [1,]       length: 931
     ## phenoData with 1 variables
@@ -588,7 +588,7 @@ metadata, and keep the 6 from the *BSA* protein.
     ## - - - Processing information - - -
     ## Data loaded: Wed May 11 18:54:39 2011 
     ## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] 
-    ## Data [logically] subsetted 3 spectra: Thu Oct 29 09:05:37 2026 
+    ## Data [logically] subsetted 3 spectra: Tue Nov 24 22:46:34 2026 
     ##  MSnbase version: 1.1.22 
     ## - - - Meta data  - - -
     ## phenoData
@@ -702,7 +702,7 @@ objects into `data.frames`.
     ##  $ scan.number.s.          : num  2949 6534 5674 4782 5839 ...
     ##  $ acquisitionNum          : num  2949 6534 5674 4782 5839 ...
     ##  $ spectrumFile            : chr  "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" ...
-    ##  $ idFile                  : chr  "4f3058d82e4a_7857" "4f3058d82e4a_7857" "4f3058d82e4a_7857" "4f3058d82e4a_7857" ...
+    ##  $ idFile                  : chr  "4f3057a7f619_7857" "4f3057a7f619_7857" "4f3057a7f619_7857" "4f3057a7f619_7857" ...
     ##  $ MS.GF.RawScore          : num  10 12 8 -5 8 7 21 -31 -31 -3 ...
     ##  $ MS.GF.DeNovoScore       : num  101 121 74 160 241 214 196 165 165 59 ...
     ##  $ MS.GF.SpecEValue        : num  4.62e-08 7.26e-08 9.34e-08 1.27e-07 1.32e-07 ...
@@ -1155,8 +1155,8 @@ full trimmed experiment to the original 1.9 Mb.
     ## - - - Processing information - - -
     ## Data loaded: Wed May 11 18:54:39 2011 
     ## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] 
-    ## Curves <= 400 set to '0': Thu Oct 29 09:05:41 2026 
-    ## Spectra cleaned: Thu Oct 29 09:05:42 2026 
+    ## Curves <= 400 set to '0': Tue Nov 24 22:46:40 2026 
+    ## Spectra cleaned: Tue Nov 24 22:46:41 2026 
     ##  MSnbase version: 1.1.22 
     ## - - - Meta data  - - -
     ## phenoData
@@ -1265,9 +1265,9 @@ data is directly inherited from the *MSnExp* instance.
     ## - - - Processing information - - -
     ## Data loaded: Wed May 11 18:54:39 2011 
     ## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] 
-    ## Curves <= 400 set to '0': Thu Oct 29 09:05:41 2026 
-    ## Spectra cleaned: Thu Oct 29 09:05:42 2026 
-    ## iTRAQ4 quantification by trapezoidation: Thu Oct 29 09:05:43 2026 
+    ## Curves <= 400 set to '0': Tue Nov 24 22:46:40 2026 
+    ## Spectra cleaned: Tue Nov 24 22:46:41 2026 
+    ## iTRAQ4 quantification by trapezoidation: Tue Nov 24 22:46:43 2026 
     ##  MSnbase version: 1.1.22
 
 \
@@ -1525,7 +1525,7 @@ data:
 [`processingData`](https://lgatto.github.io/MSnbase/reference/pSet-class.md)`(``x``)`
 
     ## - - - Processing information - - -
-    ## Data imputation using min Thu Oct 29 09:05:45 2026 
+    ## Data imputation using min Tue Nov 24 22:46:45 2026 
     ##  MSnbase version: 1.15.6
 
 \
@@ -1610,7 +1610,7 @@ figure @ref(fig:miximp)).
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ## Data imputation using mixed Thu Oct 29 09:05:46 2026 
+    ## Data imputation using mixed Tue Nov 24 22:46:46 2026 
     ##  MSnbase version: 1.15.6
 
 Please read `?MsCoreUtils::impute_matix()` for a description of the
@@ -1777,14 +1777,14 @@ defined functions with `method=function(x) { ... }`. We will use the
     ## - - - Processing information - - -
     ## Data loaded: Wed May 11 18:54:39 2011 
     ## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] 
-    ## Curves <= 400 set to '0': Thu Oct 29 09:05:41 2026 
-    ## Spectra cleaned: Thu Oct 29 09:05:42 2026 
-    ## iTRAQ4 quantification by trapezoidation: Thu Oct 29 09:05:43 2026 
-    ## Subset [55,4][54,4] Thu Oct 29 09:05:43 2026 
-    ## Removed features with more than 0 NAs: Thu Oct 29 09:05:43 2026 
-    ## Dropped featureData's levels Thu Oct 29 09:05:43 2026 
-    ## Combined 54 features into 40 using median: Thu Oct 29 09:05:46 2026 
-    ##  MSnbase version: 2.39.6
+    ## Curves <= 400 set to '0': Tue Nov 24 22:46:40 2026 
+    ## Spectra cleaned: Tue Nov 24 22:46:41 2026 
+    ## iTRAQ4 quantification by trapezoidation: Tue Nov 24 22:46:43 2026 
+    ## Subset [55,4][54,4] Tue Nov 24 22:46:43 2026 
+    ## Removed features with more than 0 NAs: Tue Nov 24 22:46:43 2026 
+    ## Dropped featureData's levels Tue Nov 24 22:46:43 2026 
+    ## Combined 54 features into 40 using median: Tue Nov 24 22:46:48 2026 
+    ##  MSnbase version: 2.41.0
 
 Of interest is also the `iPQF` spectra-to-protein summarisation method,
 which integrates peptide spectra characteristics and quantitative values
@@ -1871,12 +1871,12 @@ extracted automatically from the feature meta-data using the default
 [`processingData`](https://lgatto.github.io/MSnbase/reference/pSet-class.md)`(``siquant``)`
 
     ## - - - Processing information - - -
-    ## Data loaded: Thu Oct 29 09:05:41 2026 
-    ## Filtered 2 unidentified peptides out [Thu Oct 29 09:05:41 2026] 
-    ## Quantitation by total ion current [Thu Oct 29 09:05:47 2026] 
-    ## Combined 3 features into 3 using sum: Thu Oct 29 09:05:47 2026 
-    ## Quantification by SIn [Thu Oct 29 09:05:47 2026] 
-    ##  MSnbase version: 2.39.6
+    ## Data loaded: Tue Nov 24 22:46:39 2026 
+    ## Filtered 2 unidentified peptides out [Tue Nov 24 22:46:40 2026] 
+    ## Quantitation by total ion current [Tue Nov 24 22:46:48 2026] 
+    ## Combined 3 features into 3 using sum: Tue Nov 24 22:46:48 2026 
+    ## Quantification by SIn [Tue Nov 24 22:46:48 2026] 
+    ##  MSnbase version: 2.41.0
 
 \
 [`exprs`](https://rdrr.io/pkg/Biobase/man/exprs.html)`(``siquant``)`
@@ -2336,8 +2336,8 @@ missing values inserted appropriately.
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ## Combined [27,4] and [24,4] MSnSets Thu Oct 29 09:05:51 2026 
-    ##  MSnbase version: 2.39.6
+    ## Combined [27,4] and [24,4] MSnSets Tue Nov 24 22:46:55 2026 
+    ##  MSnbase version: 2.41.0
 
 In summary, when experiments with different samples need to be combined
 (along the columns), one needs to (1) clarify the sample names using
@@ -2523,7 +2523,7 @@ the `topN` method.
     ##  [4] BiocParallel_1.46.0  MLInterfaces_1.92.0  cluster_2.1.8.3     
     ##  [7] annotate_1.90.0      XML_3.99-0.25        AnnotationDbi_1.74.0
     ## [10] IRanges_2.46.0       pRolocdata_1.50.0    Rdisop_1.72.0       
-    ## [13] zoo_1.9-1            MSnbase_2.39.6       S4Vectors_0.50.3    
+    ## [13] zoo_1.9-1            MSnbase_2.41.0       S4Vectors_0.50.3    
     ## [16] Biobase_2.72.0       BiocGenerics_0.58.1  generics_0.1.4      
     ## [19] mzR_2.46.0           Rcpp_1.1.2           ggplot2_4.0.3       
     ## [22] BiocStyle_2.40.0    
@@ -2531,7 +2531,7 @@ the `topN` method.
     ## loaded via a namespace (and not attached):
     ##   [1] splines_4.6.1               bitops_1.1-0               
     ##   [3] filelock_1.0.3              tibble_3.3.1               
-    ##   [5] hardhat_1.4.3               preprocessCore_1.75.1      
+    ##   [5] hardhat_1.4.3               preprocessCore_1.77.0      
     ##   [7] pROC_1.19.1                 rpart_4.1.27               
     ##   [9] lifecycle_1.0.5             httr2_1.3.0                
     ##  [11] doParallel_1.0.17           globals_0.20.0             
@@ -2569,7 +2569,7 @@ the `topN` method.
     ##  [75] digest_0.6.39               timechange_0.4.0           
     ##  [77] R6_2.6.1                    colorspace_2.1-4           
     ##  [79] textshaping_1.0.5           gtools_3.9.5               
-    ##  [81] lpSolve_5.6.23              biomaRt_2.68.0             
+    ##  [81] lpSolve_5.6.23              biomaRt_2.68.6             
     ##  [83] RSQLite_3.53.3              tidyr_1.3.2                
     ##  [85] hexbin_1.28.6               data.table_1.18.6.1        
     ##  [87] recipes_1.4.0               FNN_1.1.4.1                

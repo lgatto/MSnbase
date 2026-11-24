@@ -75,7 +75,7 @@ prot
 #>   pubMedIds: pubmed:21398567 
 #> Annotation:  
 #> - - - Processing information - - -
-#>  MSnbase version: 2.39.6 
+#>  MSnbase version: 2.41.0 
 
 head(fData(prot))
 #>            accession
@@ -174,7 +174,7 @@ psms
 #>   pubMedIds: pubmed:21398567 
 #> Annotation:  
 #> - - - Processing information - - -
-#>  MSnbase version: 2.39.6 
+#>  MSnbase version: 2.41.0 
 
 head(fData(psms))
 #>       sequence PSM_ID accession unique       database database_version

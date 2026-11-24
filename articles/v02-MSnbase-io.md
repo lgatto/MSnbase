@@ -276,8 +276,8 @@ shown above and specifying that the data is comma-separated (with
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ## Quantitation data loaded: Thu Oct 29 09:06:03 2026  using readMSnSet. 
-    ##  MSnbase version: 2.39.6
+    ## Quantitation data loaded: Tue Nov 24 22:47:11 2026  using readMSnSet. 
+    ##  MSnbase version: 2.41.0
 
 #### The `MSnSet` class
 
@@ -342,7 +342,7 @@ guarantee the final object validity.
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ##  MSnbase version: 2.39.6
+    ##  MSnbase version: 2.41.0
 
 The `ecol` columns can also be queried interactively from R using the
 `getEcols` and `grepEcols` function. The former return a character with
@@ -384,7 +384,7 @@ column indices.
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ##  MSnbase version: 2.39.6
+    ##  MSnbase version: 2.41.0
 
 The `phenoData` slot can now be updated accordingly using the
 replacement functions `phenoData<-` or `pData<-` (see
@@ -420,7 +420,7 @@ for details).
     ## [8] base     
     ## 
     ## other attached packages:
-    ## [1] pRolocdata_1.50.0   MSnbase_2.39.6      S4Vectors_0.50.3   
+    ## [1] pRolocdata_1.50.0   MSnbase_2.41.0      S4Vectors_0.50.3   
     ## [4] Biobase_2.72.0      BiocGenerics_0.58.1 generics_0.1.4     
     ## [7] mzR_2.46.0          Rcpp_1.1.2          BiocStyle_2.40.0   
     ## 
@@ -433,7 +433,7 @@ for details).
     ## [11] stringr_1.6.0               ProtGenerics_1.44.0        
     ## [13] pkgconfig_2.0.3             MetaboCoreUtils_1.20.1     
     ## [15] fastmap_1.2.0               XVector_0.52.0             
-    ## [17] rmarkdown_2.32              preprocessCore_1.75.1      
+    ## [17] rmarkdown_2.32              preprocessCore_1.77.0      
     ## [19] ragg_1.5.2                  purrr_1.2.2                
     ## [21] xfun_0.62                   MultiAssayExperiment_1.38.0
     ## [23] cachem_1.1.0                jsonlite_2.0.0             

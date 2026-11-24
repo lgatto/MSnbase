@@ -642,7 +642,7 @@ Methods that process raw data, i.e. spectra should be implemented for
     ## [8] base     
     ## 
     ## other attached packages:
-    ## [1] MSnbase_2.39.6      S4Vectors_0.50.3    Biobase_2.72.0     
+    ## [1] MSnbase_2.41.0      S4Vectors_0.50.3    Biobase_2.72.0     
     ## [4] BiocGenerics_0.58.1 generics_0.1.4      mzR_2.46.0         
     ## [7] Rcpp_1.1.2          BiocStyle_2.40.0   
     ## 
@@ -655,7 +655,7 @@ Methods that process raw data, i.e. spectra should be implemented for
     ## [11] stringr_1.6.0               ProtGenerics_1.44.0        
     ## [13] pkgconfig_2.0.3             MetaboCoreUtils_1.20.1     
     ## [15] fastmap_1.2.0               XVector_0.52.0             
-    ## [17] rmarkdown_2.32              preprocessCore_1.75.1      
+    ## [17] rmarkdown_2.32              preprocessCore_1.77.0      
     ## [19] ragg_1.5.2                  purrr_1.2.2                
     ## [21] xfun_0.62                   MultiAssayExperiment_1.38.0
     ## [23] cachem_1.1.0                jsonlite_2.0.0             

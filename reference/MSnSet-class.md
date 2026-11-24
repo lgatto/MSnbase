@@ -585,7 +585,7 @@ if (require("SummarizedExperiment")) {
 #> - - - Processing information - - -
 #> Data loaded: Wed May 11 18:54:39 2011 
 #> iTRAQ4 quantification by trapezoidation: Wed Apr  1 21:41:53 2015 
-#> Subset [55,4][6,4] Thu Oct 29 09:03:44 2026 
+#> Subset [55,4][6,4] Tue Nov 24 22:44:17 2026 
 #>  MSnbase version: 1.1.22 
 
 as(msnset, "ExpressionSet")

@@ -49,7 +49,7 @@ needed for this operation.
 `                                centroided. ``=`` ``TRUE``)``)`
 
     ##    user  system elapsed 
-    ##  25.299   0.406  25.492
+    ##  43.190   0.798  43.457
 
 Next, we use the `readMSData` function to generate an on-disk
 representation of the same data by setting `mode = "onDisk"`.
@@ -60,7 +60,7 @@ representation of the same data by setting `mode = "onDisk"`.
 `                                  centroided. ``=`` ``TRUE``)``)`
 
     ##    user  system elapsed 
-    ##   6.960   0.275   7.026
+    ##   8.913   0.609   9.018
 
 Creating the on-disk experiment is considerable faster and scales to
 much bigger, multi-file data, both in terms of object creation time, but
@@ -121,16 +121,16 @@ spectrum in-memory (i.e. pre-loaded and constructed) and on-disk
 `mb`
 
     ## Unit: microseconds
-    ##             expr         min          lq         mean       median          uq
-    ##   spectra(inmem)     584.611     894.554    1481.8851    1611.7375    1875.045
-    ##     inmem[[200]]      10.636      13.400      50.9529      45.2925      78.236
-    ##  spectra(ondisk) 2719384.970 2748276.809 3393940.0956 2788800.8795 4300265.524
-    ##    ondisk[[200]] 1087411.302 1098209.675 1127122.5812 1124385.9305 1152115.417
+    ##             expr         min          lq         mean      median          uq
+    ##   spectra(inmem)    1059.075    1941.561    2381.8615    2172.753    3071.699
+    ##     inmem[[200]]      18.003      23.434      57.1607      52.208      75.120
+    ##  spectra(ondisk) 3840407.509 3873639.620 4572270.1529 3955586.333 5583999.780
+    ##    ondisk[[200]] 1475653.998 1493650.800 1502274.9704 1506151.337 1508804.772
     ##          max neval
-    ##     2320.389    10
-    ##      119.548    10
-    ##  4424771.066    10
-    ##  1168358.650    10
+    ##     3441.689    10
+    ##      123.330    10
+    ##  5616738.103    10
+    ##  1530346.242    10
 
 While it takes order or magnitudes more time to access the data
 on-the-fly rather than a pre-generated spectrum, accessing all spectra
@@ -156,13 +156,13 @@ for on-disk data:
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``inmem``[``i``]``)`
 
     ##    user  system elapsed 
-    ##   0.087   0.000   0.086
+    ##   0.141   0.000   0.142
 
 \
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``ondisk``[``i``]``)`
 
     ##    user  system elapsed 
-    ##   0.008   0.000   0.008
+    ##   0.011   0.000   0.012
 
 Operations on the spectra data, such as peak picking, smoothing,
 cleaning, … are cleverly cached and only applied when the data is
@@ -181,14 +181,14 @@ names).
 `                            method ``=`` ``"max"``)``)`
 
     ##    user  system elapsed 
-    ##   1.155   1.112   1.014
+    ##   2.373   1.307   1.429
 
 \
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``eod`` ``<-`` `[`quantify`](https://lgatto.github.io/MSnbase/reference/quantify-methods.md)`(``ondisk``[``1``:``100``]``, reporters ``=`` ``TMT6``,`\
 `                            method ``=`` ``"max"``)``)`
 
     ##    user  system elapsed 
-    ##   1.208   0.272   1.339
+    ##   1.541   0.381   1.698
 
 \
 [`all.equal`](https://rdrr.io/r/base/all.equal.html)`(``eim``, ``eod``, check.attributes ``=`` ``FALSE``)`

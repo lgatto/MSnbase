@@ -198,7 +198,7 @@ msnset
 #> - - - Processing information - - -
 #> Data loaded: Wed May 11 18:54:39 2011 
 #> Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] 
-#> iTRAQ4 quantification by trapezoidation: Thu Oct 29 09:05:02 2026 
+#> iTRAQ4 quantification by trapezoidation: Tue Nov 24 22:45:52 2026 
 #>  MSnbase version: 1.1.22 
 
 ## specifying a custom parallel framework
@@ -235,12 +235,12 @@ fData(msexp)$DatabaseAccess
 si <- quantify(msexp, method = "SIn")
 processingData(si)
 #> - - - Processing information - - -
-#> Data loaded: Thu Oct 29 09:05:03 2026 
-#> Filtered 2 unidentified peptides out [Thu Oct 29 09:05:03 2026] 
-#> Quantitation by total ion current [Thu Oct 29 09:05:03 2026] 
-#> Combined 3 features into 3 using sum: Thu Oct 29 09:05:03 2026 
-#> Quantification by SIn [Thu Oct 29 09:05:03 2026] 
-#>  MSnbase version: 2.39.6 
+#> Data loaded: Tue Nov 24 22:45:53 2026 
+#> Filtered 2 unidentified peptides out [Tue Nov 24 22:45:53 2026] 
+#> Quantitation by total ion current [Tue Nov 24 22:45:53 2026] 
+#> Combined 3 features into 3 using sum: Tue Nov 24 22:45:53 2026 
+#> Quantification by SIn [Tue Nov 24 22:45:53 2026] 
+#>  MSnbase version: 2.41.0 
 exprs(si)
 #>         dummyiTRAQ.mzXML
 #> ECA0510     0.0006553518
@@ -250,13 +250,13 @@ exprs(si)
 saf <- quantify(msexp, method = "NSAF")
 processingData(saf)
 #> - - - Processing information - - -
-#> Data loaded: Thu Oct 29 09:05:03 2026 
-#> Filtered 2 unidentified peptides out [Thu Oct 29 09:05:03 2026] 
-#> Filtered 0 unidentified peptides out [Thu Oct 29 09:05:04 2026] 
-#> Quantitation by count [Thu Oct 29 09:05:04 2026] 
-#> Combined 3 features into 3 using user-defined function: Thu Oct 29 09:05:04 2026 
-#> Quantification by NSAF [Thu Oct 29 09:05:04 2026] 
-#>  MSnbase version: 2.39.6 
+#> Data loaded: Tue Nov 24 22:45:53 2026 
+#> Filtered 2 unidentified peptides out [Tue Nov 24 22:45:53 2026] 
+#> Filtered 0 unidentified peptides out [Tue Nov 24 22:45:53 2026] 
+#> Quantitation by count [Tue Nov 24 22:45:53 2026] 
+#> Combined 3 features into 3 using user-defined function: Tue Nov 24 22:45:53 2026 
+#> Quantification by NSAF [Tue Nov 24 22:45:53 2026] 
+#>  MSnbase version: 2.41.0 
 exprs(saf)
 #>         dummyiTRAQ.mzXML
 #> ECA0510        0.4306167
