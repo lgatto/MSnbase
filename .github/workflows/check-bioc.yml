@@ -190,6 +190,7 @@ jobs:
       - name: Manually install pRoloc (temporary)
         run: |
           BiocManager::install("lgatto/pRoloc")
+        shell: Rscript {0}
 
       - name: Install dependencies pass 2
         run: |
