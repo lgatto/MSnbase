@@ -58,7 +58,7 @@ extractPrecSpectra_MSnExp <- function(object,prec) {
   if (nmissing!=0)
     warning(nmissing," precursor MZ values not found in 'MSnExp' object.")
   sel <-precursorMz(object) %in% prec
-  orghd <- header(object)
+  orghd <- fData(object)
   nms <- names(precursorMz(object)[sel])
   n <- length(prec)
   m <- length(nms)

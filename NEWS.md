@@ -1,3 +1,9 @@
+# MSnbase 2.41
+
+## MSnbase 2.41.1
+
+- Fix/update for R version 3.7.
+
 # MSnbase 2.39
 
 ## MSnbase 2.39.6
