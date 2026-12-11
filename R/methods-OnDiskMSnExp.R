@@ -12,11 +12,11 @@ setMethod("initialize",
 
 setMethod("header",
           c("OnDiskMSnExp", "missing"),
-          function(object) .Defunct("fData"))
+          function(object) fData(object))
 
 setMethod("header",
           c("OnDiskMSnExp", "numeric"),
-          function(object, scans) .Defunct("fData"))
+          function(object, scans) fData(object)[scans, , drop = FALSE])
 
 
 setReplaceMethod("featureNames",

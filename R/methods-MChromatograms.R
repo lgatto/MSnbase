@@ -338,7 +338,7 @@ setMethod("show", "MChromatograms", function(object) {
         nc, ifelse(nc == 1, " column\n", " columns\n"),
         sep = "")
     sumFun <- function(z) {
-        paste0("length: ", length(z[[1]]))
+        paste0("length: ", length(z))
     }
     if (nr > 0 && nc > 0) {
         if (nr <= 4) {
