@@ -187,6 +187,10 @@ jobs:
           cd preprocessCore
           R CMD INSTALL --configure-args="--disable-threading"  .
 
+      - name: Manually install pRoloc (temporary)
+        run: |
+          BiocManager::install("lgatto/pRoloc")
+
       - name: Install dependencies pass 2
         run: |
           ## Pass #2 at installing dependencies
