@@ -381,8 +381,8 @@ msnexp
 #>  Number of spectra: 5 
 #>  MSn retention times: 25:01 - 25:02 minutes
 #> - - - Processing information - - -
-#> Data loaded: Tue Nov 24 22:44:17 2026 
-#>  MSnbase version: 2.41.0 
+#> Data loaded: Mon Dec 14 18:14:58 2026 
+#>  MSnbase version: 2.41.2 
 #> - - - Meta data  - - -
 #> phenoData
 #>   rowNames: dummyiTRAQ.mzXML

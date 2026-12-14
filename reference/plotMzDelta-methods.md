@@ -145,5 +145,5 @@ table(aas)
 #> 70  1 53 49 12 53  6 32 41 63 16 26 20 29 14 36 47 58  3 13 
 ## mzDelta plot
 print(mzdplot)
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'x' in selecting a method for function 'print': object 'mzdplot' not found
+#> Error in (function (cond) .Internal(C_tryCatchHelper(addr, 1L, cond)))(structure(list(message = "object 'mzdplot' not found",     call = eval(expr, envir), name = mzdplot, mode = "any"), class = c("objectNotFoundError", "error", "condition"))): error in evaluating the argument 'x' in selecting a method for function 'print': object 'mzdplot' not found
 ```

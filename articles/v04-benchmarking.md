@@ -3,7 +3,7 @@
 ## Introduction
 
 In this vignette, we will document various timings and benchmarkings of
-the *[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* version
+the *[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* version
 2, that focuses on *on-disk* data access (as opposed to *in-memory*).
 More details about the new implementation are documented in the
 respective classes manual pages and in
@@ -15,11 +15,16 @@ respective classes manual pages and in
 
 As a benchmarking dataset, we are going to use a subset of an TMT 6-plex
 experiment acquired on an LTQ Orbitrap Velos, that is distributed with
-the *[MsDataHub](https://bioconductor.org/packages/3.23/MsDataHub)*
+the *[MsDataHub](https://bioconductor.org/packages/3.25/MsDataHub)*
 package
 
 \
-[`library`](https://rdrr.io/r/base/library.html)`(`[`"MsDataHub"`](https://rformassspectrometry.github.io/MsDataHub)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`"MsDataHub"`](https://rformassspectrometry.github.io/MsDataHub)`)`
+
+    ## Warning: replacing previous import 'BiocGenerics::version' by
+    ## 'BiocManager::version' when loading 'AnnotationHub'
+
+\
 `f`` ``<-`` `[`TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01.20141210.mzML.gz`](https://rformassspectrometry.github.io/MsDataHub/reference/PXD000001.html)`(``)`
 
     ## see ?MsDataHub and browseVignettes('MsDataHub') for documentation
@@ -27,7 +32,7 @@ package
     ## loading from cache
 
 We need to load the
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* package and
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* package and
 set the session-wide verbosity flag to `FALSE`.
 
 \
@@ -49,7 +54,7 @@ needed for this operation.
 `                                centroided. ``=`` ``TRUE``)``)`
 
     ##    user  system elapsed 
-    ##  43.190   0.798  43.457
+    ##  24.765   0.407  25.007
 
 Next, we use the `readMSData` function to generate an on-disk
 representation of the same data by setting `mode = "onDisk"`.
@@ -59,8 +64,12 @@ representation of the same data by setting `mode = "onDisk"`.
 `                                  mode ``=`` ``"onDisk"``,`\
 `                                  centroided. ``=`` ``TRUE``)``)`
 
+    ## Warning in validityMethod(if (exti@simple) object else as(object, superClass)):
+    ## Different MS levels in OnDiskMSnExp object: 1Different MS levels in
+    ## OnDiskMSnExp object: 2
+
     ##    user  system elapsed 
-    ##   8.913   0.609   9.018
+    ## 183.927  40.246 217.091
 
 Creating the on-disk experiment is considerable faster and scales to
 much bigger, multi-file data, both in terms of object creation time, but
@@ -121,16 +130,16 @@ spectrum in-memory (i.e. pre-loaded and constructed) and on-disk
 `mb`
 
     ## Unit: microseconds
-    ##             expr         min          lq         mean      median          uq
-    ##   spectra(inmem)    1059.075    1941.561    2381.8615    2172.753    3071.699
-    ##     inmem[[200]]      18.003      23.434      57.1607      52.208      75.120
-    ##  spectra(ondisk) 3840407.509 3873639.620 4572270.1529 3955586.333 5583999.780
-    ##    ondisk[[200]] 1475653.998 1493650.800 1502274.9704 1506151.337 1508804.772
-    ##          max neval
-    ##     3441.689    10
-    ##      123.330    10
-    ##  5616738.103    10
-    ##  1530346.242    10
+    ##             expr          min           lq         mean       median
+    ##   spectra(inmem)      930.538     1791.302 2.046241e+03     2033.803
+    ##     inmem[[200]]       12.018       13.139 5.785930e+01       55.022
+    ##  spectra(ondisk)  2914360.776  2920883.152 2.953483e+06  2947170.291
+    ##    ondisk[[200]] 14308035.257 14430090.337 1.447122e+07 14474533.389
+    ##            uq          max neval
+    ##      2188.745     3858.455    10
+    ##        73.139      150.134    10
+    ##   2978481.738  3019938.593    10
+    ##  14548713.882 14599437.913    10
 
 While it takes order or magnitudes more time to access the data
 on-the-fly rather than a pre-generated spectrum, accessing all spectra
@@ -156,13 +165,13 @@ for on-disk data:
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``inmem``[``i``]``)`
 
     ##    user  system elapsed 
-    ##   0.141   0.000   0.142
+    ##   0.074   0.001   0.076
 
 \
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``ondisk``[``i``]``)`
 
     ##    user  system elapsed 
-    ##   0.011   0.000   0.012
+    ##  14.618   0.667  14.924
 
 Operations on the spectra data, such as peak picking, smoothing,
 cleaning, … are cleverly cached and only applied when the data is
@@ -181,14 +190,14 @@ names).
 `                            method ``=`` ``"max"``)``)`
 
     ##    user  system elapsed 
-    ##   2.373   1.307   1.429
+    ##   1.246   1.345   1.092
 
 \
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``eod`` ``<-`` `[`quantify`](https://lgatto.github.io/MSnbase/reference/quantify-methods.md)`(``ondisk``[``1``:``100``]``, reporters ``=`` ``TMT6``,`\
 `                            method ``=`` ``"max"``)``)`
 
     ##    user  system elapsed 
-    ##   1.541   0.381   1.698
+    ##  13.659   0.554  15.066
 
 \
 [`all.equal`](https://rdrr.io/r/base/all.equal.html)`(``eim``, ``eod``, check.attributes ``=`` ``FALSE``)`
@@ -215,7 +224,7 @@ pretty-much useless and will most likely never happen.
 [`load()`](https://rdrr.io/r/base/load.html)ed, while *on-disk* can’t.
 As a workaround, the latter can be coerced to *in-memory* instances with
 `as(, "MSnExp")`. We would need `mzML` write support in
-*[mzR](https://bioconductor.org/packages/3.23/mzR)* to be able to
+*[mzR](https://bioconductor.org/packages/3.25/mzR)* to be able to
 implement serialisation for *on-disk* data.
 
 ### Data processing
@@ -238,7 +247,7 @@ This document focuses on speed and size improvements of the new on-disk
 substantially increase for larger data.
 
 For general functionality about the on-disk `MSnExp` data class and
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* in general,
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* in general,
 see other vignettes available with
 
 \

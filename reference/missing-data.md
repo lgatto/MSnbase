@@ -57,7 +57,11 @@ barplot(colSums(is.na(nax)), col = pcol)
 par(mfrow = c(3, 1))
 barplot(table(rowSums(is.na(nax))), main = "All")
 barplot(table(rowSums(is.na(nax)[sel1,])), main = "Group A")
+#> Warning: length of dimension 1 is not a multiple of logical subscript length
+#> Warning: length of dimension 1 is not a multiple of logical subscript length
 barplot(table(rowSums(is.na(nax)[!sel1,])), main = "Group B")
+#> Warning: length of dimension 1 is not a multiple of logical subscript length
+#> Warning: length of dimension 1 is not a multiple of logical subscript length
 
 
 

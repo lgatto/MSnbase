@@ -124,7 +124,7 @@ is returned.
   | % reporter 121 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.001 | 0.020 | 0.948 |
 
   Finally, for a TMT 10-plex impurity matrix (for example lot
-  [RH239932](https://www.thermofisher.com/document-connect/document-connect.html?url=https://assets.thermofisher.com/TFS-Assets/LSG/certificate/Certificates%20of%20Analysis/RH239932%5C_90309.pdf))
+  [RH239932](https://www.thermofisher.com/document-connect/document-connect.html?url=https://assets.thermofisher.com/TFS-Assets/LSG/certificate/Certificates%20of%20Analysis/RH239932\_90309.pdf))
 
   |  |  |  |  |  |  |  |  |  |  |
   |----|----|----|----|----|----|----|----|----|----|
@@ -135,7 +135,7 @@ is returned.
   | 130N | 0.1 (128N) | 1.5 (129N) | 2.4 (131) | 3.2 | 130C | 0.0 (128C) | 1.7 (129C) | 1.8 | 0.0 |
 
   (Note that a previous example, taken from lot
-  [PB199188A](https://www.thermofisher.com/document-connect/document-connect.html?url=https://assets.thermofisher.com/TFS-Assets/LSG/certificate/Certificates%20of%20Analysis/PB199188A%5C_90110.pdf),
+  [PB199188A](https://www.thermofisher.com/document-connect/document-connect.html?url=https://assets.thermofisher.com/TFS-Assets/LSG/certificate/Certificates%20of%20Analysis/PB199188A\_90110.pdf),
   contained a typo.)
 
   the impurity correction matrix is
@@ -190,7 +190,7 @@ processingData(msnset.crct)
 #> - - - Processing information - - -
 #> Data loaded: Wed May 11 18:54:39 2011 
 #> iTRAQ4 quantification by trapezoidation: Wed Apr  1 21:41:53 2015 
-#> Purity corrected: Tue Nov 24 22:45:51 2026 
+#> Purity corrected: Mon Dec 14 18:18:30 2026 
 #>  MSnbase version: 1.1.22 
 
 ## default impurity matrix for iTRAQ 8-plex

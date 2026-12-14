@@ -495,6 +495,7 @@ Johannes Rainer \<johannes.rainer@eurac.edu\>
 
 ``` r
 mzfile <- MsDataHub::X20171016_POOL_POS_1_105.134.mzML()
+#> Warning: replacing previous import ‘BiocGenerics::version’ by ‘BiocManager::version’ when loading ‘AnnotationHub’
 #> see ?MsDataHub and browseVignettes('MsDataHub') for documentation
 #> loading from cache
 
@@ -527,7 +528,7 @@ head(fromFile(odmse))
 
 ## And the file names:
 fileNames(odmse)
-#> [1] "/github/home/.cache/R/ExperimentHub/619321ea8b7_7859"
+#> [1] "/github/home/.cache/R/ExperimentHub/8a5b46828e99_7859"
 
 ## Scan index and acquisitionNum
 head(scanIndex(odmse))
@@ -938,7 +939,7 @@ spectra(odmse[1:50])
 ## Alternatively, we could also subset the whole object by spectra and/or samples:
 subs <- odmse[rtime(odmse) >= 2 & rtime(odmse) <= 20, ]
 fileNames(subs)
-#> [1] "/github/home/.cache/R/ExperimentHub/619321ea8b7_7859"
+#> [1] "/github/home/.cache/R/ExperimentHub/8a5b46828e99_7859"
 rtime(subs)
 #> F1.S008 F1.S009 F1.S010 F1.S011 F1.S012 F1.S013 F1.S014 F1.S015 F1.S016 F1.S017 
 #>   2.233   2.512   2.791   3.070   3.349   3.628   3.907   4.186   4.465   4.744 
@@ -1024,7 +1025,9 @@ f <- MsDataHub::MS3TMT11.mzML()
 #> loading from cache
 
 odmse <- readMSData(f, mode = "onDisk")
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
 validObject(odmse)
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
 #> [1] TRUE
 odmse[[1]]
 #> Object of class "Spectrum1"
@@ -1034,16 +1037,35 @@ odmse[[1]]
 #>  Polarity: 1 
 
 table(isCentroidedFromFile(odmse), msLevel(odmse))
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
 #> < table of extent 0 x 3 >
 
 ## centroided status could be set manually
 centroided(odmse, msLevel = 1) <- FALSE
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
 centroided(odmse, msLevel = 2) <- TRUE
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
 centroided(odmse, msLevel = 3) <- TRUE
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
 
 ## or when reading the data
 odmse2 <- readMSData(f, centroided = c(FALSE, TRUE, TRUE),
                      mode = "onDisk")
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
 table(centroided(odmse), msLevel(odmse))
 #>        
 #>           1   2   3
@@ -1061,6 +1083,9 @@ head(msLevel(odmse))
 
 ## Extract all spectra stemming from the first MS1 spectrum
 (from1 <- filterPrecursorScan(odmse, 21945))
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
 #> MSn experiment data ("OnDiskMSnExp")
 #> Object size in memory: 0.05 Mb
 #> - - - Spectra data - - -
@@ -1068,16 +1093,16 @@ head(msLevel(odmse))
 #>  Number of spectra: 35 
 #>  MSn retention times: 45:27 - 45:30 minutes
 #> - - - Processing information - - -
-#> Data loaded [Tue Nov 24 22:44:41 2026] 
-#> Filter: select parent/children scans for 21945 [Tue Nov 24 22:44:42 2026] 
-#>  MSnbase version: 2.41.0 
+#> Data loaded [Mon Dec 14 18:15:20 2026] 
+#> Filter: select parent/children scans for 21945 [Mon Dec 14 18:15:44 2026] 
+#>  MSnbase version: 2.41.2 
 #> - - - Meta data  - - -
 #> phenoData
-#>   rowNames: 619323ce3afa_10476
+#>   rowNames: 8a5b2876158c_10476
 #>   varLabels: sampleNames
 #>   varMetadata: labelDescription
 #> Loaded from:
-#>   619323ce3afa_10476 
+#>   8a5b2876158c_10476 
 #> protocolData: none
 #> featureData
 #>   featureNames: F1.S001 F1.S002 ... F1.S035 (35 total)
@@ -1093,6 +1118,9 @@ table(msLevel(from1))
 ## Extract the second sepctrum's parent (MS1) and children (MS3)
 ## spectra
 (from2 <- filterPrecursorScan(odmse, 21946))
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
+#> Warning: Different MS levels in OnDiskMSnExp object: 1Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 3
 #> MSn experiment data ("OnDiskMSnExp")
 #> Object size in memory: 0.03 Mb
 #> - - - Spectra data - - -
@@ -1100,16 +1128,16 @@ table(msLevel(from1))
 #>  Number of spectra: 3 
 #>  MSn retention times: 45:27 - 45:27 minutes
 #> - - - Processing information - - -
-#> Data loaded [Tue Nov 24 22:44:41 2026] 
-#> Filter: select parent/children scans for 21946 [Tue Nov 24 22:44:42 2026] 
-#>  MSnbase version: 2.41.0 
+#> Data loaded [Mon Dec 14 18:15:20 2026] 
+#> Filter: select parent/children scans for 21946 [Mon Dec 14 18:15:45 2026] 
+#>  MSnbase version: 2.41.2 
 #> - - - Meta data  - - -
 #> phenoData
-#>   rowNames: 619323ce3afa_10476
+#>   rowNames: 8a5b2876158c_10476
 #>   varLabels: sampleNames
 #>   varMetadata: labelDescription
 #> Loaded from:
-#>   619323ce3afa_10476 
+#>   8a5b2876158c_10476 
 #> protocolData: none
 #> featureData
 #>   featureNames: F1.S001 F1.S002 F1.S004

@@ -4,8 +4,6 @@ Abstract
 
 This vignette describes *MSnbase*’s input and output capabilities.
 
-    ## No methods found in package 'BiocGenerics' for request: 'scale' when loading 'MSnbase'
-
 ## Foreword
 
 This software is free and open-source software. If you use it, please
@@ -36,7 +34,7 @@ use the Bioconductor support site: <https://support.bioconductor.org/>.
 
 ## Overview
 
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)*’s aims are
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)*’s aims are
 to facilitate the reproducible analysis of mass spectrometry data within
 the R environment, from raw data import and processing, feature
 quantification, quantification and statistical analysis of the results
@@ -52,7 +50,7 @@ Data stored in one of the published `XML`-based formats. i.e. `mzXML`
 (Pedrioli et al. 2004), `mzData` (Orchard et al. 2007) or `mzML`
 (Martens et al. 2010), can be imported with the `readMSData` method,
 which makes use of the
-*[mzR](https://bioconductor.org/packages/3.23/mzR)* package to create
+*[mzR](https://bioconductor.org/packages/3.25/mzR)* package to create
 `MSnExp` objects. The files can be in profile or centroided mode. See
 [`?readMSData`](https://lgatto.github.io/MSnbase/reference/readMSData.md)
 for details.
@@ -80,7 +78,7 @@ This data as well as any additional meta-data can be imported with the
 [`?readMSnSet`](https://lgatto.github.io/MSnbase/reference/readMSnSet.md)
 for details.
 
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* also
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* also
 supports the `mzTab` format[^2], a light-weight, tab-delimited file
 format for proteomics data developed within the Proteomics Standards
 Initiative (PSI). `mzTab` files can be read into R with `readMzTabData`
@@ -140,7 +138,7 @@ different disk storage formats.
 
 This section describes the generation of `MSnSet` objects using data
 available in a text-based spreadsheet. This entry point into R and
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* allows to
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* allows to
 import data processed by any of the third party mass-spectrometry
 processing software available and proceed with data exploration,
 normalisation and statistical analysis using functions available in and
@@ -152,9 +150,9 @@ The following section describes a work flow that uses three input files
 to create the `MSnSet`. These files respectively describe the
 quantitative expression data, the sample meta-data and the feature
 meta-data. It is taken from the
-*[pRoloc](https://bioconductor.org/packages/3.23/pRoloc)* tutorial and
+*[pRoloc](https://bioconductor.org/packages/3.25/pRoloc)* tutorial and
 uses example files from the
-*[pRolocdat](https://bioconductor.org/packages/3.23/pRolocdat)* package.
+*[pRolocdat](https://bioconductor.org/packages/3.25/pRolocdat)* package.
 
 We start by describing the `csv` to be used as input using the
 `read.csv` function.
@@ -276,8 +274,8 @@ shown above and specifying that the data is comma-separated (with
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ## Quantitation data loaded: Tue Nov 24 22:47:11 2026  using readMSnSet. 
-    ##  MSnbase version: 2.41.0
+    ## Quantitation data loaded: Mon Dec 14 18:20:09 2026  using readMSnSet. 
+    ##  MSnbase version: 2.41.2
 
 #### The `MSnSet` class
 
@@ -342,7 +340,7 @@ guarantee the final object validity.
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ##  MSnbase version: 2.41.0
+    ##  MSnbase version: 2.41.2
 
 The `ecol` columns can also be queried interactively from R using the
 `getEcols` and `grepEcols` function. The former return a character with
@@ -384,7 +382,7 @@ column indices.
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ##  MSnbase version: 2.41.0
+    ##  MSnbase version: 2.41.2
 
 The `phenoData` slot can now be updated accordingly using the
 replacement functions `phenoData<-` or `pData<-` (see
@@ -396,13 +394,13 @@ for details).
 \
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
 
-    ## R version 4.6.1 (2026-06-24)
+    ## R Under development (unstable) (2026-12-10 r91052)
     ## Platform: x86_64-pc-linux-gnu
-    ## Running under: Ubuntu 24.04.5 LTS
+    ## Running under: Ubuntu 26.04.1 LTS
     ## 
     ## Matrix products: default
     ## BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
     ## 
     ## locale:
     ##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -420,56 +418,56 @@ for details).
     ## [8] base     
     ## 
     ## other attached packages:
-    ## [1] pRolocdata_1.50.0   MSnbase_2.41.0      S4Vectors_0.50.3   
-    ## [4] Biobase_2.72.0      BiocGenerics_0.58.1 generics_0.1.4     
-    ## [7] mzR_2.46.0          Rcpp_1.1.2          BiocStyle_2.40.0   
+    ## [1] pRolocdata_1.51.0   MSnbase_2.41.2      S4Vectors_0.53.1   
+    ## [4] Biobase_2.75.1      BiocGenerics_0.61.1 generics_0.1.4     
+    ## [7] mzR_2.49.0          Rcpp_1.1.2          BiocStyle_2.43.0   
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] rlang_1.3.0                 magrittr_2.0.5             
-    ##  [3] clue_0.3-68                 otel_0.2.0                 
-    ##  [5] matrixStats_1.5.0           compiler_4.6.1             
-    ##  [7] PTMods_1.0.0                systemfonts_1.3.2          
-    ##  [9] vctrs_0.7.3                 reshape2_1.4.5             
-    ## [11] stringr_1.6.0               ProtGenerics_1.44.0        
-    ## [13] pkgconfig_2.0.3             MetaboCoreUtils_1.20.1     
-    ## [15] fastmap_1.2.0               XVector_0.52.0             
+    ##  [3] clue_0.3-68                 otel_0.3.0                 
+    ##  [5] matrixStats_1.5.0           compiler_4.7.0             
+    ##  [7] PTMods_1.3.0                systemfonts_1.3.6          
+    ##  [9] vctrs_0.7.4                 reshape2_1.4.5             
+    ## [11] stringr_1.6.0               ProtGenerics_1.47.0        
+    ## [13] pkgconfig_2.0.3             MetaboCoreUtils_1.23.0     
+    ## [15] fastmap_1.2.0               XVector_0.55.0             
     ## [17] rmarkdown_2.32              preprocessCore_1.77.0      
-    ## [19] ragg_1.5.2                  purrr_1.2.2                
-    ## [21] xfun_0.62                   MultiAssayExperiment_1.38.0
+    ## [19] ragg_1.6.0                  purrr_1.2.2                
+    ## [21] xfun_0.63                   MultiAssayExperiment_1.41.2
     ## [23] cachem_1.1.0                jsonlite_2.0.0             
-    ## [25] DelayedArray_0.38.2         BiocParallel_1.46.0        
-    ## [27] parallel_4.6.1              cluster_2.1.8.3            
+    ## [25] DelayedArray_0.41.0         BiocParallel_1.49.0        
+    ## [27] parallel_4.7.0              cluster_2.1.8.3            
     ## [29] R6_2.6.1                    bslib_0.12.0               
     ## [31] stringi_1.8.9               RColorBrewer_1.1-3         
-    ## [33] limma_3.68.5                GenomicRanges_1.64.0       
+    ## [33] limma_4.1.4                 GenomicRanges_1.67.0       
     ## [35] jquerylib_0.1.4             iterators_1.0.14           
-    ## [37] Seqinfo_1.2.0               bookdown_0.48              
-    ## [39] SummarizedExperiment_1.42.0 knitr_1.52                 
-    ## [41] IRanges_2.46.0              Matrix_1.7-6               
+    ## [37] Seqinfo_1.5.0               bookdown_0.48              
+    ## [39] SummarizedExperiment_1.45.0 knitr_1.52                 
+    ## [41] IRanges_2.49.0              Matrix_1.7-7               
     ## [43] igraph_2.3.4                tidyselect_1.2.1           
     ## [45] abind_1.4-8                 yaml_2.3.12                
     ## [47] doParallel_1.0.17           codetools_0.2-20           
-    ## [49] affy_1.90.0                 lattice_0.23-1             
+    ## [49] affy_1.93.0                 lattice_0.23-1             
     ## [51] tibble_3.3.1                plyr_1.8.9                 
-    ## [53] S7_0.2.2                    evaluate_1.0.5             
-    ## [55] desc_1.4.3                  Spectra_1.22.2             
-    ## [57] pillar_1.11.1               affyio_1.82.0              
-    ## [59] BiocManager_1.30.27         MatrixGenerics_1.24.0      
+    ## [53] S7_1.0.1                    evaluate_1.0.5             
+    ## [55] desc_1.4.3                  Spectra_1.25.2             
+    ## [57] pillar_1.11.1               affyio_1.85.0              
+    ## [59] BiocManager_1.30.27         MatrixGenerics_1.27.0      
     ## [61] foreach_1.5.2               MALDIquant_1.22.3          
-    ## [63] ncdf4_1.24                  ggplot2_4.0.3              
+    ## [63] ncdf4_1.24                  ggplot2_4.0.5              
     ## [65] scales_1.4.0                glue_1.8.1                 
-    ## [67] lazyeval_0.2.3              tools_4.6.1                
-    ## [69] mzID_1.50.0                 data.table_1.18.6.1        
-    ## [71] QFeatures_1.22.0            vsn_3.80.0                 
+    ## [67] lazyeval_0.2.3              tools_4.7.0                
+    ## [69] mzID_1.53.0                 data.table_1.18.6.1        
+    ## [71] QFeatures_1.25.1            vsn_3.83.0                 
     ## [73] fs_2.1.0                    XML_3.99-0.25              
-    ## [75] grid_4.6.1                  impute_1.86.0              
-    ## [77] tidyr_1.3.2                 MsCoreUtils_1.24.0         
-    ## [79] PSMatch_1.16.0              cli_3.6.6                  
-    ## [81] textshaping_1.0.5           S4Arrays_1.12.1            
-    ## [83] dplyr_1.2.1                 AnnotationFilter_1.36.0    
-    ## [85] pcaMethods_2.4.0            gtable_0.3.6               
-    ## [87] sass_0.4.10                 digest_0.6.39              
-    ## [89] SparseArray_1.12.3          htmlwidgets_1.6.4          
+    ## [75] grid_4.7.0                  impute_1.89.0              
+    ## [77] tidyr_1.3.2                 MsCoreUtils_1.27.0         
+    ## [79] PSMatch_1.19.0              cli_3.6.6                  
+    ## [81] textshaping_1.1.0           S4Arrays_1.15.2            
+    ## [83] dplyr_1.2.1                 AnnotationFilter_1.39.0    
+    ## [85] pcaMethods_2.7.0            gtable_0.3.6               
+    ## [87] sass_0.5.0                  digest_0.6.39              
+    ## [89] SparseArray_1.15.0          htmlwidgets_1.6.4          
     ## [91] farver_2.1.2                htmltools_0.5.9            
     ## [93] pkgdown_2.2.1.9000          lifecycle_1.0.5            
     ## [95] statmod_1.5.2               MASS_7.3-66

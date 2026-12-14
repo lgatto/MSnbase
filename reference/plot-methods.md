@@ -185,9 +185,9 @@ itraqdata2 <- pickPeaks(itraqdata)
 #> Error: unable to find an inherited method for function ‘pickPeaks’ for signature ‘object = "MSnExp"’
 i <- 14
 s <- as.character(fData(itraqdata2)[i, "PeptideSequence"])
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'object' in selecting a method for function 'fData': object 'itraqdata2' not found
+#> Error in (function (cond) .Internal(C_tryCatchHelper(addr, 1L, cond)))(structure(list(message = "object 'itraqdata2' not found",     call = eval(expr, envir), name = itraqdata2, mode = "any"), class = c("objectNotFoundError", "error", "condition"))): error in evaluating the argument 'object' in selecting a method for function 'fData': object 'itraqdata2' not found
 plot(itraqdata2[[i]], s, main = s)
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'x' in selecting a method for function 'plot': object 'itraqdata2' not found
+#> Error in (function (cond) .Internal(C_tryCatchHelper(addr, 1L, cond)))(structure(list(message = "object 'itraqdata2' not found",     call = eval(expr, envir), name = itraqdata2, mode = "any"), class = c("objectNotFoundError", "error", "condition"))): error in evaluating the argument 'x' in selecting a method for function 'plot': object 'itraqdata2' not found
 
 ## Load profile-mode LC-MS files
 od <- readMSData(MsDataHub::X20171016_POOL_POS_1_105.134.mzML(),

@@ -1,5 +1,21 @@
 # Changelog
 
+## MSnbase 2.41
+
+### MSnbase 2.41.2
+
+- Revert code for
+  [`extractPrecSpectra()`](https://lgatto.github.io/MSnbase/reference/extractPrecSpectra-methods.md)
+  to use
+  [`header()`](https://lgatto.github.io/MSnbase/reference/pSet-class.md)
+  instead of
+  [`fData()`](https://rdrr.io/pkg/Biobase/man/featureData.html) for
+  `MSnExp` objects.
+
+### MSnbase 2.41.1
+
+- Fix/update for R version 3.7.
+
 ## MSnbase 2.39
 
 ### MSnbase 2.39.6

@@ -97,13 +97,13 @@ sp1 <- new("Spectrum1",
 sp2 <- pickPeaks(sp1)
 #> Error: unable to find an inherited method for function ‘pickPeaks’ for signature ‘object = "Spectrum1"’
 intensity(sp2)
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'object' in selecting a method for function 'intensity': object 'sp2' not found
+#> Error in (function (cond) .Internal(C_tryCatchHelper(addr, 1L, cond)))(structure(list(message = "object 'sp2' not found",     call = eval(expr, envir), name = sp2, mode = "any"), class = c("objectNotFoundError", "error", "condition"))): error in evaluating the argument 'object' in selecting a method for function 'intensity': object 'sp2' not found
 
 data(itraqdata)
 itraqdata2 <- pickPeaks(itraqdata)
 #> Error: unable to find an inherited method for function ‘pickPeaks’ for signature ‘object = "MSnExp"’
 processingData(itraqdata2)
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'object' in selecting a method for function 'processingData': object 'itraqdata2' not found
+#> Error in (function (cond) .Internal(C_tryCatchHelper(addr, 1L, cond)))(structure(list(message = "object 'itraqdata2' not found",     call = eval(expr, envir), name = itraqdata2, mode = "any"), class = c("objectNotFoundError", "error", "condition"))): error in evaluating the argument 'object' in selecting a method for function 'processingData': object 'itraqdata2' not found
 
 
 ## Examples for refineMz:
@@ -117,17 +117,17 @@ plot(mz(sp1), intensity(sp1), type = "h")
 sp2 <- pickPeaks(sp1)           
 #> Error: unable to find an inherited method for function ‘pickPeaks’ for signature ‘object = "Spectrum1"’
 points(mz(sp2), intensity(sp2), col = "darkgrey")
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'object' in selecting a method for function 'mz': object 'sp2' not found
+#> Error in (function (cond) .Internal(C_tryCatchHelper(addr, 1L, cond)))(structure(list(message = "object 'sp2' not found",     call = eval(expr, envir), name = sp2, mode = "any"), class = c("objectNotFoundError", "error", "condition"))): error in evaluating the argument 'object' in selecting a method for function 'mz': object 'sp2' not found
 ## Using k = 1, closest signals
 sp3 <- pickPeaks(sp1, refineMz = "kNeighbors", k = 1)           
 #> Error: unable to find an inherited method for function ‘pickPeaks’ for signature ‘object = "Spectrum1"’
 points(mz(sp3), intensity(sp3), col = "green", type = "h")
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'object' in selecting a method for function 'mz': object 'sp3' not found
+#> Error in (function (cond) .Internal(C_tryCatchHelper(addr, 1L, cond)))(structure(list(message = "object 'sp3' not found",     call = eval(expr, envir), name = sp3, mode = "any"), class = c("objectNotFoundError", "error", "condition"))): error in evaluating the argument 'object' in selecting a method for function 'mz': object 'sp3' not found
 
 ## Using descendPeak requiring at least 50% or the centroid's intensity
 sp4 <- pickPeaks(sp1, refineMz = "descendPeak", signalPercentage = 50)           
 #> Error: unable to find an inherited method for function ‘pickPeaks’ for signature ‘object = "Spectrum1"’
 points(mz(sp4), intensity(sp4), col = "red", type = "h")
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'object' in selecting a method for function 'mz': object 'sp4' not found
+#> Error in (function (cond) .Internal(C_tryCatchHelper(addr, 1L, cond)))(structure(list(message = "object 'sp4' not found",     call = eval(expr, envir), name = sp4, mode = "any"), class = c("objectNotFoundError", "error", "condition"))): error in evaluating the argument 'object' in selecting a method for function 'mz': object 'sp4' not found
            
 ```

@@ -70,6 +70,10 @@ fl <- MsDataHub::PestMix1_SWATH.mzML()
 #> see ?MsDataHub and browseVignettes('MsDataHub') for documentation
 #> loading from cache
 data <- filterRt(readMSData(fl, mode = "onDisk"), rt = c(1, 6))
+#> Warning: Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 1
+#> Warning: Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 1
+#> Warning: Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 1
+#> Warning: Different MS levels in OnDiskMSnExp object: 2Different MS levels in OnDiskMSnExp object: 1
 
 ## Extract the data as a DataFrame
 res <- extractSpectraData(data)

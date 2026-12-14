@@ -105,11 +105,11 @@ itraqdata2 <- pickPeaks(itraqdata)
 (k <- which(fData(itraqdata2)[, "PeptideSequence"] == "TAGIQIVADDLTVTNPK"))
 #> Error in h(simpleError(msg, call)): error in evaluating the argument 'x' in selecting a method for function 'which': error in evaluating the argument 'object' in selecting a method for function 'fData': object 'itraqdata2' not found
 mzk <- precursorMz(itraqdata2)[k]
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'object' in selecting a method for function 'precursorMz': object 'itraqdata2' not found
+#> Error in (function (cond) .Internal(C_tryCatchHelper(addr, 1L, cond)))(structure(list(message = "object 'itraqdata2' not found",     call = eval(expr, envir), name = itraqdata2, mode = "any"), class = c("objectNotFoundError", "error", "condition"))): error in evaluating the argument 'object' in selecting a method for function 'precursorMz': object 'itraqdata2' not found
 zk <- precursorCharge(itraqdata2)[k]
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'object' in selecting a method for function 'precursorCharge': object 'itraqdata2' not found
+#> Error in (function (cond) .Internal(C_tryCatchHelper(addr, 1L, cond)))(structure(list(message = "object 'itraqdata2' not found",     call = eval(expr, envir), name = itraqdata2, mode = "any"), class = c("objectNotFoundError", "error", "condition"))): error in evaluating the argument 'object' in selecting a method for function 'precursorCharge': object 'itraqdata2' not found
 mzk * zk
 #> Error: object 'mzk' not found
 plot(itraqdata2[[k[1]]], itraqdata2[[k[2]]])
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'x' in selecting a method for function 'plot': object 'itraqdata2' not found
+#> Error in (function (cond) .Internal(C_tryCatchHelper(addr, 1L, cond)))(structure(list(message = "object 'itraqdata2' not found",     call = eval(expr, envir), name = itraqdata2, mode = "any"), class = c("objectNotFoundError", "error", "condition"))): error in evaluating the argument 'x' in selecting a method for function 'plot': object 'itraqdata2' not found
 ```

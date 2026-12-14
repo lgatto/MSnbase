@@ -138,7 +138,7 @@ tic <- chromatogram(msd)
 
 tic
 #> MChromatograms with 1 row and 1 column
-#>      4f3055dc4f03_7860
+#>      6017459020dd_7860
 #>         <Chromatogram>
 #> [1,]       length: 931
 #> phenoData with 1 variables

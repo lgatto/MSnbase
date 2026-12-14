@@ -10,7 +10,8 @@ classes and methods and (2) enabling the utilisation of throughput-high
 data analysis pipelines provided by the Bioconductor (Gentleman et al.
 2004) project.
 
-    ## No methods found in package 'BiocGenerics' for request: 'scale' when loading 'MSnbase'
+    ## Warning: replacing previous import 'BiocGenerics::version' by
+    ## 'BiocManager::version' when loading 'AnnotationHub'
 
 ## Foreword
 
@@ -42,22 +43,22 @@ use the Bioconductor support site: <https://support.bioconductor.org/>.
 
 ## Introduction
 
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* (Gatto and
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* (Gatto and
 Lilley 2012) aims are providing a reproducible research framework to
 proteomics data analysis. It should allow researcher to easily mine mass
 spectrometry data, explore the data and its statistical properties and
 visually display these.
 
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* also aims at
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* also aims at
 being compatible with the infrastructure implemented in Bioconductor, in
-particular *[Biobase](https://bioconductor.org/packages/3.23/Biobase)*.
+particular *[Biobase](https://bioconductor.org/packages/3.25/Biobase)*.
 As such, classes developed specifically for proteomics mass spectrometry
 data are based on the *eSet* and *ExpressionSet* classes. The main goal
 is to assure seamless compatibility with existing meta data structure,
 accessor methods and normalisation techniques.
 
 This vignette illustrates
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* utility
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* utility
 using a dummy data sets provided with the package without describing the
 underlying data structures. More details can be found in the package,
 classes, method and function documentations. A description of the
@@ -81,12 +82,12 @@ suited for parallel processing. The `quantify` method for example
 performs reporter peaks quantitation in parallel.
 
 Parallel support is provided by the
-*[BiocParallel](https://bioconductor.org/packages/3.23/BiocParallel)*
+*[BiocParallel](https://bioconductor.org/packages/3.25/BiocParallel)*
 and various backends including multicore (forking, default on Linux),
 simple networf network of workstations (SNOW, default on Windows) using
 sockets, forking or MPI among others. We refer readers to the
 documentation in
-*[BiocParallel](https://bioconductor.org/packages/3.23/BiocParallel)*.
+*[BiocParallel](https://bioconductor.org/packages/3.25/BiocParallel)*.
 Automatic parallel processing of spectra is only established for a
 certain number of spectra (per file). This value (default is 1000) can
 be set with the `setMSnbaseParallelThresh` function.
@@ -117,7 +118,7 @@ details below.
 
 ### Importing experiments
 
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* is able to
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* is able to
 import raw MS data stored in one of the `XML`-based formats as well as
 peak lists in the `mfg` format[^3].
 
@@ -137,12 +138,12 @@ for more details). To make use of the new *on-disk* implementation, set
 Only spectra of a given MS level can be loaded at a time by setting the
 `msLevel` parameter accordingly in `readMSData` and *in-memory* data. In
 this document, we will use the `itraqdata` data set, provided with
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)*. It includes
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)*. It includes
 feature metadata, accessible with the `fData` accessor. The metadata
 includes identification data for the 55 MS2 spectra.
 
 Version 2.0 and later of
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* provide a
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* provide a
 new *on-disk* data storage model (see the *benchmarking* vignette for
 more details). The new data backend is compatible with the orignal
 *in-memory* model. To make use of the new infrastructure, read your raw
@@ -180,12 +181,12 @@ data greatly reduces memory requirement and computation time.
 
 See also section @ref(sec:io2) to import quantitative data stored in
 spreadsheets into R for further processing using
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)*. The
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)*. The
 *MSnbase-io*vignette\[in R, open it with `vignette("MSnbase-io")` or
 read it online
 [here](https://bioconductor.org/packages/devel/bioc/vignettes/MSnbase/inst/doc/MSnbase-io.html)\]
 gives a general overview of
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)*’s
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)*’s
 input/ouput capabilites.
 
 See section @ref(sec:io3) for importing chromatographic data of SRM/MRM
@@ -342,7 +343,7 @@ a name (and optionally a colour for plotting, see section
 reporter peaks in *MSnExp* experiments. Instances for the most commonly
 used isobaric tags like iTRAQ 4-plex and 8-plex and TMT 6- and 10-plex
 tags are already defined in
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)*. See
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)*. See
 [`?ReporterIons`](https://lgatto.github.io/MSnbase/reference/ReporterIons-class.md)
 for details about how to generate new *ReporterIons* objects.
 
@@ -403,7 +404,7 @@ data from SRM/MRM experiments.
 `mtof_tic`
 
     ## MChromatograms with 1 row and 1 column
-    ##      4f3055dc4f03_7860
+    ##      6017459020dd_7860
     ##         <Chromatogram>
     ## [1,]       length: 931
     ## phenoData with 1 variables
@@ -457,7 +458,7 @@ $`m/z`$ dimension for each retention time/spectrum) we set the
 `mtof_bpc`` ``<-`` `[`chromatogram`](https://lgatto.github.io/MSnbase/reference/chromatogram-MSnExp-method.md)`(``mtof``, aggregationFun ``=`` ``"max"``)`
 
 See the `Chromatogram` help page and the vignettes from the
-*[xcms](https://bioconductor.org/packages/3.23/xcms)* package for more
+*[xcms](https://bioconductor.org/packages/3.25/xcms)* package for more
 details and use cases, also on how to extract chromatograms for specific
 ions.
 
@@ -468,7 +469,7 @@ ions.
 The *MSmap* class can be used to isolate specific slices of interest
 from a complete MS acquisition by specifying $`m/z`$ and retention time
 ranges. One needs a raw data file in a format supported by
-*[mzR](https://bioconductor.org/packages/3.23/mzR)*’s `openMSfile`
+*[mzR](https://bioconductor.org/packages/3.25/mzR)*’s `openMSfile`
 (`mzML`, `mzXML`, …). Below we first download a raw data file from the
 PRIDE repository and create an *MSmap* containing all the MS1 spectra
 between acquired between 30 and 35 minutes and peaks between 521 and 523
@@ -588,7 +589,7 @@ metadata, and keep the 6 from the *BSA* protein.
     ## - - - Processing information - - -
     ## Data loaded: Wed May 11 18:54:39 2011 
     ## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] 
-    ## Data [logically] subsetted 3 spectra: Tue Nov 24 22:46:34 2026 
+    ## Data [logically] subsetted 3 spectra: Mon Dec 14 18:19:41 2026 
     ##  MSnbase version: 1.1.22 
     ## - - - Meta data  - - -
     ## phenoData
@@ -626,13 +627,13 @@ are automatically rescaled to the same range. See section @ref(sec:norm)
 to rescale peaks identically.
 
 **Customising your plots** The
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* `plot`
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* `plot`
 methods have a logical `plot` parameter (default is `TRUE`), that
 specifies if the plot should be printed to the current device. A plot
 object is also (invisibly) returned, so that it can be saved as a
 variable for later use or for customisation.
 
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* uses the
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* uses the
 package to generate plots, which can subsequently easily be customised.
 More details about can be found in (Wickham 2009) (especially chapter 8)
 and on <http://had.co.nz/ggplot2/>. Finally, if a plot object has been
@@ -662,8 +663,8 @@ Base peak chromatogram.
 Typically, identification data is produced by a search engine and
 serialised to disk in the `mzIdentML` (or `mzid`) file format. This
 format can be parsed by `openIDfile` from the
-*[mzR](https://bioconductor.org/packages/3.23/mzR)* package or `mzID`
-from the *[mzID](https://bioconductor.org/packages/3.23/mzID)* package.
+*[mzR](https://bioconductor.org/packages/3.25/mzR)* package or `mzID`
+from the *[mzID](https://bioconductor.org/packages/3.25/mzID)* package.
 The `MSnbase` package relies on the former (which is faster) and offers
 a simplified interface by converting the dedicated identification data
 objects into `data.frames`.
@@ -702,7 +703,7 @@ objects into `data.frames`.
     ##  $ scan.number.s.          : num  2949 6534 5674 4782 5839 ...
     ##  $ acquisitionNum          : num  2949 6534 5674 4782 5839 ...
     ##  $ spectrumFile            : chr  "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" ...
-    ##  $ idFile                  : chr  "4f3057a7f619_7857" "4f3057a7f619_7857" "4f3057a7f619_7857" "4f3057a7f619_7857" ...
+    ##  $ idFile                  : chr  "6017a401637_7857" "6017a401637_7857" "6017a401637_7857" "6017a401637_7857" ...
     ##  $ MS.GF.RawScore          : num  10 12 8 -5 8 7 21 -31 -31 -3 ...
     ##  $ MS.GF.DeNovoScore       : num  101 121 74 160 241 214 196 165 165 59 ...
     ##  $ MS.GF.SpecEValue        : num  4.62e-08 7.26e-08 9.34e-08 1.27e-07 1.32e-07 ...
@@ -765,6 +766,44 @@ non-proteotypic proteins
 \
 `iddf`` ``<-`` `[`filterIdentificationDataFrame`](https://lgatto.github.io/MSnbase/reference/filterIdentificationDataFrame.md)`(``iddf``)`
 
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+    ## Warning in xj[i]: object length is not a multiple of subscript length
+
+    ## Warning in rows[i]: object length is not a multiple of subscript length
+
 This `data.frame` can be now be further reduced so that individual rows
 represent unique spectra, which can be done with the `reduce` method.
 
@@ -795,12 +834,12 @@ the next section.
 
 ### Adding identification data
 
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* is able to
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* is able to
 integrate identification data from `mzIdentML` (Jones et al. 2012)
 files.
 
 We first load two example files shipped with the
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* containing
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* containing
 raw data (as above) and the corresponding identification results
 respectively. The raw data is read with the `readMSData`, as
 demonstrated above. As can be seen, the default feature data only
@@ -926,7 +965,7 @@ be called on *MSnExp* instances.
 
 ### Calculate Fragments
 
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* is able to
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* is able to
 calculate theoretical peptide fragments via `calculateFragments`.
 
 \
@@ -995,7 +1034,7 @@ processing time constrains. The figures and tables have been generated
 with the respective methods and included statically in the vignette for
 illustration purposes.
 
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* allows easy
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* allows easy
 and flexible access to the data, which allows to visualise data features
 to assess it’s quality. Some methods are readily available, although
 many QC approaches will be experiment specific and users are encourage
@@ -1155,8 +1194,8 @@ full trimmed experiment to the original 1.9 Mb.
     ## - - - Processing information - - -
     ## Data loaded: Wed May 11 18:54:39 2011 
     ## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] 
-    ## Curves <= 400 set to '0': Tue Nov 24 22:46:40 2026 
-    ## Spectra cleaned: Tue Nov 24 22:46:41 2026 
+    ## Curves <= 400 set to '0': Mon Dec 14 18:19:46 2026 
+    ## Spectra cleaned: Mon Dec 14 18:19:46 2026 
     ##  MSnbase version: 1.1.22 
     ## - - - Meta data  - - -
     ## phenoData
@@ -1231,7 +1270,7 @@ The different quantitation methods. See text for details.
 
 The `quantify` method returns *MSnSet* objects, that extend the
 well-known *eSet* class defined in the
-*[Biobase](https://bioconductor.org/packages/3.23/Biobase)* package.
+*[Biobase](https://bioconductor.org/packages/3.25/Biobase)* package.
 *MSnSet* instances are very similar to *ExpressionSet* objects, except
 for the experiment meta-data that captures MIAPE specific information.
 The assay data is a matrix of dimensions $`n
@@ -1265,9 +1304,9 @@ data is directly inherited from the *MSnExp* instance.
     ## - - - Processing information - - -
     ## Data loaded: Wed May 11 18:54:39 2011 
     ## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] 
-    ## Curves <= 400 set to '0': Tue Nov 24 22:46:40 2026 
-    ## Spectra cleaned: Tue Nov 24 22:46:41 2026 
-    ## iTRAQ4 quantification by trapezoidation: Tue Nov 24 22:46:43 2026 
+    ## Curves <= 400 set to '0': Mon Dec 14 18:19:46 2026 
+    ## Spectra cleaned: Mon Dec 14 18:19:46 2026 
+    ## iTRAQ4 quantification by trapezoidation: Mon Dec 14 18:19:47 2026 
     ##  MSnbase version: 1.1.22
 
 \
@@ -1345,13 +1384,13 @@ to create a valid *MSnSet* instance.
 Note that the quantitation data of *MSnSet* objects can also be exported
 to a text-based spreadsheet file using the `write.exps` method.
 
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* also
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* also
 supports the `mzTab` format, a light-weight, tab-delimited file format
 for proteomics data. `mzTab` files can be read into R with
 `readMzTabData` to create and *MSnSet* instance.
 
 See the *MSnbase-io* vignette for a general overview of
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)*’s
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)*’s
 input/ouput capabilites.
 
 ### Importing chromatographic data from SRM/MRM experiments
@@ -1423,7 +1462,7 @@ adjusted as a result of peak interferance. For example, the $`+1`$ peak
 of the phenylalanine (F, Phe) immonium ion (with $`m/z`$ 120.03)
 inteferes with the 121.1 TMT reporter ion. Below, we calculate the
 relative intensity of the +1 peaks compared to the main peak using the
-*[Rdisop](https://bioconductor.org/packages/3.23/Rdisop)* package.
+*[Rdisop](https://bioconductor.org/packages/3.25/Rdisop)* package.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`Rdisop`](https://github.com/sneumann/Rdisop)`)`\
@@ -1525,7 +1564,7 @@ data:
 [`processingData`](https://lgatto.github.io/MSnbase/reference/pSet-class.md)`(``x``)`
 
     ## - - - Processing information - - -
-    ## Data imputation using min Tue Nov 24 22:46:45 2026 
+    ## Data imputation using min Mon Dec 14 18:19:51 2026 
     ##  MSnbase version: 1.15.6
 
 \
@@ -1610,7 +1649,7 @@ figure @ref(fig:miximp)).
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ## Data imputation using mixed Tue Nov 24 22:46:46 2026 
+    ## Data imputation using mixed Mon Dec 14 18:19:51 2026 
     ##  MSnbase version: 1.15.6
 
 Please read `?MsCoreUtils::impute_matix()` for a description of the
@@ -1626,18 +1665,18 @@ and a character to describe the `method` to be used:
 
 - `quantiles`: Applies quantile normalisation (Bolstad et al. 2003) as
   implemented in the `normalize.quantiles` function of the
-  *[preprocessCore](https://bioconductor.org/packages/3.23/preprocessCore)*
+  *[preprocessCore](https://bioconductor.org/packages/3.25/preprocessCore)*
   package.
 
 - `quantiles.robust`: Applies robust quantile normalisation (Bolstad et
   al. 2003) as implemented in the `normalize.quantiles.robust` function
   of the
-  *[preprocessCore](https://bioconductor.org/packages/3.23/preprocessCore)*
+  *[preprocessCore](https://bioconductor.org/packages/3.25/preprocessCore)*
   package.
 
 - `vsn`: Applies variance stabilisation normalization (Huber et
   al. 2002) as implemented in the `vsn2` function of the
-  *[vsn](https://bioconductor.org/packages/3.23/vsn)* package.
+  *[vsn](https://bioconductor.org/packages/3.25/vsn)* package.
 
 - `max`: Each feature’s reporter intensity is divided by the maximum of
   the reporter ions intensities.
@@ -1712,7 +1751,7 @@ belong to a same group, i.e. spectra from one peptide, peptides that
 originate from one protein, or directly combine all spectra that have
 been uniquely associated to one protein.
 
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* provides one
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* provides one
 function, `combineFeatures`, that allows to aggregate features stored in
 an *MSnSet* using build-in or user defined summary function and return a
 new *MSnSet* instance. The three main arguments are described below.
@@ -1777,14 +1816,14 @@ defined functions with `method=function(x) { ... }`. We will use the
     ## - - - Processing information - - -
     ## Data loaded: Wed May 11 18:54:39 2011 
     ## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] 
-    ## Curves <= 400 set to '0': Tue Nov 24 22:46:40 2026 
-    ## Spectra cleaned: Tue Nov 24 22:46:41 2026 
-    ## iTRAQ4 quantification by trapezoidation: Tue Nov 24 22:46:43 2026 
-    ## Subset [55,4][54,4] Tue Nov 24 22:46:43 2026 
-    ## Removed features with more than 0 NAs: Tue Nov 24 22:46:43 2026 
-    ## Dropped featureData's levels Tue Nov 24 22:46:43 2026 
-    ## Combined 54 features into 40 using median: Tue Nov 24 22:46:48 2026 
-    ##  MSnbase version: 2.41.0
+    ## Curves <= 400 set to '0': Mon Dec 14 18:19:46 2026 
+    ## Spectra cleaned: Mon Dec 14 18:19:46 2026 
+    ## iTRAQ4 quantification by trapezoidation: Mon Dec 14 18:19:47 2026 
+    ## Subset [55,4][54,4] Mon Dec 14 18:19:47 2026 
+    ## Removed features with more than 0 NAs: Mon Dec 14 18:19:47 2026 
+    ## Dropped featureData's levels Mon Dec 14 18:19:47 2026 
+    ## Combined 54 features into 40 using median: Mon Dec 14 18:19:52 2026 
+    ##  MSnbase version: 2.41.2
 
 Of interest is also the `iPQF` spectra-to-protein summarisation method,
 which integrates peptide spectra characteristics and quantitative values
@@ -1798,7 +1837,7 @@ references therein for details.
 
 Note that if samples are not multiplexed, label-free MS2 quantitation by
 spectral counting is possible using
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)*. Once
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)*. Once
 individual spectra have been assigned to peptides and proteins (see
 section @ref(sec:id)), it becomes straightforward to estimate protein
 quantities using the simple peptide counting method, as illustrated in
@@ -1824,7 +1863,7 @@ section @ref(sec:feataggregation).
 Such count data could then be further analyses using dedicated count
 methods (originally developed for high-throughput sequencing) and
 directly available for *MSnSet* instances in the
-*[msmsTests](https://bioconductor.org/packages/3.23/msmsTests)*
+*[msmsTests](https://bioconductor.org/packages/3.25/msmsTests)*
 Bioconductor package.
 
 ### Spectral counting and intensity methods
@@ -1871,12 +1910,12 @@ extracted automatically from the feature meta-data using the default
 [`processingData`](https://lgatto.github.io/MSnbase/reference/pSet-class.md)`(``siquant``)`
 
     ## - - - Processing information - - -
-    ## Data loaded: Tue Nov 24 22:46:39 2026 
-    ## Filtered 2 unidentified peptides out [Tue Nov 24 22:46:40 2026] 
-    ## Quantitation by total ion current [Tue Nov 24 22:46:48 2026] 
-    ## Combined 3 features into 3 using sum: Tue Nov 24 22:46:48 2026 
-    ## Quantification by SIn [Tue Nov 24 22:46:48 2026] 
-    ##  MSnbase version: 2.41.0
+    ## Data loaded: Mon Dec 14 18:19:45 2026 
+    ## Filtered 2 unidentified peptides out [Mon Dec 14 18:19:45 2026] 
+    ## Quantitation by total ion current [Mon Dec 14 18:19:52 2026] 
+    ## Combined 3 features into 3 using sum: Mon Dec 14 18:19:52 2026 
+    ## Quantification by SIn [Mon Dec 14 18:19:52 2026] 
+    ##  MSnbase version: 2.41.2
 
 \
 [`exprs`](https://rdrr.io/pkg/Biobase/man/exprs.html)`(``siquant``)`
@@ -1895,7 +1934,7 @@ for more details.
 
 ### Plotting two spectra
 
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* provides
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* provides
 functionality to compare spectra against each other. The first notable
 function is `plot`. If two *Spectrum2* objects are provided `plot` will
 draw two plots: the upper and lower panel contain respectively the first
@@ -1925,7 +1964,7 @@ Comparing two MS2 spectra.
 
 ### Comparison metrics
 
-Currently *[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)*
+Currently *[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)*
 supports three different metrics to compare spectra against each other:
 `common` to calculate the number of common peaks, `cor` to calculate the
 Pearson correlation and `dotproduct` to calculate the dot product. See
@@ -1999,7 +2038,7 @@ the four reagents (red), (2) an uncharged mass balance group (28-31 Da)
 peptide. In case of incomplete dissociation, the reporter and balance
 groups produce a specific peaks at MZ 145.
 
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* provides,
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* provides,
 among others, a *ReporterIons* object for iTRAQ 4-plex that includes the
 145 peaks, called *iTRAQ5*. This can then be used to quantify the
 experiment as show in section @ref(sec:quant) to estimate incomplete
@@ -2336,8 +2375,8 @@ missing values inserted appropriately.
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ## Combined [27,4] and [24,4] MSnSets Tue Nov 24 22:46:55 2026 
-    ##  MSnbase version: 2.41.0
+    ## Combined [27,4] and [24,4] MSnSets Mon Dec 14 18:19:57 2026 
+    ##  MSnbase version: 2.41.2
 
 In summary, when experiments with different samples need to be combined
 (along the columns), one needs to (1) clarify the sample names using
@@ -2410,7 +2449,7 @@ details), although this can easily be parametrised, as described in
 
 The next code chunk illustrates the averaging function using three
 replicated experiments from (Tan et al. 2009) available in the
-*[pRolocdata](https://bioconductor.org/packages/3.23/pRolocdata)*
+*[pRolocdata](https://bioconductor.org/packages/3.25/pRolocdata)*
 package.
 
 \
@@ -2454,7 +2493,7 @@ package.
 
 We are going to visualise the average data on a principle component
 (PCA) plot using the `plot2D` function from the
-*[pRoloc](https://bioconductor.org/packages/3.23/pRoloc)* package (Gatto
+*[pRoloc](https://bioconductor.org/packages/3.25/pRoloc)* package (Gatto
 et al. 2014). In addition, we are going to use the measure of dispersion
 to highlight averages with high variability by taking, for each protein,
 the maximum observed dispersion in the 4 samples. Note that in the
@@ -2482,26 +2521,26 @@ the dispersion of the protein quantitation across the averaged data.
 
 ## MS^(E) data processing
 
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)* can also be
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* can also be
 used for MS^(E) data independent acquisition from Waters instrument. The
 MS^(E) pipeline depends on the Bioconductor
-*[synapter](https://bioconductor.org/packages/3.23/synapter)* package
+*[synapter](https://bioconductor.org/packages/3.25/synapter)* package
 (Bond et al. 2013) that produces *MSnSet* instances for indvidual
 acquisitions. The
-*[MSnbase](https://bioconductor.org/packages/3.23/MSnbase)*
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)*
 infrastructure can subsequently be used to further combine experiments,
 as shown in section @ref(sec:comb2) and apply *top3* quantitation using
 the `topN` method.
 
 ## Session information
 
-    ## R version 4.6.1 (2026-06-24)
+    ## R Under development (unstable) (2026-12-10 r91052)
     ## Platform: x86_64-pc-linux-gnu
-    ## Running under: Ubuntu 24.04.5 LTS
+    ## Running under: Ubuntu 26.04.1 LTS
     ## 
     ## Matrix products: default
     ## BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
     ## 
     ## locale:
     ##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -2519,99 +2558,98 @@ the `topN` method.
     ## [8] methods   base     
     ## 
     ## other attached packages:
-    ##  [1] gplots_3.3.0         MsDataHub_1.12.1     pRoloc_1.52.0       
-    ##  [4] BiocParallel_1.46.0  MLInterfaces_1.92.0  cluster_2.1.8.3     
-    ##  [7] annotate_1.90.0      XML_3.99-0.25        AnnotationDbi_1.74.0
-    ## [10] IRanges_2.46.0       pRolocdata_1.50.0    Rdisop_1.72.0       
-    ## [13] zoo_1.9-1            MSnbase_2.41.0       S4Vectors_0.50.3    
-    ## [16] Biobase_2.72.0       BiocGenerics_0.58.1  generics_0.1.4      
-    ## [19] mzR_2.46.0           Rcpp_1.1.2           ggplot2_4.0.3       
-    ## [22] BiocStyle_2.40.0    
+    ##  [1] gplots_3.3.0         MsDataHub_1.15.0     pRoloc_1.55.0       
+    ##  [4] BiocParallel_1.49.0  MLInterfaces_1.95.0  cluster_2.1.8.3     
+    ##  [7] annotate_1.93.0      XML_3.99-0.25        AnnotationDbi_1.77.1
+    ## [10] IRanges_2.49.0       pRolocdata_1.51.0    Rdisop_1.75.0       
+    ## [13] zoo_1.9-1            MSnbase_2.41.2       S4Vectors_0.53.1    
+    ## [16] Biobase_2.75.1       BiocGenerics_0.61.1  generics_0.1.4      
+    ## [19] mzR_2.49.0           Rcpp_1.1.2           ggplot2_4.0.5       
+    ## [22] BiocStyle_2.43.0    
     ## 
     ## loaded via a namespace (and not attached):
-    ##   [1] splines_4.6.1               bitops_1.1-0               
+    ##   [1] splines_4.7.0               bitops_1.1-0               
     ##   [3] filelock_1.0.3              tibble_3.3.1               
-    ##   [5] hardhat_1.4.3               preprocessCore_1.77.0      
-    ##   [7] pROC_1.19.1                 rpart_4.1.27               
-    ##   [9] lifecycle_1.0.5             httr2_1.3.0                
-    ##  [11] doParallel_1.0.17           globals_0.20.0             
-    ##  [13] lattice_0.23-1              MASS_7.3-66                
-    ##  [15] MultiAssayExperiment_1.38.0 dendextend_1.19.1          
-    ##  [17] magrittr_2.0.5              limma_3.68.5               
-    ##  [19] plotly_4.12.1               sass_0.4.10                
-    ##  [21] rmarkdown_2.32              jquerylib_0.1.4            
-    ##  [23] yaml_2.3.12                 otel_0.2.0                 
-    ##  [25] MsCoreUtils_1.24.0          DBI_1.3.0                  
-    ##  [27] RColorBrewer_1.1-3          lubridate_1.9.5            
-    ##  [29] abind_1.4-8                 GenomicRanges_1.64.0       
-    ##  [31] purrr_1.2.2                 mixtools_2.0.0.1           
-    ##  [33] AnnotationFilter_1.36.0     nnet_7.3-21                
-    ##  [35] rappdirs_0.3.4              ipred_0.9-16               
-    ##  [37] lava_1.10                   listenv_1.1.0              
-    ##  [39] parallelly_1.48.0           pkgdown_2.2.1.9000         
-    ##  [41] ncdf4_1.24                  codetools_0.2-20           
-    ##  [43] DelayedArray_0.38.2         tidyselect_1.2.1           
-    ##  [45] Spectra_1.22.2              farver_2.1.2               
-    ##  [47] viridis_0.6.5               matrixStats_1.5.0          
-    ##  [49] BiocFileCache_3.2.0         Seqinfo_1.2.0              
-    ##  [51] jsonlite_2.0.0              caret_7.0-1                
-    ##  [53] e1071_1.7-17                PTMods_1.0.0               
-    ##  [55] survival_3.8-12             iterators_1.0.14           
-    ##  [57] systemfonts_1.3.2           foreach_1.5.2              
-    ##  [59] segmented_2.2-2             tools_4.6.1                
-    ##  [61] progress_1.2.3              ragg_1.5.2                 
-    ##  [63] glue_1.8.1                  prodlim_2026.03.11         
-    ##  [65] gridExtra_2.3.1             SparseArray_1.12.3         
-    ##  [67] mgcv_1.9-4                  xfun_0.62                  
-    ##  [69] MatrixGenerics_1.24.0       dplyr_1.2.1                
+    ##   [5] hardhat_1.4.4               preprocessCore_1.77.0      
+    ##   [7] rpart_4.1.27                lifecycle_1.0.5            
+    ##   [9] httr2_1.3.0                 doParallel_1.0.17          
+    ##  [11] globals_0.20.0              lattice_0.23-1             
+    ##  [13] MASS_7.3-66                 MultiAssayExperiment_1.41.2
+    ##  [15] dendextend_1.19.1           magrittr_2.0.5             
+    ##  [17] limma_4.1.4                 plotly_4.12.1              
+    ##  [19] sass_0.5.0                  rmarkdown_2.32             
+    ##  [21] jquerylib_0.1.4             yaml_2.3.12                
+    ##  [23] otel_0.3.0                  MsCoreUtils_1.27.0         
+    ##  [25] DBI_1.4.0                   RColorBrewer_1.1-3         
+    ##  [27] lubridate_1.9.5             abind_1.4-8                
+    ##  [29] GenomicRanges_1.67.0        purrr_1.2.2                
+    ##  [31] mixtools_2.0.0.1            AnnotationFilter_1.39.0    
+    ##  [33] nnet_7.3-21                 rappdirs_0.3.4             
+    ##  [35] ipred_0.9-16                lava_1.11                  
+    ##  [37] listenv_1.1.0               parallelly_1.50.0          
+    ##  [39] pkgdown_2.2.1.9000          ncdf4_1.24                 
+    ##  [41] codetools_0.2-20            DelayedArray_0.41.0        
+    ##  [43] tidyselect_1.2.1            Spectra_1.25.2             
+    ##  [45] farver_2.1.2                viridis_0.6.5              
+    ##  [47] matrixStats_1.5.0           BiocFileCache_3.5.0        
+    ##  [49] Seqinfo_1.5.0               jsonlite_2.0.0             
+    ##  [51] caret_7.1-0                 e1071_1.7-17               
+    ##  [53] PTMods_1.3.0                survival_3.8-13            
+    ##  [55] iterators_1.0.14            systemfonts_1.3.6          
+    ##  [57] foreach_1.5.2               segmented_2.3-0            
+    ##  [59] tools_4.7.0                 progress_1.2.3             
+    ##  [61] ragg_1.6.0                  glue_1.8.1                 
+    ##  [63] prodlim_2026.03.11          gridExtra_2.3.1            
+    ##  [65] SparseArray_1.15.0          BiocBaseUtils_1.17.0       
+    ##  [67] mgcv_1.9-5                  xfun_0.63                  
+    ##  [69] MatrixGenerics_1.27.0       dplyr_1.2.1                
     ##  [71] withr_3.0.3                 BiocManager_1.30.27        
-    ##  [73] fastmap_1.2.0               caTools_1.18.4             
+    ##  [73] fastmap_1.2.0               caTools_1.18.5             
     ##  [75] digest_0.6.39               timechange_0.4.0           
     ##  [77] R6_2.6.1                    colorspace_2.1-4           
-    ##  [79] textshaping_1.0.5           gtools_3.9.5               
-    ##  [81] lpSolve_5.6.23              biomaRt_2.68.6             
-    ##  [83] RSQLite_3.53.3              tidyr_1.3.2                
+    ##  [79] textshaping_1.1.0           gtools_3.9.5               
+    ##  [81] lpSolve_5.6.23              biomaRt_2.71.1             
+    ##  [83] RSQLite_3.54.1              tidyr_1.3.2                
     ##  [85] hexbin_1.28.6               data.table_1.18.6.1        
     ##  [87] recipes_1.4.0               FNN_1.1.4.1                
     ##  [89] class_7.3-24                prettyunits_1.2.0          
-    ##  [91] PSMatch_1.16.0              httr_1.4.9                 
-    ##  [93] htmlwidgets_1.6.4           S4Arrays_1.12.1            
-    ##  [95] ModelMetrics_1.2.2.2        pkgconfig_2.0.3            
-    ##  [97] gtable_0.3.6                timeDate_4052.112          
-    ##  [99] blob_1.3.0                  S7_0.2.2                   
-    ## [101] impute_1.86.0               XVector_0.52.0             
-    ## [103] htmltools_0.5.9             bookdown_0.48              
-    ## [105] MALDIquant_1.22.3           ProtGenerics_1.44.0        
-    ## [107] clue_0.3-68                 scales_1.4.0               
-    ## [109] png_0.1-9                   gower_1.0.2                
-    ## [111] knitr_1.52                  MetaboCoreUtils_1.20.1     
-    ## [113] reshape2_1.4.5              coda_0.19-4.1              
-    ## [115] nlme_3.1-171                curl_8.1.0                 
-    ## [117] proxy_0.4-29                cachem_1.1.0               
-    ## [119] stringr_1.6.0               KernSmooth_2.23-27         
-    ## [121] BiocVersion_3.23.1          parallel_4.6.1             
-    ## [123] mzID_1.50.0                 vsn_3.80.0                 
-    ## [125] desc_1.4.3                  pillar_1.11.1              
-    ## [127] vctrs_0.7.3                 pcaMethods_2.4.0           
-    ## [129] randomForest_4.7-1.2        dbplyr_2.6.0               
-    ## [131] xtable_1.8-8                evaluate_1.0.5             
-    ## [133] mvtnorm_1.4-2               cli_3.6.6                  
-    ## [135] compiler_4.6.1              rlang_1.3.0                
-    ## [137] crayon_1.5.3                future.apply_1.21.0        
-    ## [139] labeling_0.4.3              LaplacesDemon_16.1.8       
-    ## [141] mclust_6.1.3                QFeatures_1.22.0           
-    ## [143] affy_1.90.0                 plyr_1.8.9                 
-    ## [145] fs_2.1.0                    stringi_1.8.9              
-    ## [147] viridisLite_0.4.3           Biostrings_2.80.2          
-    ## [149] lazyeval_0.2.3              Matrix_1.7-6               
-    ## [151] ExperimentHub_3.2.2         hms_1.1.4                  
-    ## [153] bit64_4.8.6                 future_1.80.0              
-    ## [155] KEGGREST_1.52.2             statmod_1.5.2              
-    ## [157] AnnotationHub_4.2.2         SummarizedExperiment_1.42.0
-    ## [159] kernlab_0.9-33              igraph_2.3.4               
-    ## [161] memoise_2.0.1               affyio_1.82.0              
-    ## [163] bslib_0.12.0                sampling_2.11              
-    ## [165] bit_4.6.0
+    ##  [91] PSMatch_1.19.0              httr_1.4.9                 
+    ##  [93] htmlwidgets_1.6.4           S4Arrays_1.15.2            
+    ##  [95] pkgconfig_2.0.3             gtable_0.3.6               
+    ##  [97] timeDate_4052.112           blob_1.3.0                 
+    ##  [99] S7_1.0.1                    impute_1.89.0              
+    ## [101] XVector_0.55.0              htmltools_0.5.9            
+    ## [103] bookdown_0.48               MALDIquant_1.22.3          
+    ## [105] ProtGenerics_1.47.0         clue_0.3-68                
+    ## [107] scales_1.4.0                png_0.1-9                  
+    ## [109] gower_1.0.2                 knitr_1.52                 
+    ## [111] MetaboCoreUtils_1.23.0      reshape2_1.4.5             
+    ## [113] coda_0.19-4.1               nlme_3.1-173               
+    ## [115] curl_8.3.0                  proxy_0.4-29               
+    ## [117] cachem_1.1.0                stringr_1.6.0              
+    ## [119] KernSmooth_2.23-27          BiocVersion_3.25.1         
+    ## [121] parallel_4.7.0              mzID_1.53.0                
+    ## [123] vsn_3.83.0                  desc_1.4.3                 
+    ## [125] pillar_1.11.1               vctrs_0.7.4                
+    ## [127] pcaMethods_2.7.0            randomForest_4.7-1.2       
+    ## [129] dbplyr_2.6.0                xtable_1.8-8               
+    ## [131] evaluate_1.0.5              mvtnorm_1.5-0              
+    ## [133] cli_3.6.6                   compiler_4.7.0             
+    ## [135] rlang_1.3.0                 crayon_1.5.3               
+    ## [137] future.apply_1.21.0         labeling_0.4.3             
+    ## [139] LaplacesDemon_16.1.8        mclust_6.1.4               
+    ## [141] QFeatures_1.25.1            affy_1.93.0                
+    ## [143] plyr_1.8.9                  fs_2.1.0                   
+    ## [145] stringi_1.8.9               viridisLite_0.4.3          
+    ## [147] Biostrings_2.83.1           lazyeval_0.2.3             
+    ## [149] Matrix_1.7-7                ExperimentHub_3.5.0        
+    ## [151] hms_1.1.4                   future_1.83.0              
+    ## [153] bit64_4.8.6                 KEGGREST_1.55.0            
+    ## [155] statmod_1.5.2               AnnotationHub_4.5.0        
+    ## [157] SummarizedExperiment_1.45.0 kernlab_0.9-33             
+    ## [159] igraph_2.3.4                memoise_2.0.1              
+    ## [161] affyio_1.85.0               bslib_0.12.0               
+    ## [163] sampling_2.11               bit_4.6.0
 
 ## References
 
@@ -2732,9 +2770,9 @@ Springer New York. <http://had.co.nz/ggplot2/book>.
 
 [^5]: The identification data can also be passed as dedicated
     identification objects such as `mzRident` from the
-    *[mzR](https://bioconductor.org/packages/3.23/mzR)* package or
+    *[mzR](https://bioconductor.org/packages/3.25/mzR)* package or
     `mzID` from thr
-    *[mzID](https://bioconductor.org/packages/3.23/mzID)* package, or as
+    *[mzID](https://bioconductor.org/packages/3.25/mzID)* package, or as
     a `data.frame` - see `?addIdentifionData` for details.
 
 [^6]: The code to generate the histograms has been contributed by

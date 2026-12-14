@@ -108,8 +108,8 @@ function.
 #>  Number of spectra: 3 
 #>  MSn retention times: 17:08 - 18:47 minutes
 #> - - - Processing information - - -
-#> Data loaded: Tue Nov 24 22:45:57 2026 
-#>  MSnbase version: 2.41.0 
+#> Data loaded: Mon Dec 14 18:18:36 2026 
+#>  MSnbase version: 2.41.2 
 #> - - - Meta data  - - -
 #> phenoData
 #>   rowNames: 1
