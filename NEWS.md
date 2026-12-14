@@ -1,5 +1,10 @@
 # MSnbase 2.41
 
+## MSnbase 2.41.2
+
+- Revert code for `extractPrecSpectra()` to use `header()` instead of `fData()`
+  for `MSnExp` objects.
+
 ## MSnbase 2.41.1
 
 - Fix/update for R version 3.7.
