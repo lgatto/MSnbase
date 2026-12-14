@@ -35,7 +35,7 @@ precursorMz(bb)
 #> 645.3741 645.3741 
 processingData(bb)
 #> - - - Processing information - - -
-#> Data loaded: Mon Dec 14 18:16:35 2026 
-#> 1 (2) precursors (spectra) extracted: Mon Dec 14 18:16:35 2026 
+#> Data loaded: Mon Dec 14 19:11:05 2026 
+#> 1 (2) precursors (spectra) extracted: Mon Dec 14 19:11:05 2026 
 #>  MSnbase version: 2.41.2 
 ```

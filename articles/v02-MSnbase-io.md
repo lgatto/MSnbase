@@ -274,7 +274,7 @@ shown above and specifying that the data is comma-separated (with
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ## Quantitation data loaded: Mon Dec 14 18:20:09 2026  using readMSnSet. 
+    ## Quantitation data loaded: Mon Dec 14 19:13:50 2026  using readMSnSet. 
     ##  MSnbase version: 2.41.2
 
 #### The `MSnSet` class
