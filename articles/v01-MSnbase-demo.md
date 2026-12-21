@@ -10,8 +10,8 @@ classes and methods and (2) enabling the utilisation of throughput-high
 data analysis pipelines provided by the Bioconductor (Gentleman et al.
 2004) project.
 
-    ## Warning: replacing previous import 'BiocGenerics::version' by
-    ## 'BiocManager::version' when loading 'AnnotationHub'
+    ## Warning: replacing previous import 'S4Arrays::makeNindexFromArrayViewport' by
+    ## 'DelayedArray::makeNindexFromArrayViewport' when loading 'SummarizedExperiment'
 
 ## Foreword
 
@@ -43,11 +43,11 @@ use the Bioconductor support site: <https://support.bioconductor.org/>.
 
 ## Introduction
 
-*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* (Gatto and
-Lilley 2012) aims are providing a reproducible research framework to
-proteomics data analysis. It should allow researcher to easily mine mass
-spectrometry data, explore the data and its statistical properties and
-visually display these.
+*[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* (Laurent
+Gatto and Lilley 2012) aims are providing a reproducible research
+framework to proteomics data analysis. It should allow researcher to
+easily mine mass spectrometry data, explore the data and its statistical
+properties and visually display these.
 
 *[MSnbase](https://bioconductor.org/packages/3.25/MSnbase)* also aims at
 being compatible with the infrastructure implemented in Bioconductor, in
@@ -278,9 +278,9 @@ content:
   The experiment meta data associated with an *MSnExp* experiment is of
   class *MIAPE*. It stores general information about the experiment as
   well as MIAPE (Minimum Information About a Proteomics Experiment)
-  information Taylor et al. (2008). This meta-data can be accessed with
-  the `experimentData` method. When available, a summary of MIAPE-MS
-  data can be printed with the `msInfo` method. See
+  information Chris F. Taylor et al. (2008). This meta-data can be
+  accessed with the `experimentData` method. When available, a summary
+  of MIAPE-MS data can be printed with the `msInfo` method. See
   [`?MIAPE`](https://lgatto.github.io/MSnbase/reference/MIAPE-class.md)
   for more details.
 
@@ -404,7 +404,7 @@ data from SRM/MRM experiments.
 `mtof_tic`
 
     ## MChromatograms with 1 row and 1 column
-    ##      60163e90210a_7860
+    ##      12cd3694e9c5_7860
     ##         <Chromatogram>
     ## [1,]       length: 931
     ## phenoData with 1 variables
@@ -589,7 +589,7 @@ metadata, and keep the 6 from the *BSA* protein.
     ## - - - Processing information - - -
     ## Data loaded: Wed May 11 18:54:39 2011 
     ## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] 
-    ## Data [logically] subsetted 3 spectra: Mon Dec 14 19:13:14 2026 
+    ## Data [logically] subsetted 3 spectra: Mon Dec 21 11:25:52 2026 
     ##  MSnbase version: 1.1.22 
     ## - - - Meta data  - - -
     ## phenoData
@@ -703,7 +703,7 @@ objects into `data.frames`.
     ##  $ scan.number.s.          : num  2949 6534 5674 4782 5839 ...
     ##  $ acquisitionNum          : num  2949 6534 5674 4782 5839 ...
     ##  $ spectrumFile            : chr  "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" ...
-    ##  $ idFile                  : chr  "601642e79fd5_7857" "601642e79fd5_7857" "601642e79fd5_7857" "601642e79fd5_7857" ...
+    ##  $ idFile                  : chr  "12cd2a87127_7857" "12cd2a87127_7857" "12cd2a87127_7857" "12cd2a87127_7857" ...
     ##  $ MS.GF.RawScore          : num  10 12 8 -5 8 7 21 -31 -31 -3 ...
     ##  $ MS.GF.DeNovoScore       : num  101 121 74 160 241 214 196 165 165 59 ...
     ##  $ MS.GF.SpecEValue        : num  4.62e-08 7.26e-08 9.34e-08 1.27e-07 1.32e-07 ...
@@ -1194,8 +1194,8 @@ full trimmed experiment to the original 1.9 Mb.
     ## - - - Processing information - - -
     ## Data loaded: Wed May 11 18:54:39 2011 
     ## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] 
-    ## Curves <= 400 set to '0': Mon Dec 14 19:13:21 2026 
-    ## Spectra cleaned: Mon Dec 14 19:13:21 2026 
+    ## Curves <= 400 set to '0': Mon Dec 21 11:25:58 2026 
+    ## Spectra cleaned: Mon Dec 21 11:25:58 2026 
     ##  MSnbase version: 1.1.22 
     ## - - - Meta data  - - -
     ## phenoData
@@ -1304,9 +1304,9 @@ data is directly inherited from the *MSnExp* instance.
     ## - - - Processing information - - -
     ## Data loaded: Wed May 11 18:54:39 2011 
     ## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] 
-    ## Curves <= 400 set to '0': Mon Dec 14 19:13:21 2026 
-    ## Spectra cleaned: Mon Dec 14 19:13:21 2026 
-    ## iTRAQ4 quantification by trapezoidation: Mon Dec 14 19:13:23 2026 
+    ## Curves <= 400 set to '0': Mon Dec 21 11:25:58 2026 
+    ## Spectra cleaned: Mon Dec 21 11:25:58 2026 
+    ## iTRAQ4 quantification by trapezoidation: Mon Dec 21 11:26:00 2026 
     ##  MSnbase version: 1.1.22
 
 \
@@ -1564,7 +1564,7 @@ data:
 [`processingData`](https://lgatto.github.io/MSnbase/reference/pSet-class.md)`(``x``)`
 
     ## - - - Processing information - - -
-    ## Data imputation using min Mon Dec 14 19:13:26 2026 
+    ## Data imputation using min Mon Dec 21 11:26:02 2026 
     ##  MSnbase version: 1.15.6
 
 \
@@ -1649,7 +1649,7 @@ figure @ref(fig:miximp)).
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ## Data imputation using mixed Mon Dec 14 19:13:26 2026 
+    ## Data imputation using mixed Mon Dec 21 11:26:02 2026 
     ##  MSnbase version: 1.15.6
 
 Please read `?MsCoreUtils::impute_matix()` for a description of the
@@ -1816,13 +1816,13 @@ defined functions with `method=function(x) { ... }`. We will use the
     ## - - - Processing information - - -
     ## Data loaded: Wed May 11 18:54:39 2011 
     ## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] 
-    ## Curves <= 400 set to '0': Mon Dec 14 19:13:21 2026 
-    ## Spectra cleaned: Mon Dec 14 19:13:21 2026 
-    ## iTRAQ4 quantification by trapezoidation: Mon Dec 14 19:13:23 2026 
-    ## Subset [55,4][54,4] Mon Dec 14 19:13:24 2026 
-    ## Removed features with more than 0 NAs: Mon Dec 14 19:13:24 2026 
-    ## Dropped featureData's levels Mon Dec 14 19:13:24 2026 
-    ## Combined 54 features into 40 using median: Mon Dec 14 19:13:28 2026 
+    ## Curves <= 400 set to '0': Mon Dec 21 11:25:58 2026 
+    ## Spectra cleaned: Mon Dec 21 11:25:58 2026 
+    ## iTRAQ4 quantification by trapezoidation: Mon Dec 21 11:26:00 2026 
+    ## Subset [55,4][54,4] Mon Dec 21 11:26:00 2026 
+    ## Removed features with more than 0 NAs: Mon Dec 21 11:26:00 2026 
+    ## Dropped featureData's levels Mon Dec 21 11:26:00 2026 
+    ## Combined 54 features into 40 using median: Mon Dec 21 11:26:03 2026 
     ##  MSnbase version: 2.41.2
 
 Of interest is also the `iPQF` spectra-to-protein summarisation method,
@@ -1910,11 +1910,11 @@ extracted automatically from the feature meta-data using the default
 [`processingData`](https://lgatto.github.io/MSnbase/reference/pSet-class.md)`(``siquant``)`
 
     ## - - - Processing information - - -
-    ## Data loaded: Mon Dec 14 19:13:20 2026 
-    ## Filtered 2 unidentified peptides out [Mon Dec 14 19:13:20 2026] 
-    ## Quantitation by total ion current [Mon Dec 14 19:13:28 2026] 
-    ## Combined 3 features into 3 using sum: Mon Dec 14 19:13:28 2026 
-    ## Quantification by SIn [Mon Dec 14 19:13:28 2026] 
+    ## Data loaded: Mon Dec 21 11:25:57 2026 
+    ## Filtered 2 unidentified peptides out [Mon Dec 21 11:25:57 2026] 
+    ## Quantitation by total ion current [Mon Dec 21 11:26:04 2026] 
+    ## Combined 3 features into 3 using sum: Mon Dec 21 11:26:04 2026 
+    ## Quantification by SIn [Mon Dec 21 11:26:04 2026] 
     ##  MSnbase version: 2.41.2
 
 \
@@ -2375,7 +2375,7 @@ missing values inserted appropriately.
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ## Combined [27,4] and [24,4] MSnSets Mon Dec 14 19:13:35 2026 
+    ## Combined [27,4] and [24,4] MSnSets Mon Dec 21 11:26:09 2026 
     ##  MSnbase version: 2.41.2
 
 In summary, when experiments with different samples need to be combined
@@ -2493,13 +2493,13 @@ package.
 
 We are going to visualise the average data on a principle component
 (PCA) plot using the `plot2D` function from the
-*[pRoloc](https://bioconductor.org/packages/3.25/pRoloc)* package (Gatto
-et al. 2014). In addition, we are going to use the measure of dispersion
-to highlight averages with high variability by taking, for each protein,
-the maximum observed dispersion in the 4 samples. Note that in the
-default implementation, dispersions estimated from a single measurement
-(i.e. that had 2 missing values in our example) are set to 0; we will
-set these to the overal maximum observed dispersion.
+*[pRoloc](https://bioconductor.org/packages/3.25/pRoloc)* package (L.
+Gatto et al. 2014). In addition, we are going to use the measure of
+dispersion to highlight averages with high variability by taking, for
+each protein, the maximum observed dispersion in the 4 samples. Note
+that in the default implementation, dispersions estimated from a single
+measurement (i.e. that had 2 missing values in our example) are set to
+0; we will set these to the overal maximum observed dispersion.
 
 \
 `disp`` ``<-`` `[`rowMax`](https://rdrr.io/pkg/Biobase/man/rowQ.html)`(`[`fData`](https://rdrr.io/pkg/Biobase/man/featureData.html)`(``avgtan``)``$``disp``)`\
@@ -2534,7 +2534,7 @@ the `topN` method.
 
 ## Session information
 
-    ## R Under development (unstable) (2026-12-10 r91052)
+    ## R Under development (unstable) (2026-12-17 r91109)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -2559,13 +2559,13 @@ the `topN` method.
     ## 
     ## other attached packages:
     ##  [1] gplots_3.3.0         MsDataHub_1.15.0     pRoloc_1.55.0       
-    ##  [4] BiocParallel_1.49.0  MLInterfaces_1.95.0  cluster_2.1.8.3     
+    ##  [4] BiocParallel_1.49.2  MLInterfaces_1.95.0  cluster_2.1.8.3     
     ##  [7] annotate_1.93.0      XML_3.99-0.25        AnnotationDbi_1.77.1
     ## [10] IRanges_2.49.0       pRolocdata_1.51.0    Rdisop_1.75.0       
     ## [13] zoo_1.9-1            MSnbase_2.41.2       S4Vectors_0.53.1    
     ## [16] Biobase_2.75.1       BiocGenerics_0.61.1  generics_0.1.4      
     ## [19] mzR_2.49.0           Rcpp_1.1.2           ggplot2_4.0.5       
-    ## [22] BiocStyle_2.43.0    
+    ## [22] BiocStyle_2.43.1    
     ## 
     ## loaded via a namespace (and not attached):
     ##   [1] splines_4.7.0               bitops_1.1-0               
@@ -2573,25 +2573,25 @@ the `topN` method.
     ##   [5] hardhat_1.4.4               preprocessCore_1.77.0      
     ##   [7] rpart_4.1.27                lifecycle_1.0.5            
     ##   [9] httr2_1.3.0                 doParallel_1.0.17          
-    ##  [11] globals_0.20.0              lattice_0.23-1             
+    ##  [11] globals_0.21.0              lattice_0.23-1             
     ##  [13] MASS_7.3-66                 MultiAssayExperiment_1.41.2
     ##  [15] dendextend_1.19.1           magrittr_2.0.5             
-    ##  [17] limma_4.1.4                 plotly_4.12.1              
+    ##  [17] limma_4.1.5                 plotly_4.12.1              
     ##  [19] sass_0.5.0                  rmarkdown_2.32             
     ##  [21] jquerylib_0.1.4             yaml_2.3.12                
     ##  [23] otel_0.3.0                  MsCoreUtils_1.27.0         
     ##  [25] DBI_1.4.0                   RColorBrewer_1.1-3         
     ##  [27] lubridate_1.9.5             abind_1.4-8                
-    ##  [29] GenomicRanges_1.67.0        purrr_1.2.2                
+    ##  [29] GenomicRanges_1.67.0        purrr_1.3.0                
     ##  [31] mixtools_2.0.0.1            AnnotationFilter_1.39.0    
     ##  [33] nnet_7.3-21                 rappdirs_0.3.4             
-    ##  [35] ipred_0.9-16                lava_1.11                  
-    ##  [37] listenv_1.1.0               parallelly_1.50.0          
+    ##  [35] ipred_0.9-16                lava_1.12                  
+    ##  [37] listenv_1.2.0               parallelly_1.50.0          
     ##  [39] pkgdown_2.2.1.9000          ncdf4_1.24                 
     ##  [41] codetools_0.2-20            DelayedArray_0.41.0        
     ##  [43] tidyselect_1.2.1            Spectra_1.25.2             
     ##  [45] farver_2.1.2                viridis_0.6.5              
-    ##  [47] matrixStats_1.5.0           BiocFileCache_3.5.0        
+    ##  [47] matrixStats_1.6.0           BiocFileCache_3.5.0        
     ##  [49] Seqinfo_1.5.0               jsonlite_2.0.0             
     ##  [51] caret_7.1-0                 e1071_1.7-17               
     ##  [53] PTMods_1.3.0                survival_3.8-13            
@@ -2601,9 +2601,9 @@ the `topN` method.
     ##  [61] ragg_1.6.0                  glue_1.8.1                 
     ##  [63] prodlim_2026.03.11          gridExtra_2.3.1            
     ##  [65] SparseArray_1.15.0          BiocBaseUtils_1.17.0       
-    ##  [67] mgcv_1.9-5                  xfun_0.63                  
+    ##  [67] mgcv_1.9-5                  xfun_0.64                  
     ##  [69] MatrixGenerics_1.27.0       dplyr_1.2.1                
-    ##  [71] withr_3.0.3                 BiocManager_1.30.27        
+    ##  [71] withr_3.0.3                 BiocManager_1.30.28        
     ##  [73] fastmap_1.2.0               caTools_1.18.5             
     ##  [75] digest_0.6.39               timechange_0.4.0           
     ##  [77] R6_2.6.1                    colorspace_2.1-4           
@@ -2614,7 +2614,7 @@ the `topN` method.
     ##  [87] recipes_1.4.0               FNN_1.1.4.1                
     ##  [89] class_7.3-24                prettyunits_1.2.0          
     ##  [91] PSMatch_1.19.0              httr_1.4.9                 
-    ##  [93] htmlwidgets_1.6.4           S4Arrays_1.15.2            
+    ##  [93] htmlwidgets_1.6.4           S4Arrays_1.15.5            
     ##  [95] pkgconfig_2.0.3             gtable_0.3.6               
     ##  [97] timeDate_4052.112           blob_1.3.0                 
     ##  [99] S7_1.0.1                    impute_1.89.0              
@@ -2632,7 +2632,7 @@ the `topN` method.
     ## [123] vsn_3.83.0                  desc_1.4.3                 
     ## [125] pillar_1.11.1               vctrs_0.7.4                
     ## [127] pcaMethods_2.7.0            randomForest_4.7-1.2       
-    ## [129] dbplyr_2.6.0                xtable_1.8-8               
+    ## [129] dbplyr_2.6.1                xtable_1.8-8               
     ## [131] evaluate_1.0.5              mvtnorm_1.5-0              
     ## [133] cli_3.6.6                   compiler_4.7.0             
     ## [135] rlang_1.3.0                 crayon_1.5.3               
@@ -2642,10 +2642,10 @@ the `topN` method.
     ## [143] plyr_1.8.9                  fs_2.1.0                   
     ## [145] stringi_1.8.9               viridisLite_0.4.3          
     ## [147] Biostrings_2.83.1           lazyeval_0.2.3             
-    ## [149] Matrix_1.7-7                ExperimentHub_3.5.0        
+    ## [149] Matrix_1.7-8                ExperimentHub_3.5.0        
     ## [151] hms_1.1.4                   future_1.83.0              
     ## [153] bit64_4.8.6                 KEGGREST_1.55.0            
-    ## [155] statmod_1.5.2               AnnotationHub_4.5.0        
+    ## [155] statmod_1.5.3               AnnotationHub_4.5.1        
     ## [157] SummarizedExperiment_1.45.0 kernlab_0.9-33             
     ## [159] igraph_2.3.4                memoise_2.0.1              
     ## [161] affyio_1.85.0               bslib_0.12.0               
@@ -2653,30 +2653,30 @@ the `topN` method.
 
 ## References
 
-Bolstad, B M, R A Irizarry, M Astrand, and T P Speed. 2003. “[A
+Bolstad, B. M., R. A. Irizarry, M. Astrand, and T. P. Speed. 2003. “[A
 Comparison of Normalization Methods for High Density Oligonucleotide
 Array Data Based on Variance and
 Bias.](https://www.ncbi.nlm.nih.gov/pubmed/12538238)” *Bioinformatics*
 19 (2): 185–93.
 
-Bond, N J, P V Shliaha, K S Lilley, and L Gatto. 2013. “Improving
+Bond, N. J., P. V. Shliaha, K. S. Lilley, and L. Gatto. 2013. “Improving
 Qualitative and Quantitative Performance for MS$`^E`$-Based Label-Free
 Proteomics.” *J Proteome Res* 12 (6): 2340–53.
 <https://doi.org/10.1021/pr300776t>.
 
-Foster, Joseph M, Sven Degroeve, Laurent Gatto, et al. 2011. “A
+Foster, Joseph M., Sven Degroeve, Laurent Gatto, et al. 2011. “A
 Posteriori Quality Control for the Curation and Reuse of Public
 Proteomics Data.” *Proteomics* 11 (11): 2182–94.
 <https://doi.org/10.1002/pmic.201000602>.
 
-Gatto, Laurent, and Kathryn S Lilley. 2012. “MSnbase – an R/Bioconductor
-Package for Isobaric Tagged Mass Spectrometry Data Visualization,
-Processing and Quantitation.” *Bioinformatics* 28 (2): 288–89.
-<https://doi.org/10.1093/bioinformatics/btr645>.
+Gatto, Laurent, and Kathryn S. Lilley. 2012. “MSnbase – an
+R/Bioconductor Package for Isobaric Tagged Mass Spectrometry Data
+Visualization, Processing and Quantitation.” *Bioinformatics* 28 (2):
+288–89. <https://doi.org/10.1093/bioinformatics/btr645>.
 
-Gatto, L, L M Breckels, S Wieczorek, T Burger, and K S Lilley. 2014.
-“Mass-Spectrometry-Based Spatial Proteomics Data Analysis Using pRoloc
-and pRolocdata.” *Bioinformatics* 30 (9): 1322–24.
+Gatto, L., L. M. Breckels, S. Wieczorek, T. Burger, and K. S. Lilley.
+2014. “Mass-Spectrometry-Based Spatial Proteomics Data Analysis Using
+pRoloc and pRolocdata.” *Bioinformatics* 30 (9): 1322–24.
 <https://doi.org/10.1093/bioinformatics/btu013>.
 
 Gentleman, Robert C., Vincent J. Carey, Douglas M. Bates, et al. 2004.
@@ -2684,11 +2684,11 @@ Gentleman, Robert C., Vincent J. Carey, Douglas M. Bates, et al. 2004.
 Bioinformatics.” *Genome Biol* 5 (10): –80.
 <https://doi.org/10.1186/gb-2004-5-10-r80>.
 
-Gibb, S, and K Strimmer. 2012. “MALDIquant: A Versatile R Package for
+Gibb, S., and K. Strimmer. 2012. “MALDIquant: A Versatile R Package for
 the Analysis of Mass Spectrometry Data.” *Bioinformatics* 28 (17):
 2270–71. <https://doi.org/10.1093/bioinformatics/bts447>.
 
-Griffin, N M, J Yu, F Long, et al. 2010. “Label-Free, Normalized
+Griffin, N. M., J. Yu, F. Long, et al. 2010. “Label-Free, Normalized
 Quantification of Complex Mass Spectrometry Data for Proteomic
 Analysis.” *Nat Biotechnol* 28 (1): 83–89.
 <https://doi.org/10.1038/nbt.1592>.
@@ -2703,33 +2703,35 @@ mzIdentML Data Standard for Mass Spectrometry-Based Proteomics Results.”
 *Molecular & Cellular Proteomics* 11 (7).
 <https://doi.org/10.1074/mcp.M111.014381>.
 
-Karp, Natasha A, Wolfgang Huber, Pawel G Sadowski, Philip D Charles,
-Svenja V Hester, and Kathryn S Lilley. 2010. “Addressing Accuracy and
+Karp, Natasha A., Wolfgang Huber, Pawel G. Sadowski, Philip D. Charles,
+Svenja V. Hester, and Kathryn S. Lilley. 2010. “Addressing Accuracy and
 Precision Issues in iTRAQ Quantitation.” *Mol. Cell Proteomics* 9 (9):
 1885–97. <https://doi.org/10.1074/mcp.M900628-MCP200>.
 
-Lazar, C, L Gatto, M Ferro, C Bruley, and T Burger. 2016. “Accounting
-for the Multiple Natures of Missing Values in Label-Free Quantitative
-Proteomics Data Sets to Compare Imputation Strategies.” *J Proteome Res*
-15 (4): 1116–25. <https://doi.org/10.1021/acs.jproteome.5b00981>.
+Lazar, C., L. Gatto, M. Ferro, C. Bruley, and T. Burger. 2016.
+“Accounting for the Multiple Natures of Missing Values in Label-Free
+Quantitative Proteomics Data Sets to Compare Imputation Strategies.” *J
+Proteome Res* 15 (4): 1116–25.
+<https://doi.org/10.1021/acs.jproteome.5b00981>.
 
 Martens, Lennart, Matthew Chambers, Marc Sturm, et al. 2010. “mzML - a
 Community Standard for Mass Spectrometry Data.” *Molecular & Cellular
 Proteomics : MCP*, ahead of print.
 <https://doi.org/10.1074/mcp.R110.000133>.
 
-Orchard, Sandra, Luisa Montechi-Palazzi, Eric W Deutsch, et al. 2007.
+Orchard, Sandra, Luisa Montechi-Palazzi, Eric W. Deutsch, et al. 2007.
 “Five Years of Progress in the Standardization of Proteomics Data 4th
 Annual Spring Workshop of the HUPO-Proteomics Standards Initiative April
 23-25, 2007 Ecole Nationale Supérieure (ENS), Lyon, France.”
 *Proteomics* 7 (19): 3436–40. <https://doi.org/10.1002/pmic.200700658>.
 
-Paoletti, A C, T J Parmely, C Tomomori-Sato, et al. 2006. “Quantitative
-Proteomic Analysis of Distinct Mammalian Mediator Complexes Using
-Normalized Spectral Abundance Factors.” *Proc Natl Acad Sci U S A* 103
-(50): 18928–33. <https://doi.org/10.1073/pnas.0606379103>.
+Paoletti, A. C., T. J. Parmely, C. Tomomori-Sato, et al. 2006.
+“Quantitative Proteomic Analysis of Distinct Mammalian Mediator
+Complexes Using Normalized Spectral Abundance Factors.” *Proc Natl Acad
+Sci U S A* 103 (50): 18928–33.
+<https://doi.org/10.1073/pnas.0606379103>.
 
-Pedrioli, Patrick G A, Jimmy K Eng, Robert Hubley, et al. 2004. “A
+Pedrioli, Patrick G. A., Jimmy K. Eng, Robert Hubley, et al. 2004. “A
 Common Open Representation of Mass Spectrometry Data and Its Application
 to Proteomics Research.” *Nat. Biotechnol.* 22 (11): 1459–66.
 <https://doi.org/10.1038/nbt1031>.
@@ -2738,12 +2740,12 @@ R Development Core Team. 2011. *R: A Language and Environment for
 Statistical Computing*. R Foundation for Statistical Computing.
 <http://www.R-project.org/>.
 
-Tan, Denise J, Heidi Dvinge, Andy Christoforou, Paul Bertone, Alfonso A
-Martinez, and Kathryn S Lilley. 2009. “Mapping Organelle Proteins and
-Protein Complexes in Drosophila Melanogaster.” *J Proteome Res* 8 (6):
-2667–78. <https://doi.org/10.1021/pr800866n>.
+Tan, Denise J., Heidi Dvinge, Andy Christoforou, Paul Bertone, Alfonso
+A. Martinez, and Kathryn S. Lilley. 2009. “Mapping Organelle Proteins
+and Protein Complexes in Drosophila Melanogaster.” *J Proteome Res* 8
+(6): 2667–78. <https://doi.org/10.1021/pr800866n>.
 
-Taylor, Chris F, Pierre-Alain Binz, Ruedi Aebersold, et al. 2008.
+Taylor, Chris F., Pierre-Alain Binz, Ruedi Aebersold, et al. 2008.
 “Guidelines for Reporting the Use of Mass Spectrometry in Proteomics.”
 *Nat. Biotechnol.* 26 (8): 860–61.
 <https://doi.org/10.1038/nbt0808-860>.

@@ -47,14 +47,13 @@ documentation page in the
 Below we load the required packages and read the MS data.
 
 \
-[`library`](https://rdrr.io/r/base/library.html)`(`[`"MSnbase"`](https://lgatto.github.io/MSnbase)`)`\
-\
-`fl`` ``<-`` ``MsDataHub``::`[`X20171016_POOL_POS_3_105.134.mzML`](https://rformassspectrometry.github.io/MsDataHub/reference/sciex.html)`(``)`
+[`library`](https://rdrr.io/r/base/library.html)`(`[`"MSnbase"`](https://lgatto.github.io/MSnbase)`)`
 
-    ## Warning: replacing previous import 'BiocGenerics::version' by
-    ## 'BiocManager::version' when loading 'AnnotationHub'
+    ## Warning: replacing previous import 'S4Arrays::makeNindexFromArrayViewport' by
+    ## 'DelayedArray::makeNindexFromArrayViewport' when loading 'SummarizedExperiment'
 
 \
+`fl`` ``<-`` ``MsDataHub``::`[`X20171016_POOL_POS_3_105.134.mzML`](https://rformassspectrometry.github.io/MsDataHub/reference/sciex.html)`(``)`\
 `data_prof`` ``<-`` `[`readMSData`](https://lgatto.github.io/MSnbase/reference/readMSData.md)`(``fl``, mode ``=`` ``"onDisk"``, centroided. ``=`` ``FALSE``)`
 
 We next extract the profile MS data for the \[M+H\]+ adduct of serine
@@ -33949,15 +33948,15 @@ identified centroids.
 
 ## References
 
-Chambers, M C, B Maclean, R Burke, et al. 2012. “A Cross-Platform
+Chambers, M. C., B. Maclean, R. Burke, et al. 2012. “A Cross-Platform
 Toolkit for Mass Spectrometry and Proteomics.” *Nat Biotechnol* 30 (10):
 918–20. <https://doi.org/10.1038/nbt.2377>.
 
-Savitzky, Abraham, and M J E Golay. 1964. “Smoothing and Differentiation
-of Data by Simplified Least Squares Procedures.” *Analytical Chemistry*
-36 (8): 1627–39.
+Savitzky, Abraham, and M. J. E. Golay. 1964. “Smoothing and
+Differentiation of Data by Simplified Least Squares Procedures.”
+*Analytical Chemistry* 36 (8): 1627–39.
 
-Smith, Rob, Andrew D Mathis, Dan Ventura, and John T Prince. 2014.
+Smith, Rob, Andrew D. Mathis, Dan Ventura, and John T. Prince. 2014.
 “Proteomics, lipidomics, metabolomics: a mass spectrometry tutorial from
 a computer scientist’s point of view.” *BMC Bioinformatics* 15 Suppl 7
 (Suppl 7): S9.

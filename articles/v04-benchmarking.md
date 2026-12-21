@@ -1,5 +1,8 @@
 # MSnbase benchmarking
 
+    ## Warning: replacing previous import 'S4Arrays::makeNindexFromArrayViewport' by
+    ## 'DelayedArray::makeNindexFromArrayViewport' when loading 'SummarizedExperiment'
+
 ## Introduction
 
 In this vignette, we will document various timings and benchmarkings of
@@ -19,12 +22,7 @@ the *[MsDataHub](https://bioconductor.org/packages/3.25/MsDataHub)*
 package
 
 \
-[`library`](https://rdrr.io/r/base/library.html)`(`[`"MsDataHub"`](https://rformassspectrometry.github.io/MsDataHub)`)`
-
-    ## Warning: replacing previous import 'BiocGenerics::version' by
-    ## 'BiocManager::version' when loading 'AnnotationHub'
-
-\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`"MsDataHub"`](https://rformassspectrometry.github.io/MsDataHub)`)`\
 `f`` ``<-`` `[`TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01.20141210.mzML.gz`](https://rformassspectrometry.github.io/MsDataHub/reference/PXD000001.html)`(``)`
 
     ## see ?MsDataHub and browseVignettes('MsDataHub') for documentation
@@ -54,7 +52,7 @@ needed for this operation.
 `                                centroided. ``=`` ``TRUE``)``)`
 
     ##    user  system elapsed 
-    ##  40.927   0.760  41.255
+    ##  32.263   0.399  32.449
 
 Next, we use the `readMSData` function to generate an on-disk
 representation of the same data by setting `mode = "onDisk"`.
@@ -69,7 +67,7 @@ representation of the same data by setting `mode = "onDisk"`.
     ## OnDiskMSnExp object: 2
 
     ##    user  system elapsed 
-    ## 232.101  50.705 272.294
+    ## 199.139  40.073 232.401
 
 Creating the on-disk experiment is considerable faster and scales to
 much bigger, multi-file data, both in terms of object creation time, but
@@ -131,15 +129,15 @@ spectrum in-memory (i.e. pre-loaded and constructed) and on-disk
 
     ## Unit: microseconds
     ##             expr          min           lq         mean       median
-    ##   spectra(inmem)     1036.116     1173.052 1.977323e+03 2.014659e+03
-    ##     inmem[[200]]       18.074       22.021 5.519810e+01 5.311450e+01
-    ##  spectra(ondisk)  3975586.397  3979600.607 4.006988e+06 3.999539e+06
-    ##    ondisk[[200]] 18580164.077 18612149.077 1.865408e+07 1.866550e+07
+    ##   spectra(inmem)      743.195     1251.341 1.625183e+03 1.657365e+03
+    ##     inmem[[200]]       23.154       31.808 6.016060e+01 5.683450e+01
+    ##  spectra(ondisk)  3273262.958  3283531.371 3.305080e+06 3.293899e+06
+    ##    ondisk[[200]] 16085486.943 16130142.840 1.620213e+07 1.623154e+07
     ##            uq          max neval
-    ##      2070.157     3459.533    10
-    ##        71.674      128.249    10
-    ##   4022279.956  4080593.446    10
-    ##  18683077.810 18710905.962    10
+    ##      1980.957     2365.688    10
+    ##        72.057      116.754    10
+    ##   3331094.232  3360862.767    10
+    ##  16270126.890 16274828.762    10
 
 While it takes order or magnitudes more time to access the data
 on-the-fly rather than a pre-generated spectrum, accessing all spectra
@@ -165,13 +163,13 @@ for on-disk data:
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``inmem``[``i``]``)`
 
     ##    user  system elapsed 
-    ##   0.118   0.001   0.119
+    ##   0.094   0.000   0.094
 
 \
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``ondisk``[``i``]``)`
 
     ##    user  system elapsed 
-    ##  19.009   0.756  19.366
+    ##  16.428   0.782  16.821
 
 Operations on the spectra data, such as peak picking, smoothing,
 cleaning, … are cleverly cached and only applied when the data is
@@ -190,14 +188,14 @@ names).
 `                            method ``=`` ``"max"``)``)`
 
     ##    user  system elapsed 
-    ##   2.367   1.366   1.576
+    ##   1.665   1.265   1.149
 
 \
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``eod`` ``<-`` `[`quantify`](https://lgatto.github.io/MSnbase/reference/quantify-methods.md)`(``ondisk``[``1``:``100``]``, reporters ``=`` ``TMT6``,`\
 `                            method ``=`` ``"max"``)``)`
 
     ##    user  system elapsed 
-    ##  19.234   0.920  19.537
+    ##  15.403   0.626  16.994
 
 \
 [`all.equal`](https://rdrr.io/r/base/all.equal.html)`(``eim``, ``eod``, check.attributes ``=`` ``FALSE``)`

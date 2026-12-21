@@ -97,8 +97,8 @@ document.addEventListener("DOMContentLoaded", function() {
     if (links[i].hostname != window.location.hostname)
       links[i].target = '_blank';
 });
-</script><pre><code><span><span class="co">## Warning: replacing previous import 'BiocGenerics::version' by</span></span>
-<span><span class="co">## 'BiocManager::version' when loading 'AnnotationHub'</span></span></code></pre>
+</script><pre><code><span><span class="co">## Warning: replacing previous import 'S4Arrays::makeNindexFromArrayViewport' by</span></span>
+<span><span class="co">## 'DelayedArray::makeNindexFromArrayViewport' when loading 'SummarizedExperiment'</span></span></code></pre>
 <div class="section level2">
 <h2 class="unnumbered" id="foreword">Foreword<a class="anchor" aria-label="anchor" href="#foreword"></a>
 </h2>
@@ -131,10 +131,11 @@ may want to use the Bioconductor support site: <a href="https://support.biocondu
 <h2 id="sec:intro">Introduction<a class="anchor" aria-label="anchor" href="#sec:intro"></a>
 </h2>
 <p><em><a href="https://bioconductor.org/packages/3.25/MSnbase" class="external-link">MSnbase</a></em>
-<span class="citation">(Gatto and Lilley 2012)</span> aims are providing
-a reproducible research framework to proteomics data analysis. It should
-allow researcher to easily mine mass spectrometry data, explore the data
-and its statistical properties and visually display these.</p>
+<span class="citation">(Laurent Gatto and Lilley 2012)</span> aims are
+providing a reproducible research framework to proteomics data analysis.
+It should allow researcher to easily mine mass spectrometry data,
+explore the data and its statistical properties and visually display
+these.</p>
 <p><em><a href="https://bioconductor.org/packages/3.25/MSnbase" class="external-link">MSnbase</a></em>
 also aims at being compatible with the infrastructure implemented in
 Bioconductor, in particular <em><a href="https://bioconductor.org/packages/3.25/Biobase" class="external-link">Biobase</a></em>.
@@ -355,8 +356,8 @@ references therein for additional background information.</p>
 <p>The experiment meta data associated with an <em>MSnExp</em>
 experiment is of class <em>MIAPE</em>. It stores general information
 about the experiment as well as MIAPE (Minimum Information About a
-Proteomics Experiment) information <span class="citation">Taylor et al.
-(2008)</span>. This meta-data can be accessed with the
+Proteomics Experiment) information <span class="citation">Chris F.
+Taylor et al. (2008)</span>. This meta-data can be accessed with the
 <code>experimentData</code> method. When available, a summary of
 MIAPE-MS data can be printed with the <code>msInfo</code> method. See
 <code><a href="../reference/MIAPE-class.html">?MIAPE</a></code> for more details.</p>
@@ -451,11 +452,11 @@ See <code><a href="../reference/ReporterIons-class.html">?ReporterIons</a></code
 </h3>
 <p>Chromatographic data, i.e. intensity values along the retention time
 dimension for a given
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
 range/slice, can be extracted with the <code>chromatogram</code> method.
 Below we read a file from the <a href="https://rformassspectrometry.github.io/MsDataHub/" class="external-link">MsDataHub</a>
 package and extract the (MS level 1) chromatogram. Without providing an
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
 and a retention time range the function returns the total ion
 chromatogram (TIC) for each file within the <code>MSnExp</code> or
 <code>OnDiskMSnExp</code> object. See also section @ref(sec:io3) for
@@ -469,7 +470,7 @@ importing chromatographic data from SRM/MRM experiments.</p>
 <span><span class="va">mtof_tic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/chromatogram-MSnExp-method.html">chromatogram</a></span><span class="op">(</span><span class="va">mtof</span><span class="op">)</span></span>
 <span><span class="va">mtof_tic</span></span></code></pre></div>
 <pre><code><span><span class="co">## MChromatograms with 1 row and 1 column</span></span>
-<span><span class="co">##      60163e90210a_7860</span></span>
+<span><span class="co">##      12cd3694e9c5_7860</span></span>
 <span><span class="co">##         &lt;Chromatogram&gt;</span></span>
 <span><span class="co">## [1,]       length: 931</span></span>
 <span><span class="co">## phenoData with 1 variables</span></span>
@@ -481,14 +482,14 @@ object (note the <em>s</em>) which holds multiple
 <code>Chromatogram</code> objects and arranges them in a two-dimensional
 grid with columns representing files/samples of the <code>MSnExp</code>
 or <code>OnDiskMSnExp</code> object and rows
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>-retention
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>-retention
 time ranges. In the example above the <code>Chromatograms</code> object
 contains only a single <code>Chromatogram</code> object. Below we access
 this chromatogram object. Similar to the <code>Spectrum</code> objects,
 <code>Chromatogram</code> objects provide the accessor functions
 <code>intensity</code> and <code>rtime</code> to access the data, as
 well as the <code>mz</code> function, that returns the
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
 range of the chromatogram.</p>
 <div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mtof_tic</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">]</span></span></code></pre></div>
@@ -511,7 +512,7 @@ range of the chromatogram.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/Spectrum-class.html">mz</a></span><span class="op">(</span><span class="va">mtof_tic</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] 105.0002 134.0000</span></span></code></pre>
 <p>To extract the base peak chromatogram (the largest peak along the
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
 dimension for each retention time/spectrum) we set the
 <code>aggregationFun</code> argument to <code>"max"</code>.</p>
 <div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
@@ -530,14 +531,14 @@ specific ions.</p>
 </h3>
 <p>The <em>MSmap</em> class can be used to isolate specific slices of
 interest from a complete MS acquisition by specifying
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
 and retention time ranges. One needs a raw data file in a format
 supported by <em><a href="https://bioconductor.org/packages/3.25/mzR" class="external-link">mzR</a></em>’s
 <code>openMSfile</code> (<code>mzML</code>, <code>mzXML</code>, …).
 Below we first download a raw data file from the PRIDE repository and
 create an <em>MSmap</em> containing all the MS1 spectra between acquired
 between 30 and 35 minutes and peaks between 521 and 523
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>.
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>.
 See <code><a href="../reference/MSmap-class.html">?MSmap</a></code> for details.</p>
 <div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## downloads the data</span></span>
@@ -584,7 +585,7 @@ Heat map of a chunk of the MS data.
 <p>To produce figure @ref(fig:map3d2), we create a second <em>MSmap</em>
 object containing the first two MS1 spectra of the first map (object
 <code>M</code> above) and all intermediate MS2 spectra and display
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
 values between 100 and 1000.</p>
 <div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">i</span> <span class="op">&lt;-</span> <span class="va">ms1</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.html" class="external-link">which</a></span><span class="op">(</span><span class="va">rtsel</span><span class="op">)</span><span class="op">]</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
@@ -639,7 +640,7 @@ protein.</p>
 <span><span class="co">## - - - Processing information - - -</span></span>
 <span><span class="co">## Data loaded: Wed May 11 18:54:39 2011 </span></span>
 <span><span class="co">## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] </span></span>
-<span><span class="co">## Data [logically] subsetted 3 spectra: Mon Dec 14 19:13:14 2026 </span></span>
+<span><span class="co">## Data [logically] subsetted 3 spectra: Mon Dec 21 11:25:52 2026 </span></span>
 <span><span class="co">##  MSnbase version: 1.1.22 </span></span>
 <span><span class="co">## - - - Meta data  - - -</span></span>
 <span><span class="co">## phenoData</span></span>
@@ -691,7 +692,7 @@ method which, in contrast to the <code>plot</code> method for
 <code>plot</code> method is implemented for <code>Chromatogram</code>
 and <code>MChromatograms</code> classes. The latter plots all
 chromatograms for the same
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>-rt
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>-rt
 range of all files in an experiment (i.e. for one row in the
 <code>MChromatograms</code> object) into one plot.</p>
 <div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
@@ -744,7 +745,7 @@ identification data objects into <code>data.frames</code>.</p>
 <span><span class="co">##  $ scan.number.s.          : num  2949 6534 5674 4782 5839 ...</span></span>
 <span><span class="co">##  $ acquisitionNum          : num  2949 6534 5674 4782 5839 ...</span></span>
 <span><span class="co">##  $ spectrumFile            : chr  "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" "TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01-20141210.mzML" ...</span></span>
-<span><span class="co">##  $ idFile                  : chr  "601642e79fd5_7857" "601642e79fd5_7857" "601642e79fd5_7857" "601642e79fd5_7857" ...</span></span>
+<span><span class="co">##  $ idFile                  : chr  "12cd2a87127_7857" "12cd2a87127_7857" "12cd2a87127_7857" "12cd2a87127_7857" ...</span></span>
 <span><span class="co">##  $ MS.GF.RawScore          : num  10 12 8 -5 8 7 21 -31 -31 -3 ...</span></span>
 <span><span class="co">##  $ MS.GF.DeNovoScore       : num  101 121 74 160 241 214 196 165 165 59 ...</span></span>
 <span><span class="co">##  $ MS.GF.SpecEValue        : num  4.62e-08 7.26e-08 9.34e-08 1.27e-07 1.32e-07 ...</span></span>
@@ -1067,12 +1068,12 @@ output.</div>
 </div>
 <p>The <code>plotMzDelta</code> method<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;The code to generate the histograms has been contributed
 by Guangchuang Yu.&lt;/p&gt;"><sup>6</sup></a> implements the
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
 delta plot from <span class="citation">(Foster et al. 2011)</span> The
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
 delta plot illustrates the suitability of MS2 spectra for identification
 by plotting the
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
 differences of the most intense peaks. The resulting histogram should
 optimally shown outstanding bars at amino acid residu masses. More
 details and parameters are described in the method documentation
@@ -1178,8 +1179,8 @@ experiment to the original 1.9 Mb.</p>
 <span><span class="co">## - - - Processing information - - -</span></span>
 <span><span class="co">## Data loaded: Wed May 11 18:54:39 2011 </span></span>
 <span><span class="co">## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] </span></span>
-<span><span class="co">## Curves &lt;= 400 set to '0': Mon Dec 14 19:13:21 2026 </span></span>
-<span><span class="co">## Spectra cleaned: Mon Dec 14 19:13:21 2026 </span></span>
+<span><span class="co">## Curves &lt;= 400 set to '0': Mon Dec 21 11:25:58 2026 </span></span>
+<span><span class="co">## Spectra cleaned: Mon Dec 21 11:25:58 2026 </span></span>
 <span><span class="co">##  MSnbase version: 1.1.22 </span></span>
 <span><span class="co">## - - - Meta data  - - -</span></span>
 <span><span class="co">## phenoData</span></span>
@@ -1220,7 +1221,7 @@ and Strimmer 2012)</span>.</p>
 specified with an <em>ReporterIons</em> object. A specific peak is
 defined by it’s expected <code>mz</code> value and is searched for
 within <code>mz</code>
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math><code>width</code>. If no data is found, <code>NA</code> is
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math><code>width</code>. If no data is found, <code>NA</code> is
 returned.</p>
 <div class="sourceCode" id="cb107"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/Spectrum-class.html">mz</a></span><span class="op">(</span><span class="va">iTRAQ4</span><span class="op">)</span></span></code></pre></div>
@@ -1233,7 +1234,7 @@ returned.</p>
 <code>method</code>, the <code>reporters</code> to be quantified and a
 <code>strict</code> logical defining whether data points ranging outside
 of <code>mz</code>
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math><code>width</code> should be considered for quantitation. Additionally,
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>±</mi><annotation encoding="application/x-tex">\pm</annotation></semantics></math><code>width</code> should be considered for quantitation. Additionally,
 a progress bar can be displaying when setting the <code>verbose</code>
 parameter to <code>TRUE</code>. Three quantification methods are
 implemented, as illustrated on figure @ref(fig:quantitationPlot).
@@ -1258,12 +1259,12 @@ package. <em>MSnSet</em> instances are very similar to
 <em>ExpressionSet</em> objects, except for the experiment meta-data that
 captures MIAPE specific information. The assay data is a matrix of
 dimensions
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>n</mi><mo>×</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n
 \times m</annotation></semantics></math>, where
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
 is the number of features/spectra originally in the <em>MSnExp</em> used
 as parameter in <code>quantify</code> and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
 is the number of reporter ions, that can be accessed with the
 <code>exprs</code> method. The meta data is directly inherited from the
 <em>MSnExp</em> instance.</p>
@@ -1291,9 +1292,9 @@ is the number of reporter ions, that can be accessed with the
 <span><span class="co">## - - - Processing information - - -</span></span>
 <span><span class="co">## Data loaded: Wed May 11 18:54:39 2011 </span></span>
 <span><span class="co">## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] </span></span>
-<span><span class="co">## Curves &lt;= 400 set to '0': Mon Dec 14 19:13:21 2026 </span></span>
-<span><span class="co">## Spectra cleaned: Mon Dec 14 19:13:21 2026 </span></span>
-<span><span class="co">## iTRAQ4 quantification by trapezoidation: Mon Dec 14 19:13:23 2026 </span></span>
+<span><span class="co">## Curves &lt;= 400 set to '0': Mon Dec 21 11:25:58 2026 </span></span>
+<span><span class="co">## Spectra cleaned: Mon Dec 21 11:25:58 2026 </span></span>
+<span><span class="co">## iTRAQ4 quantification by trapezoidation: Mon Dec 21 11:26:00 2026 </span></span>
 <span><span class="co">##  MSnbase version: 1.1.22</span></span></code></pre>
 <div class="sourceCode" id="cb114"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/Biobase/man/exprs.html" class="external-link">exprs</a></span><span class="op">(</span><span class="va">qnt</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -1307,11 +1308,11 @@ is the number of reporter ions, that can be accessed with the
 <p>The <a href="#fig:tmt10">next figure</a> illustrates the quantitation
 of the TMT 10-plex isobaric tags using the <code>quantify</code> method
 and the <code>TMT10</code> reporter instance. The data on the
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
 axis has been quantified using <code>method = "max"</code> and
 centroided data (as generated using ProteoWizard’s
 <code>msconvert</code> with vendor libraries’ peak picking); on the
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
 axis, the quantitation method was <code>trapezoidation</code> and
 <code>strict = TRUE</code> (that’s important for TMT 10-plex) and the
 profile data. We observe a very good correlation.</p>
@@ -1429,9 +1430,9 @@ will be identical).</p>
 <p><strong>Single peak adjustment</strong> In certain cases, peak
 intensities need to be adjusted as a result of peak interferance. For
 example, the
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>
 peak of the phenylalanine (F, Phe) immonium ion (with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>m</mi><mi>/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m/z</annotation></semantics></math>
 120.03) inteferes with the 121.1 TMT reporter ion. Below, we calculate
 the relative intensity of the +1 peaks compared to the main peak using
 the <em><a href="https://bioconductor.org/packages/3.25/Rdisop" class="external-link">Rdisop</a></em>
@@ -1522,7 +1523,7 @@ imputation on the <code>naset</code> example data:</p>
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu">impute</span><span class="op">(</span><span class="va">naset</span>, <span class="st">"min"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pSet-class.html">processingData</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## - - - Processing information - - -</span></span>
-<span><span class="co">## Data imputation using min Mon Dec 14 19:13:26 2026 </span></span>
+<span><span class="co">## Data imputation using min Mon Dec 21 11:26:02 2026 </span></span>
 <span><span class="co">##  MSnbase version: 1.15.6</span></span></code></pre>
 <div class="sourceCode" id="cb144"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -1594,7 +1595,7 @@ figure @ref(fig:miximp)).</p>
 <span><span class="co">## experimentData: use 'experimentData(object)'</span></span>
 <span><span class="co">## Annotation:  </span></span>
 <span><span class="co">## - - - Processing information - - -</span></span>
-<span><span class="co">## Data imputation using mixed Mon Dec 14 19:13:26 2026 </span></span>
+<span><span class="co">## Data imputation using mixed Mon Dec 21 11:26:02 2026 </span></span>
 <span><span class="co">##  MSnbase version: 1.15.6</span></span></code></pre>
 <p>Please read <code>?MsCoreUtils::impute_matix()</code> for a
 description of the different methods.</p>
@@ -1746,13 +1747,13 @@ functions with <code>method=function(x) { ... }</code>. We will use the
 <span><span class="co">## - - - Processing information - - -</span></span>
 <span><span class="co">## Data loaded: Wed May 11 18:54:39 2011 </span></span>
 <span><span class="co">## Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] </span></span>
-<span><span class="co">## Curves &lt;= 400 set to '0': Mon Dec 14 19:13:21 2026 </span></span>
-<span><span class="co">## Spectra cleaned: Mon Dec 14 19:13:21 2026 </span></span>
-<span><span class="co">## iTRAQ4 quantification by trapezoidation: Mon Dec 14 19:13:23 2026 </span></span>
-<span><span class="co">## Subset [55,4][54,4] Mon Dec 14 19:13:24 2026 </span></span>
-<span><span class="co">## Removed features with more than 0 NAs: Mon Dec 14 19:13:24 2026 </span></span>
-<span><span class="co">## Dropped featureData's levels Mon Dec 14 19:13:24 2026 </span></span>
-<span><span class="co">## Combined 54 features into 40 using median: Mon Dec 14 19:13:28 2026 </span></span>
+<span><span class="co">## Curves &lt;= 400 set to '0': Mon Dec 21 11:25:58 2026 </span></span>
+<span><span class="co">## Spectra cleaned: Mon Dec 21 11:25:58 2026 </span></span>
+<span><span class="co">## iTRAQ4 quantification by trapezoidation: Mon Dec 21 11:26:00 2026 </span></span>
+<span><span class="co">## Subset [55,4][54,4] Mon Dec 21 11:26:00 2026 </span></span>
+<span><span class="co">## Removed features with more than 0 NAs: Mon Dec 21 11:26:00 2026 </span></span>
+<span><span class="co">## Dropped featureData's levels Mon Dec 21 11:26:00 2026 </span></span>
+<span><span class="co">## Combined 54 features into 40 using median: Mon Dec 21 11:26:03 2026 </span></span>
 <span><span class="co">##  MSnbase version: 2.41.2</span></span></code></pre>
 <p>Of interest is also the <code>iPQF</code> spectra-to-protein
 summarisation method, which integrates peptide spectra characteristics
@@ -1795,12 +1796,12 @@ Bioconductor package.</p>
 <p>The spectral abundance factor (SAF) and the normalised form (NSAF)
 <span class="citation">(Paoletti et al. 2006)</span> as well as the
 spectral index (SI) and other normalised variations
-(SI<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mrow><mi>G</mi><mi>I</mi></mrow></msub><annotation encoding="application/x-tex">_{GI}</annotation></semantics></math>
+(SI<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi></mi><mrow><mi>G</mi><mi>I</mi></mrow></msub><annotation encoding="application/x-tex">_{GI}</annotation></semantics></math>
 and
-SI<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mi>N</mi></msub><annotation encoding="application/x-tex">_N</annotation></semantics></math>)
+SI<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi></mi><mi>N</mi></msub><annotation encoding="application/x-tex">_N</annotation></semantics></math>)
 <span class="citation">(Griffin et al. 2010)</span> are also available.
 Below, we illustrate how to apply the normalised
-SI<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi></mi><mi>N</mi></msub><annotation encoding="application/x-tex">_N</annotation></semantics></math>
+SI<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi></mi><mi>N</mi></msub><annotation encoding="application/x-tex">_N</annotation></semantics></math>
 to the experiment containing identification data produced in section
 @ref(sec:id).</p>
 <p>The spectra that did not match any peptide have already been remove
@@ -1832,11 +1833,11 @@ automatically from the feature meta-data using the default
 <code class="sourceCode R"><span><span class="va">siquant</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/quantify-methods.html">quantify</a></span><span class="op">(</span><span class="va">msexp</span>, method <span class="op">=</span> <span class="st">"SIn"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pSet-class.html">processingData</a></span><span class="op">(</span><span class="va">siquant</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## - - - Processing information - - -</span></span>
-<span><span class="co">## Data loaded: Mon Dec 14 19:13:20 2026 </span></span>
-<span><span class="co">## Filtered 2 unidentified peptides out [Mon Dec 14 19:13:20 2026] </span></span>
-<span><span class="co">## Quantitation by total ion current [Mon Dec 14 19:13:28 2026] </span></span>
-<span><span class="co">## Combined 3 features into 3 using sum: Mon Dec 14 19:13:28 2026 </span></span>
-<span><span class="co">## Quantification by SIn [Mon Dec 14 19:13:28 2026] </span></span>
+<span><span class="co">## Data loaded: Mon Dec 21 11:25:57 2026 </span></span>
+<span><span class="co">## Filtered 2 unidentified peptides out [Mon Dec 21 11:25:57 2026] </span></span>
+<span><span class="co">## Quantitation by total ion current [Mon Dec 21 11:26:04 2026] </span></span>
+<span><span class="co">## Combined 3 features into 3 using sum: Mon Dec 21 11:26:04 2026 </span></span>
+<span><span class="co">## Quantification by SIn [Mon Dec 21 11:26:04 2026] </span></span>
 <span><span class="co">##  MSnbase version: 2.41.2</span></span></code></pre>
 <div class="sourceCode" id="cb166"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/Biobase/man/exprs.html" class="external-link">exprs</a></span><span class="op">(</span><span class="va">siquant</span><span class="op">)</span></span></code></pre></div>
@@ -1988,17 +1989,17 @@ has to be combine along the row of the quantitation matrix: all the
 features (along the rows) represent measurements of the same set of
 samples (along the columns). In this situation, described in section
 @ref(sec:comb1), two experiments of dimensions
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>1</mn></msub><annotation encoding="application/x-tex">n_1</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>n</mi><mn>1</mn></msub><annotation encoding="application/x-tex">n_1</annotation></semantics></math>
 (rows) by
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
 (columns and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>2</mn></msub><annotation encoding="application/x-tex">n_2</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>n</mi><mn>2</mn></msub><annotation encoding="application/x-tex">n_2</annotation></semantics></math>
 by
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
 will produce a new experiment of dimensions
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">n_1 + n_2</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">n_1 + n_2</annotation></semantics></math>
 by
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.</p>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.</p>
 <p>When however, different sets of samples have been analysed in
 different mass spectrometry runs, the data has to be combined along the
 columns of the quantitation matrix: some features will be shared across
@@ -2006,17 +2007,17 @@ experiments and should thus be aligned on a same row in the new data
 set, whereas unique features to one experiment should be set as missing
 in the other one. In this situation, described in section
 @ref(sec:comb2), two experiments of dimensions
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>1</mn></msub><annotation encoding="application/x-tex">n_1</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>n</mi><mn>1</mn></msub><annotation encoding="application/x-tex">n_1</annotation></semantics></math>
 by
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mn>1</mn></msub><annotation encoding="application/x-tex">m_1</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>m</mi><mn>1</mn></msub><annotation encoding="application/x-tex">m_1</annotation></semantics></math>
 and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mn>2</mn></msub><annotation encoding="application/x-tex">n_2</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>n</mi><mn>2</mn></msub><annotation encoding="application/x-tex">n_2</annotation></semantics></math>
 by
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mn>2</mn></msub><annotation encoding="application/x-tex">m_2</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>m</mi><mn>2</mn></msub><annotation encoding="application/x-tex">m_2</annotation></semantics></math>
 will produce a new experiment of dimensions
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>n</mi><mi>i</mi><mi>q</mi><mi>u</mi><msub><mi>e</mi><msub><mi>n</mi><mn>1</mn></msub></msub><mo>+</mo><mi>u</mi><mi>n</mi><mi>i</mi><mi>q</mi><mi>u</mi><msub><mi>e</mi><msub><mi>n</mi><mn>2</mn></msub></msub><mo>+</mo><mi>s</mi><mi>h</mi><mi>a</mi><mi>r</mi><mi>e</mi><msub><mi>d</mi><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><msub><mi>n</mi><mn>2</mn></msub></mrow></msub></mrow><annotation encoding="application/x-tex">unique_{n_1} + unique_{n_2} + shared_{n_1, n_2}</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>u</mi><mi>n</mi><mi>i</mi><mi>q</mi><mi>u</mi><msub><mi>e</mi><msub><mi>n</mi><mn>1</mn></msub></msub><mo>+</mo><mi>u</mi><mi>n</mi><mi>i</mi><mi>q</mi><mi>u</mi><msub><mi>e</mi><msub><mi>n</mi><mn>2</mn></msub></msub><mo>+</mo><mi>s</mi><mi>h</mi><mi>a</mi><mi>r</mi><mi>e</mi><msub><mi>d</mi><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><msub><mi>n</mi><mn>2</mn></msub></mrow></msub></mrow><annotation encoding="application/x-tex">unique_{n_1} + unique_{n_2} + shared_{n_1, n_2}</annotation></semantics></math>
 by
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">m_1 + m_2</annotation></semantics></math>.
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">m_1 + m_2</annotation></semantics></math>.
 The two first terms of the first dimension will be complemented by
 <code>NA</code> values.</p>
 <p>Default <em>MSnSet</em> feature names (<code>X1</code>,
@@ -2238,7 +2239,7 @@ inserted appropriately.</p>
 <span><span class="co">## experimentData: use 'experimentData(object)'</span></span>
 <span><span class="co">## Annotation:  </span></span>
 <span><span class="co">## - - - Processing information - - -</span></span>
-<span><span class="co">## Combined [27,4] and [24,4] MSnSets Mon Dec 14 19:13:35 2026 </span></span>
+<span><span class="co">## Combined [27,4] and [24,4] MSnSets Mon Dec 21 11:26:09 2026 </span></span>
 <span><span class="co">##  MSnbase version: 2.41.2</span></span></code></pre>
 <p>In summary, when experiments with different samples need to be
 combined (along the columns), one needs to (1) clarify the sample names
@@ -2341,13 +2342,13 @@ package.</p>
 <span><span class="co">## Q7JZN0    0    0    0    0</span></span></code></pre>
 <p>We are going to visualise the average data on a principle component
 (PCA) plot using the <code>plot2D</code> function from the <em><a href="https://bioconductor.org/packages/3.25/pRoloc" class="external-link">pRoloc</a></em>
-package <span class="citation">(Gatto et al. 2014)</span>. In addition,
-we are going to use the measure of dispersion to highlight averages with
-high variability by taking, for each protein, the maximum observed
-dispersion in the 4 samples. Note that in the default implementation,
-dispersions estimated from a single measurement (i.e. that had 2 missing
-values in our example) are set to 0; we will set these to the overal
-maximum observed dispersion.</p>
+package <span class="citation">(L. Gatto et al. 2014)</span>. In
+addition, we are going to use the measure of dispersion to highlight
+averages with high variability by taking, for each protein, the maximum
+observed dispersion in the 4 samples. Note that in the default
+implementation, dispersions estimated from a single measurement
+(i.e. that had 2 missing values in our example) are set to 0; we will
+set these to the overal maximum observed dispersion.</p>
 <div class="sourceCode" id="cb249"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">disp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/Biobase/man/rowQ.html" class="external-link">rowMax</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/Biobase/man/featureData.html" class="external-link">fData</a></span><span class="op">(</span><span class="va">avgtan</span><span class="op">)</span><span class="op">$</span><span class="va">disp</span><span class="op">)</span></span>
 <span><span class="va">disp</span><span class="op">[</span><span class="va">disp</span> <span class="op">==</span> <span class="fl">0</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">disp</span><span class="op">)</span></span>
@@ -2381,7 +2382,7 @@ using the <code>topN</code> method.</p>
 <div class="section level2">
 <h2 class="unnumbered" id="session-information">Session information<a class="anchor" aria-label="anchor" href="#session-information"></a>
 </h2>
-<pre><code><span><span class="co">## R Under development (unstable) (2026-12-10 r91052)</span></span>
+<pre><code><span><span class="co">## R Under development (unstable) (2026-12-17 r91109)</span></span>
 <span><span class="co">## Platform: x86_64-pc-linux-gnu</span></span>
 <span><span class="co">## Running under: Ubuntu 26.04.1 LTS</span></span>
 <span><span class="co">## </span></span>
@@ -2406,13 +2407,13 @@ using the <code>topN</code> method.</p>
 <span><span class="co">## </span></span>
 <span><span class="co">## other attached packages:</span></span>
 <span><span class="co">##  [1] gplots_3.3.0         MsDataHub_1.15.0     pRoloc_1.55.0       </span></span>
-<span><span class="co">##  [4] BiocParallel_1.49.0  MLInterfaces_1.95.0  cluster_2.1.8.3     </span></span>
+<span><span class="co">##  [4] BiocParallel_1.49.2  MLInterfaces_1.95.0  cluster_2.1.8.3     </span></span>
 <span><span class="co">##  [7] annotate_1.93.0      XML_3.99-0.25        AnnotationDbi_1.77.1</span></span>
 <span><span class="co">## [10] IRanges_2.49.0       pRolocdata_1.51.0    Rdisop_1.75.0       </span></span>
 <span><span class="co">## [13] zoo_1.9-1            MSnbase_2.41.2       S4Vectors_0.53.1    </span></span>
 <span><span class="co">## [16] Biobase_2.75.1       BiocGenerics_0.61.1  generics_0.1.4      </span></span>
 <span><span class="co">## [19] mzR_2.49.0           Rcpp_1.1.2           ggplot2_4.0.5       </span></span>
-<span><span class="co">## [22] BiocStyle_2.43.0    </span></span>
+<span><span class="co">## [22] BiocStyle_2.43.1    </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## loaded via a namespace (and not attached):</span></span>
 <span><span class="co">##   [1] splines_4.7.0               bitops_1.1-0               </span></span>
@@ -2420,25 +2421,25 @@ using the <code>topN</code> method.</p>
 <span><span class="co">##   [5] hardhat_1.4.4               preprocessCore_1.77.0      </span></span>
 <span><span class="co">##   [7] rpart_4.1.27                lifecycle_1.0.5            </span></span>
 <span><span class="co">##   [9] httr2_1.3.0                 doParallel_1.0.17          </span></span>
-<span><span class="co">##  [11] globals_0.20.0              lattice_0.23-1             </span></span>
+<span><span class="co">##  [11] globals_0.21.0              lattice_0.23-1             </span></span>
 <span><span class="co">##  [13] MASS_7.3-66                 MultiAssayExperiment_1.41.2</span></span>
 <span><span class="co">##  [15] dendextend_1.19.1           magrittr_2.0.5             </span></span>
-<span><span class="co">##  [17] limma_4.1.4                 plotly_4.12.1              </span></span>
+<span><span class="co">##  [17] limma_4.1.5                 plotly_4.12.1              </span></span>
 <span><span class="co">##  [19] sass_0.5.0                  rmarkdown_2.32             </span></span>
 <span><span class="co">##  [21] jquerylib_0.1.4             yaml_2.3.12                </span></span>
 <span><span class="co">##  [23] otel_0.3.0                  MsCoreUtils_1.27.0         </span></span>
 <span><span class="co">##  [25] DBI_1.4.0                   RColorBrewer_1.1-3         </span></span>
 <span><span class="co">##  [27] lubridate_1.9.5             abind_1.4-8                </span></span>
-<span><span class="co">##  [29] GenomicRanges_1.67.0        purrr_1.2.2                </span></span>
+<span><span class="co">##  [29] GenomicRanges_1.67.0        purrr_1.3.0                </span></span>
 <span><span class="co">##  [31] mixtools_2.0.0.1            AnnotationFilter_1.39.0    </span></span>
 <span><span class="co">##  [33] nnet_7.3-21                 rappdirs_0.3.4             </span></span>
-<span><span class="co">##  [35] ipred_0.9-16                lava_1.11                  </span></span>
-<span><span class="co">##  [37] listenv_1.1.0               parallelly_1.50.0          </span></span>
+<span><span class="co">##  [35] ipred_0.9-16                lava_1.12                  </span></span>
+<span><span class="co">##  [37] listenv_1.2.0               parallelly_1.50.0          </span></span>
 <span><span class="co">##  [39] pkgdown_2.2.1.9000          ncdf4_1.24                 </span></span>
 <span><span class="co">##  [41] codetools_0.2-20            DelayedArray_0.41.0        </span></span>
 <span><span class="co">##  [43] tidyselect_1.2.1            Spectra_1.25.2             </span></span>
 <span><span class="co">##  [45] farver_2.1.2                viridis_0.6.5              </span></span>
-<span><span class="co">##  [47] matrixStats_1.5.0           BiocFileCache_3.5.0        </span></span>
+<span><span class="co">##  [47] matrixStats_1.6.0           BiocFileCache_3.5.0        </span></span>
 <span><span class="co">##  [49] Seqinfo_1.5.0               jsonlite_2.0.0             </span></span>
 <span><span class="co">##  [51] caret_7.1-0                 e1071_1.7-17               </span></span>
 <span><span class="co">##  [53] PTMods_1.3.0                survival_3.8-13            </span></span>
@@ -2448,9 +2449,9 @@ using the <code>topN</code> method.</p>
 <span><span class="co">##  [61] ragg_1.6.0                  glue_1.8.1                 </span></span>
 <span><span class="co">##  [63] prodlim_2026.03.11          gridExtra_2.3.1            </span></span>
 <span><span class="co">##  [65] SparseArray_1.15.0          BiocBaseUtils_1.17.0       </span></span>
-<span><span class="co">##  [67] mgcv_1.9-5                  xfun_0.63                  </span></span>
+<span><span class="co">##  [67] mgcv_1.9-5                  xfun_0.64                  </span></span>
 <span><span class="co">##  [69] MatrixGenerics_1.27.0       dplyr_1.2.1                </span></span>
-<span><span class="co">##  [71] withr_3.0.3                 BiocManager_1.30.27        </span></span>
+<span><span class="co">##  [71] withr_3.0.3                 BiocManager_1.30.28        </span></span>
 <span><span class="co">##  [73] fastmap_1.2.0               caTools_1.18.5             </span></span>
 <span><span class="co">##  [75] digest_0.6.39               timechange_0.4.0           </span></span>
 <span><span class="co">##  [77] R6_2.6.1                    colorspace_2.1-4           </span></span>
@@ -2461,7 +2462,7 @@ using the <code>topN</code> method.</p>
 <span><span class="co">##  [87] recipes_1.4.0               FNN_1.1.4.1                </span></span>
 <span><span class="co">##  [89] class_7.3-24                prettyunits_1.2.0          </span></span>
 <span><span class="co">##  [91] PSMatch_1.19.0              httr_1.4.9                 </span></span>
-<span><span class="co">##  [93] htmlwidgets_1.6.4           S4Arrays_1.15.2            </span></span>
+<span><span class="co">##  [93] htmlwidgets_1.6.4           S4Arrays_1.15.5            </span></span>
 <span><span class="co">##  [95] pkgconfig_2.0.3             gtable_0.3.6               </span></span>
 <span><span class="co">##  [97] timeDate_4052.112           blob_1.3.0                 </span></span>
 <span><span class="co">##  [99] S7_1.0.1                    impute_1.89.0              </span></span>
@@ -2479,7 +2480,7 @@ using the <code>topN</code> method.</p>
 <span><span class="co">## [123] vsn_3.83.0                  desc_1.4.3                 </span></span>
 <span><span class="co">## [125] pillar_1.11.1               vctrs_0.7.4                </span></span>
 <span><span class="co">## [127] pcaMethods_2.7.0            randomForest_4.7-1.2       </span></span>
-<span><span class="co">## [129] dbplyr_2.6.0                xtable_1.8-8               </span></span>
+<span><span class="co">## [129] dbplyr_2.6.1                xtable_1.8-8               </span></span>
 <span><span class="co">## [131] evaluate_1.0.5              mvtnorm_1.5-0              </span></span>
 <span><span class="co">## [133] cli_3.6.6                   compiler_4.7.0             </span></span>
 <span><span class="co">## [135] rlang_1.3.0                 crayon_1.5.3               </span></span>
@@ -2489,10 +2490,10 @@ using the <code>topN</code> method.</p>
 <span><span class="co">## [143] plyr_1.8.9                  fs_2.1.0                   </span></span>
 <span><span class="co">## [145] stringi_1.8.9               viridisLite_0.4.3          </span></span>
 <span><span class="co">## [147] Biostrings_2.83.1           lazyeval_0.2.3             </span></span>
-<span><span class="co">## [149] Matrix_1.7-7                ExperimentHub_3.5.0        </span></span>
+<span><span class="co">## [149] Matrix_1.7-8                ExperimentHub_3.5.0        </span></span>
 <span><span class="co">## [151] hms_1.1.4                   future_1.83.0              </span></span>
 <span><span class="co">## [153] bit64_4.8.6                 KEGGREST_1.55.0            </span></span>
-<span><span class="co">## [155] statmod_1.5.2               AnnotationHub_4.5.0        </span></span>
+<span><span class="co">## [155] statmod_1.5.3               AnnotationHub_4.5.1        </span></span>
 <span><span class="co">## [157] SummarizedExperiment_1.45.0 kernlab_0.9-33             </span></span>
 <span><span class="co">## [159] igraph_2.3.4                memoise_2.0.1              </span></span>
 <span><span class="co">## [161] affyio_1.85.0               bslib_0.12.0               </span></span>
@@ -2503,33 +2504,34 @@ using the <code>topN</code> method.</p>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-Bolstad03" class="csl-entry">
-Bolstad, B M, R A Irizarry, M Astrand, and T P Speed. 2003. <span>“<a href="https://www.ncbi.nlm.nih.gov/pubmed/12538238" class="external-link">A Comparison of
-Normalization Methods for High Density Oligonucleotide Array Data Based
-on Variance and Bias.</a>”</span> <em>Bioinformatics</em> 19 (2):
-185–93.
+Bolstad, B. M., R. A. Irizarry, M. Astrand, and T. P. Speed. 2003.
+<span>“<a href="https://www.ncbi.nlm.nih.gov/pubmed/12538238" class="external-link">A
+Comparison of Normalization Methods for High Density Oligonucleotide
+Array Data Based on Variance and Bias.</a>”</span>
+<em>Bioinformatics</em> 19 (2): 185–93.
 </div>
 <div id="ref-Bond2013" class="csl-entry">
-Bond, N J, P V Shliaha, K S Lilley, and L Gatto. 2013. <span>“Improving
-Qualitative and Quantitative Performance for
-<span>MS</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi></mi><mi>E</mi></msup><annotation encoding="application/x-tex">^E</annotation></semantics></math>-Based
+Bond, N. J., P. V. Shliaha, K. S. Lilley, and L. Gatto. 2013.
+<span>“Improving Qualitative and Quantitative Performance for
+<span>MS</span><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msup><mi></mi><mi>E</mi></msup><annotation encoding="application/x-tex">^E</annotation></semantics></math>-Based
 Label-Free Proteomics.”</span> <em>J Proteome Res</em> 12 (6): 2340–53.
 <a href="https://doi.org/10.1021/pr300776t" class="external-link">https://doi.org/10.1021/pr300776t</a>.
 </div>
 <div id="ref-Foster11" class="csl-entry">
-Foster, Joseph M, Sven Degroeve, Laurent Gatto, et al. 2011. <span>“A
+Foster, Joseph M., Sven Degroeve, Laurent Gatto, et al. 2011. <span>“A
 Posteriori Quality Control for the Curation and Reuse of Public
 Proteomics Data.”</span> <em>Proteomics</em> 11 (11): 2182–94. <a href="https://doi.org/10.1002/pmic.201000602" class="external-link">https://doi.org/10.1002/pmic.201000602</a>.
 </div>
 <div id="ref-Gatto2012" class="csl-entry">
-Gatto, Laurent, and Kathryn S Lilley. 2012. <span>“<span>MS</span>nbase
+Gatto, Laurent, and Kathryn S. Lilley. 2012. <span>“<span>MS</span>nbase
 – an <span>R</span>/<span>B</span>ioconductor Package for Isobaric
 Tagged Mass Spectrometry Data Visualization, Processing and
 Quantitation.”</span> <em>Bioinformatics</em> 28 (2): 288–89. <a href="https://doi.org/10.1093/bioinformatics/btr645" class="external-link">https://doi.org/10.1093/bioinformatics/btr645</a>.
 </div>
 <div id="ref-Gatto2014" class="csl-entry">
-Gatto, L, L M Breckels, S Wieczorek, T Burger, and K S Lilley. 2014.
-<span>“Mass-Spectrometry-Based Spatial Proteomics Data Analysis Using
-<span class="nocase">pRoloc</span> and <span class="nocase">pRolocdata</span>.”</span> <em>Bioinformatics</em> 30
+Gatto, L., L. M. Breckels, S. Wieczorek, T. Burger, and K. S. Lilley.
+2014. <span>“Mass-Spectrometry-Based Spatial Proteomics Data Analysis
+Using <span class="nocase">pRoloc</span> and <span class="nocase">pRolocdata</span>.”</span> <em>Bioinformatics</em> 30
 (9): 1322–24. <a href="https://doi.org/10.1093/bioinformatics/btu013" class="external-link">https://doi.org/10.1093/bioinformatics/btu013</a>.
 </div>
 <div id="ref-Gentleman2004" class="csl-entry">
@@ -2538,14 +2540,14 @@ Gentleman, Robert C., Vincent J. Carey, Douglas M. Bates, et al. 2004.
 and Bioinformatics.”</span> <em>Genome Biol</em> 5 (10): –80. <a href="https://doi.org/10.1186/gb-2004-5-10-r80" class="external-link">https://doi.org/10.1186/gb-2004-5-10-r80</a>.
 </div>
 <div id="ref-Gibb2012" class="csl-entry">
-Gibb, S, and K Strimmer. 2012. <span>“<span>MALDIquant</span>: A
+Gibb, S., and K. Strimmer. 2012. <span>“<span>MALDIquant</span>: A
 Versatile <span>R</span> Package for the Analysis of Mass Spectrometry
 Data.”</span> <em>Bioinformatics</em> 28 (17): 2270–71. <a href="https://doi.org/10.1093/bioinformatics/bts447" class="external-link">https://doi.org/10.1093/bioinformatics/bts447</a>.
 </div>
 <div id="ref-Griffin2010" class="csl-entry">
-Griffin, N M, J Yu, F Long, et al. 2010. <span>“Label-Free, Normalized
-Quantification of Complex Mass Spectrometry Data for Proteomic
-Analysis.”</span> <em>Nat Biotechnol</em> 28 (1): 83–89. <a href="https://doi.org/10.1038/nbt.1592" class="external-link">https://doi.org/10.1038/nbt.1592</a>.
+Griffin, N. M., J. Yu, F. Long, et al. 2010. <span>“Label-Free,
+Normalized Quantification of Complex Mass Spectrometry Data for
+Proteomic Analysis.”</span> <em>Nat Biotechnol</em> 28 (1): 83–89. <a href="https://doi.org/10.1038/nbt.1592" class="external-link">https://doi.org/10.1038/nbt.1592</a>.
 </div>
 <div id="ref-Huber2002" class="csl-entry">
 Huber, Wolfgang, Anja von Heydebreck, Holger Sueltmann, Annemarie
@@ -2560,13 +2562,13 @@ Spectrometry-Based Proteomics Results.”</span> <em>Molecular &amp;
 Cellular Proteomics</em> 11 (7). <a href="https://doi.org/10.1074/mcp.M111.014381" class="external-link">https://doi.org/10.1074/mcp.M111.014381</a>.
 </div>
 <div id="ref-Karp2010" class="csl-entry">
-Karp, Natasha A, Wolfgang Huber, Pawel G Sadowski, Philip D Charles,
-Svenja V Hester, and Kathryn S Lilley. 2010. <span>“Addressing Accuracy
-and Precision Issues in iTRAQ Quantitation.”</span> <em>Mol. Cell
-Proteomics</em> 9 (9): 1885–97. <a href="https://doi.org/10.1074/mcp.M900628-MCP200" class="external-link">https://doi.org/10.1074/mcp.M900628-MCP200</a>.
+Karp, Natasha A., Wolfgang Huber, Pawel G. Sadowski, Philip D. Charles,
+Svenja V. Hester, and Kathryn S. Lilley. 2010. <span>“Addressing
+Accuracy and Precision Issues in iTRAQ Quantitation.”</span> <em>Mol.
+Cell Proteomics</em> 9 (9): 1885–97. <a href="https://doi.org/10.1074/mcp.M900628-MCP200" class="external-link">https://doi.org/10.1074/mcp.M900628-MCP200</a>.
 </div>
 <div id="ref-Lazar:2016" class="csl-entry">
-Lazar, C, L Gatto, M Ferro, C Bruley, and T Burger. 2016.
+Lazar, C., L. Gatto, M. Ferro, C. Bruley, and T. Burger. 2016.
 <span>“Accounting for the Multiple Natures of Missing Values in
 Label-Free Quantitative Proteomics Data Sets to Compare Imputation
 Strategies.”</span> <em>J Proteome Res</em> 15 (4): 1116–25. <a href="https://doi.org/10.1021/acs.jproteome.5b00981" class="external-link">https://doi.org/10.1021/acs.jproteome.5b00981</a>.
@@ -2577,36 +2579,36 @@ Martens, Lennart, Matthew Chambers, Marc Sturm, et al. 2010. <span>“mzML
 &amp; Cellular Proteomics : MCP</em>, ahead of print. <a href="https://doi.org/10.1074/mcp.R110.000133" class="external-link">https://doi.org/10.1074/mcp.R110.000133</a>.
 </div>
 <div id="ref-Orchard2007" class="csl-entry">
-Orchard, Sandra, Luisa Montechi-Palazzi, Eric W Deutsch, et al. 2007.
+Orchard, Sandra, Luisa Montechi-Palazzi, Eric W. Deutsch, et al. 2007.
 <span>“Five Years of Progress in the Standardization of Proteomics Data
 4th Annual Spring Workshop of the HUPO-Proteomics Standards Initiative
 April 23-25, 2007 Ecole Nationale Supérieure (ENS), Lyon,
 France.”</span> <em>Proteomics</em> 7 (19): 3436–40. <a href="https://doi.org/10.1002/pmic.200700658" class="external-link">https://doi.org/10.1002/pmic.200700658</a>.
 </div>
 <div id="ref-Paoletti2006" class="csl-entry">
-Paoletti, A C, T J Parmely, C Tomomori-Sato, et al. 2006.
+Paoletti, A. C., T. J. Parmely, C. Tomomori-Sato, et al. 2006.
 <span>“Quantitative Proteomic Analysis of Distinct Mammalian Mediator
 Complexes Using Normalized Spectral Abundance Factors.”</span> <em>Proc
 Natl Acad Sci U S A</em> 103 (50): 18928–33. <a href="https://doi.org/10.1073/pnas.0606379103" class="external-link">https://doi.org/10.1073/pnas.0606379103</a>.
 </div>
 <div id="ref-Pedrioli2004" class="csl-entry">
-Pedrioli, Patrick G A, Jimmy K Eng, Robert Hubley, et al. 2004. <span>“A
-Common Open Representation of Mass Spectrometry Data and Its Application
-to Proteomics Research.”</span> <em>Nat. Biotechnol.</em> 22 (11):
-1459–66. <a href="https://doi.org/10.1038/nbt1031" class="external-link">https://doi.org/10.1038/nbt1031</a>.
+Pedrioli, Patrick G. A., Jimmy K. Eng, Robert Hubley, et al. 2004.
+<span>“A Common Open Representation of Mass Spectrometry Data and Its
+Application to Proteomics Research.”</span> <em>Nat. Biotechnol.</em> 22
+(11): 1459–66. <a href="https://doi.org/10.1038/nbt1031" class="external-link">https://doi.org/10.1038/nbt1031</a>.
 </div>
 <div id="ref-Rstat" class="csl-entry">
 R Development Core Team. 2011. <em>R: A Language and Environment for
 Statistical Computing</em>. R Foundation for Statistical Computing. <a href="http://www.R-project.org/" class="external-link">http://www.R-project.org/</a>.
 </div>
 <div id="ref-Tan2009" class="csl-entry">
-Tan, Denise J, Heidi Dvinge, Andy Christoforou, Paul Bertone, Alfonso A
-Martinez, and Kathryn S Lilley. 2009. <span>“Mapping Organelle Proteins
-and Protein Complexes in Drosophila Melanogaster.”</span> <em>J Proteome
-Res</em> 8 (6): 2667–78. <a href="https://doi.org/10.1021/pr800866n" class="external-link">https://doi.org/10.1021/pr800866n</a>.
+Tan, Denise J., Heidi Dvinge, Andy Christoforou, Paul Bertone, Alfonso
+A. Martinez, and Kathryn S. Lilley. 2009. <span>“Mapping Organelle
+Proteins and Protein Complexes in Drosophila Melanogaster.”</span> <em>J
+Proteome Res</em> 8 (6): 2667–78. <a href="https://doi.org/10.1021/pr800866n" class="external-link">https://doi.org/10.1021/pr800866n</a>.
 </div>
 <div id="ref-Taylor2008" class="csl-entry">
-Taylor, Chris F, Pierre-Alain Binz, Ruedi Aebersold, et al. 2008.
+Taylor, Chris F., Pierre-Alain Binz, Ruedi Aebersold, et al. 2008.
 <span>“Guidelines for Reporting the Use of Mass Spectrometry in
 Proteomics.”</span> <em>Nat. Biotechnol.</em> 26 (8): 860–61. <a href="https://doi.org/10.1038/nbt0808-860" class="external-link">https://doi.org/10.1038/nbt0808-860</a>.
 </div>

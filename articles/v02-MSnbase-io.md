@@ -4,6 +4,9 @@ Abstract
 
 This vignette describes *MSnbase*’s input and output capabilities.
 
+    ## Warning: replacing previous import 'S4Arrays::makeNindexFromArrayViewport' by
+    ## 'DelayedArray::makeNindexFromArrayViewport' when loading 'SummarizedExperiment'
+
 ## Foreword
 
 This software is free and open-source software. If you use it, please
@@ -274,7 +277,7 @@ shown above and specifying that the data is comma-separated (with
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ## Quantitation data loaded: Mon Dec 14 19:13:50 2026  using readMSnSet. 
+    ## Quantitation data loaded: Mon Dec 21 11:26:23 2026  using readMSnSet. 
     ##  MSnbase version: 2.41.2
 
 #### The `MSnSet` class
@@ -394,7 +397,7 @@ for details).
 \
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
 
-    ## R Under development (unstable) (2026-12-10 r91052)
+    ## R Under development (unstable) (2026-12-17 r91109)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -420,30 +423,30 @@ for details).
     ## other attached packages:
     ## [1] pRolocdata_1.51.0   MSnbase_2.41.2      S4Vectors_0.53.1   
     ## [4] Biobase_2.75.1      BiocGenerics_0.61.1 generics_0.1.4     
-    ## [7] mzR_2.49.0          Rcpp_1.1.2          BiocStyle_2.43.0   
+    ## [7] mzR_2.49.0          Rcpp_1.1.2          BiocStyle_2.43.1   
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] rlang_1.3.0                 magrittr_2.0.5             
     ##  [3] clue_0.3-68                 otel_0.3.0                 
-    ##  [5] matrixStats_1.5.0           compiler_4.7.0             
+    ##  [5] matrixStats_1.6.0           compiler_4.7.0             
     ##  [7] PTMods_1.3.0                systemfonts_1.3.6          
     ##  [9] vctrs_0.7.4                 reshape2_1.4.5             
     ## [11] stringr_1.6.0               ProtGenerics_1.47.0        
     ## [13] pkgconfig_2.0.3             MetaboCoreUtils_1.23.0     
     ## [15] fastmap_1.2.0               XVector_0.55.0             
     ## [17] rmarkdown_2.32              preprocessCore_1.77.0      
-    ## [19] ragg_1.6.0                  purrr_1.2.2                
-    ## [21] xfun_0.63                   MultiAssayExperiment_1.41.2
+    ## [19] ragg_1.6.0                  purrr_1.3.0                
+    ## [21] xfun_0.64                   MultiAssayExperiment_1.41.2
     ## [23] cachem_1.1.0                jsonlite_2.0.0             
-    ## [25] DelayedArray_0.41.0         BiocParallel_1.49.0        
+    ## [25] DelayedArray_0.41.0         BiocParallel_1.49.2        
     ## [27] parallel_4.7.0              cluster_2.1.8.3            
     ## [29] R6_2.6.1                    bslib_0.12.0               
     ## [31] stringi_1.8.9               RColorBrewer_1.1-3         
-    ## [33] limma_4.1.4                 GenomicRanges_1.67.0       
+    ## [33] limma_4.1.5                 GenomicRanges_1.67.0       
     ## [35] jquerylib_0.1.4             iterators_1.0.14           
     ## [37] Seqinfo_1.5.0               bookdown_0.48              
     ## [39] SummarizedExperiment_1.45.0 knitr_1.52                 
-    ## [41] IRanges_2.49.0              Matrix_1.7-7               
+    ## [41] IRanges_2.49.0              Matrix_1.7-8               
     ## [43] igraph_2.3.4                tidyselect_1.2.1           
     ## [45] abind_1.4-8                 yaml_2.3.12                
     ## [47] doParallel_1.0.17           codetools_0.2-20           
@@ -452,7 +455,7 @@ for details).
     ## [53] S7_1.0.1                    evaluate_1.0.5             
     ## [55] desc_1.4.3                  Spectra_1.25.2             
     ## [57] pillar_1.11.1               affyio_1.85.0              
-    ## [59] BiocManager_1.30.27         MatrixGenerics_1.27.0      
+    ## [59] BiocManager_1.30.28         MatrixGenerics_1.27.0      
     ## [61] foreach_1.5.2               MALDIquant_1.22.3          
     ## [63] ncdf4_1.24                  ggplot2_4.0.5              
     ## [65] scales_1.4.0                glue_1.8.1                 
@@ -463,34 +466,34 @@ for details).
     ## [75] grid_4.7.0                  impute_1.89.0              
     ## [77] tidyr_1.3.2                 MsCoreUtils_1.27.0         
     ## [79] PSMatch_1.19.0              cli_3.6.6                  
-    ## [81] textshaping_1.1.0           S4Arrays_1.15.2            
+    ## [81] textshaping_1.1.0           S4Arrays_1.15.5            
     ## [83] dplyr_1.2.1                 AnnotationFilter_1.39.0    
     ## [85] pcaMethods_2.7.0            gtable_0.3.6               
     ## [87] sass_0.5.0                  digest_0.6.39              
     ## [89] SparseArray_1.15.0          htmlwidgets_1.6.4          
     ## [91] farver_2.1.2                htmltools_0.5.9            
     ## [93] pkgdown_2.2.1.9000          lifecycle_1.0.5            
-    ## [95] statmod_1.5.2               MASS_7.3-66
+    ## [95] statmod_1.5.3               MASS_7.3-66
 
 ## References
 
-Gatto, Laurent, and Kathryn S Lilley. 2012. “MSnbase – an R/Bioconductor
-Package for Isobaric Tagged Mass Spectrometry Data Visualization,
-Processing and Quantitation.” *Bioinformatics* 28 (2): 288–89.
-<https://doi.org/10.1093/bioinformatics/btr645>.
+Gatto, Laurent, and Kathryn S. Lilley. 2012. “MSnbase – an
+R/Bioconductor Package for Isobaric Tagged Mass Spectrometry Data
+Visualization, Processing and Quantitation.” *Bioinformatics* 28 (2):
+288–89. <https://doi.org/10.1093/bioinformatics/btr645>.
 
 Martens, Lennart, Matthew Chambers, Marc Sturm, et al. 2010. “mzML - a
 Community Standard for Mass Spectrometry Data.” *Molecular & Cellular
 Proteomics : MCP*, ahead of print.
 <https://doi.org/10.1074/mcp.R110.000133>.
 
-Orchard, Sandra, Luisa Montechi-Palazzi, Eric W Deutsch, et al. 2007.
+Orchard, Sandra, Luisa Montechi-Palazzi, Eric W. Deutsch, et al. 2007.
 “Five Years of Progress in the Standardization of Proteomics Data 4th
 Annual Spring Workshop of the HUPO-Proteomics Standards Initiative April
 23-25, 2007 Ecole Nationale Supérieure (ENS), Lyon, France.”
 *Proteomics* 7 (19): 3436–40. <https://doi.org/10.1002/pmic.200700658>.
 
-Pedrioli, Patrick G A, Jimmy K Eng, Robert Hubley, et al. 2004. “A
+Pedrioli, Patrick G. A., Jimmy K. Eng, Robert Hubley, et al. 2004. “A
 Common Open Representation of Mass Spectrometry Data and Its Application
 to Proteomics Research.” *Nat. Biotechnol.* 22 (11): 1459–66.
 <https://doi.org/10.1038/nbt1031>.

@@ -7,6 +7,9 @@ intended as a starting point for developers or users who would like to
 learn more or further develop/extend mass spectrometry and proteomics
 data structures.
 
+    ## Warning: replacing previous import 'S4Arrays::makeNindexFromArrayViewport' by
+    ## 'DelayedArray::makeNindexFromArrayViewport' when loading 'SummarizedExperiment'
+
 ## Foreword
 
 This software is free and open-source software. If you use it, please
@@ -357,10 +360,10 @@ was in use when the `MSnProcess` instance, and hence the
 
 ### `MIAPE`: Minimum Information About a Proteomics Experiment
 
-The Minimum Information About a Proteomics Experiment (Taylor et al.
-2007; Taylor et al. 2008) `MIAPE` class describes the experiment,
-including contact details, information about the mass spectrometer and
-control and analysis software.
+The Minimum Information About a Proteomics Experiment (Chris F. Taylor
+et al. 2007; Chris F. Taylor et al. 2008) `MIAPE` class describes the
+experiment, including contact details, information about the mass
+spectrometer and control and analysis software.
 
 \
 [`getClass`](https://rdrr.io/r/methods/getClass.html)`(``"MIAPE"``)`
@@ -616,7 +619,7 @@ Methods that process raw data, i.e. spectra should be implemented for
 \
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
 
-    ## R Under development (unstable) (2026-12-10 r91052)
+    ## R Under development (unstable) (2026-12-17 r91109)
     ## Platform: x86_64-pc-linux-gnu
     ## Running under: Ubuntu 26.04.1 LTS
     ## 
@@ -642,30 +645,30 @@ Methods that process raw data, i.e. spectra should be implemented for
     ## other attached packages:
     ## [1] MSnbase_2.41.2      S4Vectors_0.53.1    Biobase_2.75.1     
     ## [4] BiocGenerics_0.61.1 generics_0.1.4      mzR_2.49.0         
-    ## [7] Rcpp_1.1.2          BiocStyle_2.43.0   
+    ## [7] Rcpp_1.1.2          BiocStyle_2.43.1   
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] rlang_1.3.0                 magrittr_2.0.5             
     ##  [3] clue_0.3-68                 otel_0.3.0                 
-    ##  [5] matrixStats_1.5.0           compiler_4.7.0             
+    ##  [5] matrixStats_1.6.0           compiler_4.7.0             
     ##  [7] PTMods_1.3.0                systemfonts_1.3.6          
     ##  [9] vctrs_0.7.4                 reshape2_1.4.5             
     ## [11] stringr_1.6.0               ProtGenerics_1.47.0        
     ## [13] pkgconfig_2.0.3             MetaboCoreUtils_1.23.0     
     ## [15] fastmap_1.2.0               XVector_0.55.0             
     ## [17] rmarkdown_2.32              preprocessCore_1.77.0      
-    ## [19] ragg_1.6.0                  purrr_1.2.2                
-    ## [21] xfun_0.63                   MultiAssayExperiment_1.41.2
+    ## [19] ragg_1.6.0                  purrr_1.3.0                
+    ## [21] xfun_0.64                   MultiAssayExperiment_1.41.2
     ## [23] cachem_1.1.0                jsonlite_2.0.0             
-    ## [25] DelayedArray_0.41.0         BiocParallel_1.49.0        
+    ## [25] DelayedArray_0.41.0         BiocParallel_1.49.2        
     ## [27] parallel_4.7.0              cluster_2.1.8.3            
     ## [29] R6_2.6.1                    bslib_0.12.0               
     ## [31] stringi_1.8.9               RColorBrewer_1.1-3         
-    ## [33] limma_4.1.4                 GenomicRanges_1.67.0       
+    ## [33] limma_4.1.5                 GenomicRanges_1.67.0       
     ## [35] jquerylib_0.1.4             iterators_1.0.14           
     ## [37] Seqinfo_1.5.0               bookdown_0.48              
     ## [39] SummarizedExperiment_1.45.0 knitr_1.52                 
-    ## [41] IRanges_2.49.0              Matrix_1.7-7               
+    ## [41] IRanges_2.49.0              Matrix_1.7-8               
     ## [43] igraph_2.3.4                tidyselect_1.2.1           
     ## [45] abind_1.4-8                 yaml_2.3.12                
     ## [47] doParallel_1.0.17           codetools_0.2-20           
@@ -674,7 +677,7 @@ Methods that process raw data, i.e. spectra should be implemented for
     ## [53] S7_1.0.1                    evaluate_1.0.5             
     ## [55] desc_1.4.3                  Spectra_1.25.2             
     ## [57] pillar_1.11.1               affyio_1.85.0              
-    ## [59] BiocManager_1.30.27         MatrixGenerics_1.27.0      
+    ## [59] BiocManager_1.30.28         MatrixGenerics_1.27.0      
     ## [61] foreach_1.5.2               MALDIquant_1.22.3          
     ## [63] ncdf4_1.24                  ggplot2_4.0.5              
     ## [65] scales_1.4.0                glue_1.8.1                 
@@ -685,14 +688,14 @@ Methods that process raw data, i.e. spectra should be implemented for
     ## [75] grid_4.7.0                  impute_1.89.0              
     ## [77] tidyr_1.3.2                 MsCoreUtils_1.27.0         
     ## [79] PSMatch_1.19.0              cli_3.6.6                  
-    ## [81] textshaping_1.1.0           S4Arrays_1.15.2            
+    ## [81] textshaping_1.1.0           S4Arrays_1.15.5            
     ## [83] dplyr_1.2.1                 AnnotationFilter_1.39.0    
     ## [85] pcaMethods_2.7.0            gtable_0.3.6               
     ## [87] sass_0.5.0                  digest_0.6.39              
     ## [89] SparseArray_1.15.0          htmlwidgets_1.6.4          
     ## [91] farver_2.1.2                htmltools_0.5.9            
     ## [93] pkgdown_2.2.1.9000          lifecycle_1.0.5            
-    ## [95] statmod_1.5.2               MASS_7.3-66
+    ## [95] statmod_1.5.3               MASS_7.3-66
 
 ## References
 
@@ -706,7 +709,7 @@ Ross, Philip L., Yulin N. Huang, Jason N. Marchese, et al. 2004.
 Amine-Reactive Isobaric Tagging Reagents.” *Mol Cell Proteomics* 3 (12):
 1154–69. <https://doi.org/10.1074/mcp.M400129-MCP200>.
 
-Taylor, Chris F, Pierre-Alain Binz, Ruedi Aebersold, et al. 2008.
+Taylor, Chris F., Pierre-Alain Binz, Ruedi Aebersold, et al. 2008.
 “Guidelines for Reporting the Use of Mass Spectrometry in Proteomics.”
 *Nat. Biotechnol.* 26 (8): 860–61.
 <https://doi.org/10.1038/nbt0808-860>.

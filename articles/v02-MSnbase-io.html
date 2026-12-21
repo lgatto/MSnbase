@@ -75,6 +75,8 @@ Gatto</h4>
       capabilities.</p>
     </div>
     
+<pre><code><span><span class="co">## Warning: replacing previous import 'S4Arrays::makeNindexFromArrayViewport' by</span></span>
+<span><span class="co">## 'DelayedArray::makeNindexFromArrayViewport' when loading 'SummarizedExperiment'</span></span></code></pre>
 <div class="section level2">
 <h2 class="unnumbered" id="foreword">Foreword<a class="anchor" aria-label="anchor" href="#foreword"></a>
 </h2>
@@ -231,7 +233,7 @@ tutorial and uses example files from the <em><a href="https://bioconductor.org/p
 package.</p>
 <p>We start by describing the <code>csv</code> to be used as input using
 the <code>read.csv</code> function.</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## The original data for replicate 1, available</span></span>
 <span><span class="co">## from the pRolocdata package</span></span>
 <span><span class="va">f0</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">dir</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, package <span class="op">=</span> <span class="st">"pRolocdata"</span><span class="op">)</span>,</span>
@@ -244,7 +246,7 @@ data for replicate one, are illustrated below (using the function
 including protein identifiers, database accession numbers, gene symbols,
 reporter ion quantitation values, information related to protein
 identification, …</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">csv</span>, n<span class="op">=</span><span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##   Protein.ID        FBgn Flybase.Symbol No..peptide.IDs Mascot.score</span></span>
 <span><span class="co">## 1    CG10060 FBgn0001104    G-ialpha65A               3       179.86</span></span>
@@ -266,7 +268,7 @@ identification, …</p>
 data (<code>exprsFile.csv</code>), feature meta-data
 (<code>fdataFile.csv</code>) and sample meta-data
 (<code>pdataFile.csv</code>).</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## The quantitation data, from the original data</span></span>
 <span><span class="va">f1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">dir</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"extdata"</span>, package <span class="op">=</span> <span class="st">"pRolocdata"</span><span class="op">)</span>,</span>
 <span>          full.names <span class="op">=</span> <span class="cn">TRUE</span>, pattern <span class="op">=</span> <span class="st">"exprsFile.csv"</span><span class="op">)</span></span>
@@ -281,7 +283,7 @@ data (<code>exprsFile.csv</code>), feature meta-data
 <span><span class="va">pdataCsv</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html" class="external-link">read.csv</a></span><span class="op">(</span><span class="va">f3</span><span class="op">)</span></span></code></pre></div>
 <p><code>exprsFile.csv</code> contains the quantitation (expression)
 data for the 888 proteins and 4 reporter tags.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">exprsCsv</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##          FBgn     X114     X115     X116     X117</span></span>
 <span><span class="co">## 1 FBgn0001104 0.379000 0.281000 0.225000 0.114000</span></span>
@@ -289,7 +291,7 @@ data for the 888 proteins and 4 reporter tags.</p>
 <span><span class="co">## 3 FBgn0035720 0.187333 0.167333 0.169667 0.476000</span></span></code></pre>
 <p><code>fdataFile.csv</code> contains meta-data for the 888 features
 (here proteins).</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">fdataCsv</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##          FBgn ProteinID FlybaseSymbol NoPeptideIDs MascotScore</span></span>
 <span><span class="co">## 1 FBgn0001104   CG10060   G-ialpha65A            3      179.86</span></span>
@@ -301,7 +303,7 @@ data for the 888 proteins and 4 reporter tags.</p>
 <span><span class="co">## 3                    3</span></span></code></pre>
 <p><code>pdataFile.csv</code> contains samples (here fractions)
 meta-data. This simple file has been created manually.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pdataCsv</span></span></code></pre></div>
 <pre><code><span><span class="co">##   sampleNames Fractions</span></span>
 <span><span class="co">## 1        X114       4/5</span></span>
@@ -313,7 +315,7 @@ using the <code>readMSnSet</code> constructor, providing the respective
 <code>csv</code> file names shown above and specifying that the data is
 comma-separated (with <code>sep = ","</code>). Below, we call that
 object <code>res</code> and display its content.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://lgatto.github.io/MSnbase">"MSnbase"</a></span><span class="op">)</span></span>
 <span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/readMSnSet.html">readMSnSet</a></span><span class="op">(</span>exprsFile <span class="op">=</span> <span class="va">f1</span>,</span>
 <span>                  featureDataFile <span class="op">=</span> <span class="va">f2</span>,</span>
@@ -335,7 +337,7 @@ object <code>res</code> and display its content.</p>
 <span><span class="co">## experimentData: use 'experimentData(object)'</span></span>
 <span><span class="co">## Annotation:  </span></span>
 <span><span class="co">## - - - Processing information - - -</span></span>
-<span><span class="co">## Quantitation data loaded: Mon Dec 14 19:13:50 2026  using readMSnSet. </span></span>
+<span><span class="co">## Quantitation data loaded: Mon Dec 21 11:26:23 2026  using readMSnSet. </span></span>
 <span><span class="co">##  MSnbase version: 2.41.2</span></span></code></pre>
 <div class="section level4">
 <h4 id="the-msnset-class">The <code>MSnSet</code> class<a class="anchor" aria-label="anchor" href="#the-msnset-class"></a>
@@ -383,7 +385,7 @@ or <code>'('</code> will be transformed by R into <code>'.'</code> when
 the <code>csv</code> file is read in. Optionally, one can also specify a
 column to be used as feature names. Note that these must be unique to
 guarantee the final object validity.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ecol</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"area"</span>, <span class="fl">114</span><span class="op">:</span><span class="fl">117</span>, sep <span class="op">=</span> <span class="st">"."</span><span class="op">)</span></span>
 <span><span class="va">fname</span> <span class="op">&lt;-</span> <span class="st">"Protein.ID"</span></span>
 <span><span class="va">eset</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/readMSnSet.html">readMSnSet2</a></span><span class="op">(</span><span class="va">f0</span>, <span class="va">ecol</span>, <span class="va">fname</span><span class="op">)</span></span>
@@ -408,7 +410,7 @@ character, i.e. the separation value of the spreadsheet (typically
 <code>","</code> for <code>csv</code>, <code>"\t"</code> for
 <code>tsv</code>, …). The latter can be used to grep a pattern of
 interest to obtain the relevant column indices.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/grepEcols.html">getEcols</a></span><span class="op">(</span><span class="va">f0</span>, <span class="st">","</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##  [1] "\"Protein ID\""              "\"FBgn\""                   </span></span>
 <span><span class="co">##  [3] "\"Flybase Symbol\""          "\"No. peptide IDs\""        </span></span>
@@ -418,10 +420,10 @@ interest to obtain the relevant column indices.</p>
 <span><span class="co">## [11] "\"PLS-DA classification\""   "\"Peptide sequence\""       </span></span>
 <span><span class="co">## [13] "\"Precursor ion mass\""      "\"Precursor ion charge\""   </span></span>
 <span><span class="co">## [15] "\"pd.2013\""                 "\"pd.markers\""</span></span></code></pre>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/grepEcols.html">grepEcols</a></span><span class="op">(</span><span class="va">f0</span>, <span class="st">"area"</span>, <span class="st">","</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1]  7  8  9 10</span></span></code></pre>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">e</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/grepEcols.html">grepEcols</a></span><span class="op">(</span><span class="va">f0</span>, <span class="st">"area"</span>, <span class="st">","</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/readMSnSet.html">readMSnSet2</a></span><span class="op">(</span><span class="va">f0</span>, <span class="va">e</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## MSnSet (storageMode: lockedEnvironment)</span></span>
@@ -445,9 +447,9 @@ the replacement functions <code>phenoData&lt;-</code> or
 <div class="section level2">
 <h2 id="session-information">Session information<a class="anchor" aria-label="anchor" href="#session-information"></a>
 </h2>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## R Under development (unstable) (2026-12-10 r91052)</span></span>
+<pre><code><span><span class="co">## R Under development (unstable) (2026-12-17 r91109)</span></span>
 <span><span class="co">## Platform: x86_64-pc-linux-gnu</span></span>
 <span><span class="co">## Running under: Ubuntu 26.04.1 LTS</span></span>
 <span><span class="co">## </span></span>
@@ -473,30 +475,30 @@ the replacement functions <code>phenoData&lt;-</code> or
 <span><span class="co">## other attached packages:</span></span>
 <span><span class="co">## [1] pRolocdata_1.51.0   MSnbase_2.41.2      S4Vectors_0.53.1   </span></span>
 <span><span class="co">## [4] Biobase_2.75.1      BiocGenerics_0.61.1 generics_0.1.4     </span></span>
-<span><span class="co">## [7] mzR_2.49.0          Rcpp_1.1.2          BiocStyle_2.43.0   </span></span>
+<span><span class="co">## [7] mzR_2.49.0          Rcpp_1.1.2          BiocStyle_2.43.1   </span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## loaded via a namespace (and not attached):</span></span>
 <span><span class="co">##  [1] rlang_1.3.0                 magrittr_2.0.5             </span></span>
 <span><span class="co">##  [3] clue_0.3-68                 otel_0.3.0                 </span></span>
-<span><span class="co">##  [5] matrixStats_1.5.0           compiler_4.7.0             </span></span>
+<span><span class="co">##  [5] matrixStats_1.6.0           compiler_4.7.0             </span></span>
 <span><span class="co">##  [7] PTMods_1.3.0                systemfonts_1.3.6          </span></span>
 <span><span class="co">##  [9] vctrs_0.7.4                 reshape2_1.4.5             </span></span>
 <span><span class="co">## [11] stringr_1.6.0               ProtGenerics_1.47.0        </span></span>
 <span><span class="co">## [13] pkgconfig_2.0.3             MetaboCoreUtils_1.23.0     </span></span>
 <span><span class="co">## [15] fastmap_1.2.0               XVector_0.55.0             </span></span>
 <span><span class="co">## [17] rmarkdown_2.32              preprocessCore_1.77.0      </span></span>
-<span><span class="co">## [19] ragg_1.6.0                  purrr_1.2.2                </span></span>
-<span><span class="co">## [21] xfun_0.63                   MultiAssayExperiment_1.41.2</span></span>
+<span><span class="co">## [19] ragg_1.6.0                  purrr_1.3.0                </span></span>
+<span><span class="co">## [21] xfun_0.64                   MultiAssayExperiment_1.41.2</span></span>
 <span><span class="co">## [23] cachem_1.1.0                jsonlite_2.0.0             </span></span>
-<span><span class="co">## [25] DelayedArray_0.41.0         BiocParallel_1.49.0        </span></span>
+<span><span class="co">## [25] DelayedArray_0.41.0         BiocParallel_1.49.2        </span></span>
 <span><span class="co">## [27] parallel_4.7.0              cluster_2.1.8.3            </span></span>
 <span><span class="co">## [29] R6_2.6.1                    bslib_0.12.0               </span></span>
 <span><span class="co">## [31] stringi_1.8.9               RColorBrewer_1.1-3         </span></span>
-<span><span class="co">## [33] limma_4.1.4                 GenomicRanges_1.67.0       </span></span>
+<span><span class="co">## [33] limma_4.1.5                 GenomicRanges_1.67.0       </span></span>
 <span><span class="co">## [35] jquerylib_0.1.4             iterators_1.0.14           </span></span>
 <span><span class="co">## [37] Seqinfo_1.5.0               bookdown_0.48              </span></span>
 <span><span class="co">## [39] SummarizedExperiment_1.45.0 knitr_1.52                 </span></span>
-<span><span class="co">## [41] IRanges_2.49.0              Matrix_1.7-7               </span></span>
+<span><span class="co">## [41] IRanges_2.49.0              Matrix_1.7-8               </span></span>
 <span><span class="co">## [43] igraph_2.3.4                tidyselect_1.2.1           </span></span>
 <span><span class="co">## [45] abind_1.4-8                 yaml_2.3.12                </span></span>
 <span><span class="co">## [47] doParallel_1.0.17           codetools_0.2-20           </span></span>
@@ -505,7 +507,7 @@ the replacement functions <code>phenoData&lt;-</code> or
 <span><span class="co">## [53] S7_1.0.1                    evaluate_1.0.5             </span></span>
 <span><span class="co">## [55] desc_1.4.3                  Spectra_1.25.2             </span></span>
 <span><span class="co">## [57] pillar_1.11.1               affyio_1.85.0              </span></span>
-<span><span class="co">## [59] BiocManager_1.30.27         MatrixGenerics_1.27.0      </span></span>
+<span><span class="co">## [59] BiocManager_1.30.28         MatrixGenerics_1.27.0      </span></span>
 <span><span class="co">## [61] foreach_1.5.2               MALDIquant_1.22.3          </span></span>
 <span><span class="co">## [63] ncdf4_1.24                  ggplot2_4.0.5              </span></span>
 <span><span class="co">## [65] scales_1.4.0                glue_1.8.1                 </span></span>
@@ -516,21 +518,21 @@ the replacement functions <code>phenoData&lt;-</code> or
 <span><span class="co">## [75] grid_4.7.0                  impute_1.89.0              </span></span>
 <span><span class="co">## [77] tidyr_1.3.2                 MsCoreUtils_1.27.0         </span></span>
 <span><span class="co">## [79] PSMatch_1.19.0              cli_3.6.6                  </span></span>
-<span><span class="co">## [81] textshaping_1.1.0           S4Arrays_1.15.2            </span></span>
+<span><span class="co">## [81] textshaping_1.1.0           S4Arrays_1.15.5            </span></span>
 <span><span class="co">## [83] dplyr_1.2.1                 AnnotationFilter_1.39.0    </span></span>
 <span><span class="co">## [85] pcaMethods_2.7.0            gtable_0.3.6               </span></span>
 <span><span class="co">## [87] sass_0.5.0                  digest_0.6.39              </span></span>
 <span><span class="co">## [89] SparseArray_1.15.0          htmlwidgets_1.6.4          </span></span>
 <span><span class="co">## [91] farver_2.1.2                htmltools_0.5.9            </span></span>
 <span><span class="co">## [93] pkgdown_2.2.1.9000          lifecycle_1.0.5            </span></span>
-<span><span class="co">## [95] statmod_1.5.2               MASS_7.3-66</span></span></code></pre>
+<span><span class="co">## [95] statmod_1.5.3               MASS_7.3-66</span></span></code></pre>
 </div>
 <div class="section level2">
 <h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-Gatto2012" class="csl-entry">
-Gatto, Laurent, and Kathryn S Lilley. 2012. <span>“<span>MS</span>nbase
+Gatto, Laurent, and Kathryn S. Lilley. 2012. <span>“<span>MS</span>nbase
 – an <span>R</span>/<span>B</span>ioconductor Package for Isobaric
 Tagged Mass Spectrometry Data Visualization, Processing and
 Quantitation.”</span> <em>Bioinformatics</em> 28 (2): 288–89. <a href="https://doi.org/10.1093/bioinformatics/btr645" class="external-link">https://doi.org/10.1093/bioinformatics/btr645</a>.
@@ -541,17 +543,17 @@ Martens, Lennart, Matthew Chambers, Marc Sturm, et al. 2010. <span>“mzML
 &amp; Cellular Proteomics : MCP</em>, ahead of print. <a href="https://doi.org/10.1074/mcp.R110.000133" class="external-link">https://doi.org/10.1074/mcp.R110.000133</a>.
 </div>
 <div id="ref-Orchard2007" class="csl-entry">
-Orchard, Sandra, Luisa Montechi-Palazzi, Eric W Deutsch, et al. 2007.
+Orchard, Sandra, Luisa Montechi-Palazzi, Eric W. Deutsch, et al. 2007.
 <span>“Five Years of Progress in the Standardization of Proteomics Data
 4th Annual Spring Workshop of the HUPO-Proteomics Standards Initiative
 April 23-25, 2007 Ecole Nationale Supérieure (ENS), Lyon,
 France.”</span> <em>Proteomics</em> 7 (19): 3436–40. <a href="https://doi.org/10.1002/pmic.200700658" class="external-link">https://doi.org/10.1002/pmic.200700658</a>.
 </div>
 <div id="ref-Pedrioli2004" class="csl-entry">
-Pedrioli, Patrick G A, Jimmy K Eng, Robert Hubley, et al. 2004. <span>“A
-Common Open Representation of Mass Spectrometry Data and Its Application
-to Proteomics Research.”</span> <em>Nat. Biotechnol.</em> 22 (11):
-1459–66. <a href="https://doi.org/10.1038/nbt1031" class="external-link">https://doi.org/10.1038/nbt1031</a>.
+Pedrioli, Patrick G. A., Jimmy K. Eng, Robert Hubley, et al. 2004.
+<span>“A Common Open Representation of Mass Spectrometry Data and Its
+Application to Proteomics Research.”</span> <em>Nat. Biotechnol.</em> 22
+(11): 1459–66. <a href="https://doi.org/10.1038/nbt1031" class="external-link">https://doi.org/10.1038/nbt1031</a>.
 </div>
 </div>
 </div>

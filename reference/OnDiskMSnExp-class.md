@@ -495,7 +495,6 @@ Johannes Rainer \<johannes.rainer@eurac.edu\>
 
 ``` r
 mzfile <- MsDataHub::X20171016_POOL_POS_1_105.134.mzML()
-#> Warning: replacing previous import ‘BiocGenerics::version’ by ‘BiocManager::version’ when loading ‘AnnotationHub’
 #> see ?MsDataHub and browseVignettes('MsDataHub') for documentation
 #> loading from cache
 
@@ -528,7 +527,7 @@ head(fromFile(odmse))
 
 ## And the file names:
 fileNames(odmse)
-#> [1] "/github/home/.cache/R/ExperimentHub/8a5a75ae4d65_7859"
+#> [1] "/github/home/.cache/R/ExperimentHub/3c781c752e0f_7859"
 
 ## Scan index and acquisitionNum
 head(scanIndex(odmse))
@@ -939,7 +938,7 @@ spectra(odmse[1:50])
 ## Alternatively, we could also subset the whole object by spectra and/or samples:
 subs <- odmse[rtime(odmse) >= 2 & rtime(odmse) <= 20, ]
 fileNames(subs)
-#> [1] "/github/home/.cache/R/ExperimentHub/8a5a75ae4d65_7859"
+#> [1] "/github/home/.cache/R/ExperimentHub/3c781c752e0f_7859"
 rtime(subs)
 #> F1.S008 F1.S009 F1.S010 F1.S011 F1.S012 F1.S013 F1.S014 F1.S015 F1.S016 F1.S017 
 #>   2.233   2.512   2.791   3.070   3.349   3.628   3.907   4.186   4.465   4.744 
@@ -1093,16 +1092,16 @@ head(msLevel(odmse))
 #>  Number of spectra: 35 
 #>  MSn retention times: 45:27 - 45:30 minutes
 #> - - - Processing information - - -
-#> Data loaded [Mon Dec 14 19:09:28 2026] 
-#> Filter: select parent/children scans for 21945 [Mon Dec 14 19:10:04 2026] 
+#> Data loaded [Mon Dec 21 11:22:41 2026] 
+#> Filter: select parent/children scans for 21945 [Mon Dec 21 11:23:09 2026] 
 #>  MSnbase version: 2.41.2 
 #> - - - Meta data  - - -
 #> phenoData
-#>   rowNames: 8a5a238c1db_10476
+#>   rowNames: 3c783e85f660_10476
 #>   varLabels: sampleNames
 #>   varMetadata: labelDescription
 #> Loaded from:
-#>   8a5a238c1db_10476 
+#>   3c783e85f660_10476 
 #> protocolData: none
 #> featureData
 #>   featureNames: F1.S001 F1.S002 ... F1.S035 (35 total)
@@ -1128,16 +1127,16 @@ table(msLevel(from1))
 #>  Number of spectra: 3 
 #>  MSn retention times: 45:27 - 45:27 minutes
 #> - - - Processing information - - -
-#> Data loaded [Mon Dec 14 19:09:28 2026] 
-#> Filter: select parent/children scans for 21946 [Mon Dec 14 19:10:05 2026] 
+#> Data loaded [Mon Dec 21 11:22:41 2026] 
+#> Filter: select parent/children scans for 21946 [Mon Dec 21 11:23:10 2026] 
 #>  MSnbase version: 2.41.2 
 #> - - - Meta data  - - -
 #> phenoData
-#>   rowNames: 8a5a238c1db_10476
+#>   rowNames: 3c783e85f660_10476
 #>   varLabels: sampleNames
 #>   varMetadata: labelDescription
 #> Loaded from:
-#>   8a5a238c1db_10476 
+#>   3c783e85f660_10476 
 #> protocolData: none
 #> featureData
 #>   featureNames: F1.S001 F1.S002 F1.S004
