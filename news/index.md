@@ -2,6 +2,10 @@
 
 ## MSnbase 2.41
 
+### MSnbase 2.41.3
+
+- Reduce unit test and vignette run times.
+
 ### MSnbase 2.41.2
 
 - Revert code for

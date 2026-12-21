@@ -277,8 +277,8 @@ shown above and specifying that the data is comma-separated (with
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ## Quantitation data loaded: Mon Dec 21 11:26:23 2026  using readMSnSet. 
-    ##  MSnbase version: 2.41.2
+    ## Quantitation data loaded: Mon Dec 21 12:42:27 2026  using readMSnSet. 
+    ##  MSnbase version: 2.41.3
 
 #### The `MSnSet` class
 
@@ -343,7 +343,7 @@ guarantee the final object validity.
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ##  MSnbase version: 2.41.2
+    ##  MSnbase version: 2.41.3
 
 The `ecol` columns can also be queried interactively from R using the
 `getEcols` and `grepEcols` function. The former return a character with
@@ -385,7 +385,7 @@ column indices.
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ##  MSnbase version: 2.41.2
+    ##  MSnbase version: 2.41.3
 
 The `phenoData` slot can now be updated accordingly using the
 replacement functions `phenoData<-` or `pData<-` (see
@@ -421,7 +421,7 @@ for details).
     ## [8] base     
     ## 
     ## other attached packages:
-    ## [1] pRolocdata_1.51.0   MSnbase_2.41.2      S4Vectors_0.53.1   
+    ## [1] pRolocdata_1.51.0   MSnbase_2.41.3      S4Vectors_0.53.1   
     ## [4] Biobase_2.75.1      BiocGenerics_0.61.1 generics_0.1.4     
     ## [7] mzR_2.49.0          Rcpp_1.1.2          BiocStyle_2.43.1   
     ## 

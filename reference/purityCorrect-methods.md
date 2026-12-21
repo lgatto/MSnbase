@@ -190,7 +190,7 @@ processingData(msnset.crct)
 #> - - - Processing information - - -
 #> Data loaded: Wed May 11 18:54:39 2011 
 #> iTRAQ4 quantification by trapezoidation: Wed Apr  1 21:41:53 2015 
-#> Purity corrected: Mon Dec 21 11:24:40 2026 
+#> Purity corrected: Mon Dec 21 12:40:37 2026 
 #>  MSnbase version: 1.1.22 
 
 ## default impurity matrix for iTRAQ 8-plex

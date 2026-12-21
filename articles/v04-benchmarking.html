@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">MSnbase</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.41.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.41.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -91,13 +91,11 @@ documented in the respective classes manual pages and in</p>
 and visualisation of raw mass spectrometry data</em>. Laurent Gatto,
 Sebastian Gibb, Johannes Rainer. bioRxiv 2020.04.29.067868; doi: <a href="https://doi.org/10.1101/2020.04.29.067868" class="external-link uri">https://doi.org/10.1101/2020.04.29.067868</a></p>
 </blockquote>
-<p>As a benchmarking dataset, we are going to use a subset of an TMT
-6-plex experiment acquired on an LTQ Orbitrap Velos, that is distributed
-with the <em><a href="https://bioconductor.org/packages/3.25/MsDataHub" class="external-link">MsDataHub</a></em>
-package</p>
+<p>As a benchmarking dataset, we are going to use a subset of LC-MS data
+file from a human serum pool samples recorded in profile mode.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://rformassspectrometry.github.io/MsDataHub" class="external-link">"MsDataHub"</a></span><span class="op">)</span></span>
-<span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rformassspectrometry.github.io/MsDataHub/reference/PXD000001.html" class="external-link">TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01.20141210.mzML.gz</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rformassspectrometry.github.io/MsDataHub/reference/sciex.html" class="external-link">X20171016_POOL_POS_1_105.134.mzML</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## see ?MsDataHub and browseVignettes('MsDataHub') for documentation</span></span></code></pre>
 <pre><code><span><span class="co">## loading from cache</span></span></code></pre>
 <p>We need to load the <em><a href="https://bioconductor.org/packages/3.25/MSnbase" class="external-link">MSnbase</a></em>
@@ -119,28 +117,25 @@ argument to <code>"inMemory"</code> to generates an in-memory
 representation of the MS2-level raw data and measure the time needed for
 this operation.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="va">inmem</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/readMSData.html">readMSData</a></span><span class="op">(</span><span class="va">f</span>, msLevel. <span class="op">=</span> <span class="fl">2</span>,</span>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="va">inmem</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/readMSData.html">readMSData</a></span><span class="op">(</span><span class="va">f</span>, msLevel. <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>                                mode <span class="op">=</span> <span class="st">"inMemory"</span>,</span>
 <span>                                centroided. <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##    user  system elapsed </span></span>
-<span><span class="co">##  32.263   0.399  32.449</span></span></code></pre>
+<span><span class="co">##   4.487   0.134   4.639</span></span></code></pre>
 <p>Next, we use the <code>readMSData</code> function to generate an
 on-disk representation of the same data by setting
 <code>mode = "onDisk"</code>.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="va">ondisk</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/readMSData.html">readMSData</a></span><span class="op">(</span><span class="va">f</span>, msLevel. <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>                                  mode <span class="op">=</span> <span class="st">"onDisk"</span>,</span>
-<span>                                  centroided. <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Warning in validityMethod(if (exti@simple) object else as(object, superClass)):</span></span>
-<span><span class="co">## Different MS levels in OnDiskMSnExp object: 1Different MS levels in</span></span>
-<span><span class="co">## OnDiskMSnExp object: 2</span></span></code></pre>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="va">ondisk</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/readMSData.html">readMSData</a></span><span class="op">(</span><span class="va">f</span>, msLevel. <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>                                 mode <span class="op">=</span> <span class="st">"onDisk"</span>,</span>
+<span>                                 centroided. <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##    user  system elapsed </span></span>
-<span><span class="co">## 199.139  40.073 232.401</span></span></code></pre>
+<span><span class="co">##  18.265   0.385  18.622</span></span></code></pre>
 <p>Creating the on-disk experiment is considerable faster and scales to
 much bigger, multi-file data, both in terms of object creation time, but
 also in terms of object size (see next section). We must of course make
 sure that these two datasets are equivalent:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">inmem</span>, <span class="va">ondisk</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] TRUE</span></span></code></pre>
 </div>
@@ -152,20 +147,25 @@ going to use the <code>object.size</code> function, which accounts for
 the data (the spectra) in the <code>assayData</code> environment (as
 opposed to the <code>object.size</code> function from the
 <code>utils</code> package).</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/object.size.html" class="external-link">object.size</a></span><span class="op">(</span><span class="va">inmem</span><span class="op">)</span>, units <span class="op">=</span> <span class="st">"MiB"</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## 0.5 MiB</span></span></code></pre>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<pre><code><span><span class="co">## 0.1 MiB</span></span></code></pre>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/object.size.html" class="external-link">object.size</a></span><span class="op">(</span><span class="va">ondisk</span><span class="op">)</span>, units <span class="op">=</span> <span class="st">"MiB"</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## 2.8 MiB</span></span></code></pre>
+<pre><code><span><span class="co">## 0.4 MiB</span></span></code></pre>
 <p>The difference is explained by the fact that for <code>ondisk</code>,
 the spectra are not created and stored in memory; they are access on
 disk when needed, such as for example for plotting:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot-methods.html">plot</a></span><span class="op">(</span><span class="va">inmem</span><span class="op">[[</span><span class="fl">200</span><span class="op">]</span><span class="op">]</span>, full <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/plot-methods.html">plot</a></span><span class="op">(</span><span class="va">ondisk</span><span class="op">[[</span><span class="fl">200</span><span class="op">]</span><span class="op">]</span>, full <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot-methods.html">plot</a></span><span class="op">(</span><span class="va">inmem</span><span class="op">[[</span><span class="fl">200</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/plot-methods.html">plot</a></span><span class="op">(</span><span class="va">ondisk</span><span class="op">[[</span><span class="fl">200</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
 <img src="v04-benchmarking_files/figure-html/plot1-1.png" class="r-plt" alt="Plotting in-memory and on-disk spectra" width="700"><p class="caption">
+Plotting in-memory and on-disk spectra
+</p>
+</div>
+<div class="figure">
+<img src="v04-benchmarking_files/figure-html/plot1-2.png" class="r-plt" alt="Plotting in-memory and on-disk spectra" width="700"><p class="caption">
 Plotting in-memory and on-disk spectra
 </p>
 </div>
@@ -176,10 +176,10 @@ Plotting in-memory and on-disk spectra
 <p>The drawback of the on-disk representation is when the spectrum data
 has to actually be accessed. To compare access time, we are going to use
 the <em><a href="https://CRAN.R-project.org/package=microbenchmark" class="external-link">microbenchmark</a></em>
-and repeat access 10 times to compare access to all 6103 and a single
+and repeat access 10 times to compare access to all 931 and a single
 spectrum in-memory (i.e. pre-loaded and constructed) and on-disk
 (i.e. on-the-fly access).</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/joshuaulrich/microbenchmark/" class="external-link">"microbenchmark"</a></span><span class="op">)</span></span>
 <span><span class="va">mb</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/microbenchmark/man/microbenchmark.html" class="external-link">microbenchmark</a></span><span class="op">(</span><span class="fu"><a href="../reference/pSet-class.html">spectra</a></span><span class="op">(</span><span class="va">inmem</span><span class="op">)</span>,</span>
 <span>                     <span class="va">inmem</span><span class="op">[[</span><span class="fl">200</span><span class="op">]</span><span class="op">]</span>,</span>
@@ -188,16 +188,16 @@ spectrum in-memory (i.e. pre-loaded and constructed) and on-disk
 <span>                     times <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="va">mb</span></span></code></pre></div>
 <pre><code><span><span class="co">## Unit: microseconds</span></span>
-<span><span class="co">##             expr          min           lq         mean       median</span></span>
-<span><span class="co">##   spectra(inmem)      743.195     1251.341 1.625183e+03 1.657365e+03</span></span>
-<span><span class="co">##     inmem[[200]]       23.154       31.808 6.016060e+01 5.683450e+01</span></span>
-<span><span class="co">##  spectra(ondisk)  3273262.958  3283531.371 3.305080e+06 3.293899e+06</span></span>
-<span><span class="co">##    ondisk[[200]] 16085486.943 16130142.840 1.620213e+07 1.623154e+07</span></span>
-<span><span class="co">##            uq          max neval</span></span>
-<span><span class="co">##      1980.957     2365.688    10</span></span>
-<span><span class="co">##        72.057      116.754    10</span></span>
-<span><span class="co">##   3331094.232  3360862.767    10</span></span>
-<span><span class="co">##  16270126.890 16274828.762    10</span></span></code></pre>
+<span><span class="co">##             expr        min         lq        mean      median         uq</span></span>
+<span><span class="co">##   spectra(inmem)     99.778    101.942    222.1355    264.5685    280.066</span></span>
+<span><span class="co">##     inmem[[200]]     12.288     13.060     33.7833     30.8060     56.083</span></span>
+<span><span class="co">##  spectra(ondisk) 248934.056 257864.525 271428.9926 265554.4340 284021.289</span></span>
+<span><span class="co">##    ondisk[[200]] 385443.674 388241.879 397235.1194 397455.5895 404442.998</span></span>
+<span><span class="co">##         max neval</span></span>
+<span><span class="co">##     314.158    10</span></span>
+<span><span class="co">##      64.976    10</span></span>
+<span><span class="co">##  301262.496    10</span></span>
+<span><span class="co">##  408826.190    10</span></span></code></pre>
 <p>While it takes order or magnitudes more time to access the data
 on-the-fly rather than a pre-generated spectrum, accessing all spectra
 is only marginally slower than accessing all spectra, as most of the
@@ -215,40 +215,20 @@ data import is performed in parallel from multiple files.</p>
 for example, as it is about 1/2 seconds, which is an operation that is
 relatively rare, compared to subsetting and filtering, which are faster
 for on-disk data:</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">i</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="../reference/pSet-class.html">length</a></span><span class="op">(</span><span class="va">inmem</span><span class="op">)</span>, <span class="fl">100</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="va">inmem</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##    user  system elapsed </span></span>
-<span><span class="co">##   0.094   0.000   0.094</span></span></code></pre>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<span><span class="co">##   0.058   0.000   0.058</span></span></code></pre>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="va">ondisk</span><span class="op">[</span><span class="va">i</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##    user  system elapsed </span></span>
-<span><span class="co">##  16.428   0.782  16.821</span></span></code></pre>
+<span><span class="co">##   0.724   0.035   0.759</span></span></code></pre>
 <p>Operations on the spectra data, such as peak picking, smoothing,
 cleaning, … are cleverly cached and only applied when the data is
 accessed, to minimise file access overhead. Finally, specific operations
 such as for example quantitation (see next section) are optimised for
 speed.</p>
-</div>
-<div class="section level3">
-<h3 id="ms2-quantitation">MS2 quantitation<a class="anchor" aria-label="anchor" href="#ms2-quantitation"></a>
-</h3>
-<p>Below, we perform TMT 6-plex reporter ions quantitation on the first
-100 spectra and verify that the results are identical (ignoring feature
-names).</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="va">eim</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/quantify-methods.html">quantify</a></span><span class="op">(</span><span class="va">inmem</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">100</span><span class="op">]</span>, reporters <span class="op">=</span> <span class="va">TMT6</span>,</span>
-<span>                            method <span class="op">=</span> <span class="st">"max"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##    user  system elapsed </span></span>
-<span><span class="co">##   1.665   1.265   1.149</span></span></code></pre>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="va">eod</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/quantify-methods.html">quantify</a></span><span class="op">(</span><span class="va">ondisk</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">100</span><span class="op">]</span>, reporters <span class="op">=</span> <span class="va">TMT6</span>,</span>
-<span>                            method <span class="op">=</span> <span class="st">"max"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##    user  system elapsed </span></span>
-<span><span class="co">##  15.403   0.626  16.994</span></span></code></pre>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">eim</span>, <span class="va">eod</span>, check.attributes <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## [1] TRUE</span></span></code></pre>
 </div>
 </div>
 <div class="section level2">
@@ -304,7 +284,7 @@ improvements will substantially increase for larger data.</p>
 <p>For general functionality about the on-disk <code>MSnExp</code> data
 class and <em><a href="https://bioconductor.org/packages/3.25/MSnbase" class="external-link">MSnbase</a></em>
 in general, see other vignettes available with</p>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span>package <span class="op">=</span> <span class="st">"MSnbase"</span><span class="op">)</span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

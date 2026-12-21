@@ -73,7 +73,7 @@ fl <- MsDataHub::MRM.standmix.5.mzML()
 
 ## Read the data
 mrm <- readSRMData(fl)
-#> Warning: file 12cd3c8d06f4_10396 contains multiple chromatograms with identical polarity, precursor and product m/z values
+#> Warning: file 13733cd0b23b_10396 contains multiple chromatograms with identical polarity, precursor and product m/z values
 
 ## The data is represented as a MChromatograms object, each column
 ## containing the data from one input file

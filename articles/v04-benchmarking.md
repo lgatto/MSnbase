@@ -16,14 +16,12 @@ respective classes manual pages and in
 > Johannes Rainer. bioRxiv 2020.04.29.067868; doi:
 > <https://doi.org/10.1101/2020.04.29.067868>
 
-As a benchmarking dataset, we are going to use a subset of an TMT 6-plex
-experiment acquired on an LTQ Orbitrap Velos, that is distributed with
-the *[MsDataHub](https://bioconductor.org/packages/3.25/MsDataHub)*
-package
+As a benchmarking dataset, we are going to use a subset of LC-MS data
+file from a human serum pool samples recorded in profile mode.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`"MsDataHub"`](https://rformassspectrometry.github.io/MsDataHub)`)`\
-`f`` ``<-`` `[`TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01.20141210.mzML.gz`](https://rformassspectrometry.github.io/MsDataHub/reference/PXD000001.html)`(``)`
+`f`` ``<-`` `[`X20171016_POOL_POS_1_105.134.mzML`](https://rformassspectrometry.github.io/MsDataHub/reference/sciex.html)`(``)`
 
     ## see ?MsDataHub and browseVignettes('MsDataHub') for documentation
 
@@ -47,27 +45,23 @@ in-memory representation of the MS2-level raw data and measure the time
 needed for this operation.
 
 \
-[`system.time`](https://rdrr.io/r/base/system.time.html)`(``inmem`` ``<-`` `[`readMSData`](https://lgatto.github.io/MSnbase/reference/readMSData.md)`(``f``, msLevel. ``=`` ``2``,`\
+[`system.time`](https://rdrr.io/r/base/system.time.html)`(``inmem`` ``<-`` `[`readMSData`](https://lgatto.github.io/MSnbase/reference/readMSData.md)`(``f``, msLevel. ``=`` ``1``,`\
 `                                mode ``=`` ``"inMemory"``,`\
 `                                centroided. ``=`` ``TRUE``)``)`
 
     ##    user  system elapsed 
-    ##  32.263   0.399  32.449
+    ##   4.487   0.134   4.639
 
 Next, we use the `readMSData` function to generate an on-disk
 representation of the same data by setting `mode = "onDisk"`.
 
 \
-[`system.time`](https://rdrr.io/r/base/system.time.html)`(``ondisk`` ``<-`` `[`readMSData`](https://lgatto.github.io/MSnbase/reference/readMSData.md)`(``f``, msLevel. ``=`` ``2``,`\
-`                                  mode ``=`` ``"onDisk"``,`\
-`                                  centroided. ``=`` ``TRUE``)``)`
-
-    ## Warning in validityMethod(if (exti@simple) object else as(object, superClass)):
-    ## Different MS levels in OnDiskMSnExp object: 1Different MS levels in
-    ## OnDiskMSnExp object: 2
+[`system.time`](https://rdrr.io/r/base/system.time.html)`(``ondisk`` ``<-`` `[`readMSData`](https://lgatto.github.io/MSnbase/reference/readMSData.md)`(``f``, msLevel. ``=`` ``1``,`\
+`                                 mode ``=`` ``"onDisk"``,`\
+`                                 centroided. ``=`` ``TRUE``)``)`
 
     ##    user  system elapsed 
-    ## 199.139  40.073 232.401
+    ##  18.265   0.385  18.622
 
 Creating the on-disk experiment is considerable faster and scales to
 much bigger, multi-file data, both in terms of object creation time, but
@@ -89,23 +83,28 @@ going to use the `object.size` function, which accounts for the data
 \
 [`print`](https://rdrr.io/r/base/print.html)`(`[`object.size`](https://rdrr.io/r/utils/object.size.html)`(``inmem``)``, units ``=`` ``"MiB"``)`
 
-    ## 0.5 MiB
+    ## 0.1 MiB
 
 \
 [`print`](https://rdrr.io/r/base/print.html)`(`[`object.size`](https://rdrr.io/r/utils/object.size.html)`(``ondisk``)``, units ``=`` ``"MiB"``)`
 
-    ## 2.8 MiB
+    ## 0.4 MiB
 
 The difference is explained by the fact that for `ondisk`, the spectra
 are not created and stored in memory; they are access on disk when
 needed, such as for example for plotting:
 
 \
-[`plot`](https://lgatto.github.io/MSnbase/reference/plot-methods.md)`(``inmem``[[``200``]``]``, full ``=`` ``TRUE``)`\
-[`plot`](https://lgatto.github.io/MSnbase/reference/plot-methods.md)`(``ondisk``[[``200``]``]``, full ``=`` ``TRUE``)`
+[`plot`](https://lgatto.github.io/MSnbase/reference/plot-methods.md)`(``inmem``[[``200``]``]``)`\
+[`plot`](https://lgatto.github.io/MSnbase/reference/plot-methods.md)`(``ondisk``[[``200``]``]``)`
 
 ![Plotting in-memory and on-disk
 spectra](v04-benchmarking_files/figure-html/plot1-1.png)
+
+Plotting in-memory and on-disk spectra
+
+![Plotting in-memory and on-disk
+spectra](v04-benchmarking_files/figure-html/plot1-2.png)
 
 Plotting in-memory and on-disk spectra
 
@@ -114,7 +113,7 @@ Plotting in-memory and on-disk spectra
 The drawback of the on-disk representation is when the spectrum data has
 to actually be accessed. To compare access time, we are going to use the
 *[microbenchmark](https://CRAN.R-project.org/package=microbenchmark)*
-and repeat access 10 times to compare access to all 6103 and a single
+and repeat access 10 times to compare access to all 931 and a single
 spectrum in-memory (i.e. pre-loaded and constructed) and on-disk
 (i.e. on-the-fly access).
 
@@ -128,16 +127,16 @@ spectrum in-memory (i.e. pre-loaded and constructed) and on-disk
 `mb`
 
     ## Unit: microseconds
-    ##             expr          min           lq         mean       median
-    ##   spectra(inmem)      743.195     1251.341 1.625183e+03 1.657365e+03
-    ##     inmem[[200]]       23.154       31.808 6.016060e+01 5.683450e+01
-    ##  spectra(ondisk)  3273262.958  3283531.371 3.305080e+06 3.293899e+06
-    ##    ondisk[[200]] 16085486.943 16130142.840 1.620213e+07 1.623154e+07
-    ##            uq          max neval
-    ##      1980.957     2365.688    10
-    ##        72.057      116.754    10
-    ##   3331094.232  3360862.767    10
-    ##  16270126.890 16274828.762    10
+    ##             expr        min         lq        mean      median         uq
+    ##   spectra(inmem)     99.778    101.942    222.1355    264.5685    280.066
+    ##     inmem[[200]]     12.288     13.060     33.7833     30.8060     56.083
+    ##  spectra(ondisk) 248934.056 257864.525 271428.9926 265554.4340 284021.289
+    ##    ondisk[[200]] 385443.674 388241.879 397235.1194 397455.5895 404442.998
+    ##         max neval
+    ##     314.158    10
+    ##      64.976    10
+    ##  301262.496    10
+    ##  408826.190    10
 
 While it takes order or magnitudes more time to access the data
 on-the-fly rather than a pre-generated spectrum, accessing all spectra
@@ -163,44 +162,19 @@ for on-disk data:
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``inmem``[``i``]``)`
 
     ##    user  system elapsed 
-    ##   0.094   0.000   0.094
+    ##   0.058   0.000   0.058
 
 \
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``ondisk``[``i``]``)`
 
     ##    user  system elapsed 
-    ##  16.428   0.782  16.821
+    ##   0.724   0.035   0.759
 
 Operations on the spectra data, such as peak picking, smoothing,
 cleaning, … are cleverly cached and only applied when the data is
 accessed, to minimise file access overhead. Finally, specific operations
 such as for example quantitation (see next section) are optimised for
 speed.
-
-### MS2 quantitation
-
-Below, we perform TMT 6-plex reporter ions quantitation on the first 100
-spectra and verify that the results are identical (ignoring feature
-names).
-
-\
-[`system.time`](https://rdrr.io/r/base/system.time.html)`(``eim`` ``<-`` `[`quantify`](https://lgatto.github.io/MSnbase/reference/quantify-methods.md)`(``inmem``[``1``:``100``]``, reporters ``=`` ``TMT6``,`\
-`                            method ``=`` ``"max"``)``)`
-
-    ##    user  system elapsed 
-    ##   1.665   1.265   1.149
-
-\
-[`system.time`](https://rdrr.io/r/base/system.time.html)`(``eod`` ``<-`` `[`quantify`](https://lgatto.github.io/MSnbase/reference/quantify-methods.md)`(``ondisk``[``1``:``100``]``, reporters ``=`` ``TMT6``,`\
-`                            method ``=`` ``"max"``)``)`
-
-    ##    user  system elapsed 
-    ##  15.403   0.626  16.994
-
-\
-[`all.equal`](https://rdrr.io/r/base/all.equal.html)`(``eim``, ``eod``, check.attributes ``=`` ``FALSE``)`
-
-    ## [1] TRUE
 
 ## Notable differences *on-disk* and *in-memory* implementations
 

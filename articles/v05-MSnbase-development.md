@@ -643,7 +643,7 @@ Methods that process raw data, i.e. spectra should be implemented for
     ## [8] base     
     ## 
     ## other attached packages:
-    ## [1] MSnbase_2.41.2      S4Vectors_0.53.1    Biobase_2.75.1     
+    ## [1] MSnbase_2.41.3      S4Vectors_0.53.1    Biobase_2.75.1     
     ## [4] BiocGenerics_0.61.1 generics_0.1.4      mzR_2.49.0         
     ## [7] Rcpp_1.1.2          BiocStyle_2.43.1   
     ## 
