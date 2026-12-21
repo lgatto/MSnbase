@@ -1,8 +1,5 @@
 # MSnbase benchmarking
 
-    ## Warning: replacing previous import 'S4Arrays::makeNindexFromArrayViewport' by
-    ## 'DelayedArray::makeNindexFromArrayViewport' when loading 'SummarizedExperiment'
-
 ## Introduction
 
 In this vignette, we will document various timings and benchmarkings of
@@ -50,7 +47,7 @@ needed for this operation.
 `                                centroided. ``=`` ``TRUE``)``)`
 
     ##    user  system elapsed 
-    ##   4.487   0.134   4.639
+    ##   4.817   0.094   4.928
 
 Next, we use the `readMSData` function to generate an on-disk
 representation of the same data by setting `mode = "onDisk"`.
@@ -61,7 +58,7 @@ representation of the same data by setting `mode = "onDisk"`.
 `                                 centroided. ``=`` ``TRUE``)``)`
 
     ##    user  system elapsed 
-    ##  18.265   0.385  18.622
+    ##  18.671   0.445  19.076
 
 Creating the on-disk experiment is considerable faster and scales to
 much bigger, multi-file data, both in terms of object creation time, but
@@ -128,15 +125,15 @@ spectrum in-memory (i.e. pre-loaded and constructed) and on-disk
 
     ## Unit: microseconds
     ##             expr        min         lq        mean      median         uq
-    ##   spectra(inmem)     99.778    101.942    222.1355    264.5685    280.066
-    ##     inmem[[200]]     12.288     13.060     33.7833     30.8060     56.083
-    ##  spectra(ondisk) 248934.056 257864.525 271428.9926 265554.4340 284021.289
-    ##    ondisk[[200]] 385443.674 388241.879 397235.1194 397455.5895 404442.998
+    ##   spectra(inmem)    102.142    113.659    230.1753    276.3750    292.905
+    ##     inmem[[200]]     12.438     13.881     35.3335     33.8255     53.329
+    ##  spectra(ondisk) 255572.723 261944.671 278510.6217 272223.5460 292948.880
+    ##    ondisk[[200]] 426054.273 432516.354 441235.9018 441641.0305 446696.628
     ##         max neval
-    ##     314.158    10
-    ##      64.976    10
-    ##  301262.496    10
-    ##  408826.190    10
+    ##     302.709    10
+    ##      63.635    10
+    ##  311647.695    10
+    ##  460747.041    10
 
 While it takes order or magnitudes more time to access the data
 on-the-fly rather than a pre-generated spectrum, accessing all spectra
@@ -162,13 +159,13 @@ for on-disk data:
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``inmem``[``i``]``)`
 
     ##    user  system elapsed 
-    ##   0.058   0.000   0.058
+    ##   0.062   0.000   0.063
 
 \
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``ondisk``[``i``]``)`
 
     ##    user  system elapsed 
-    ##   0.724   0.035   0.759
+    ##   0.747   0.019   0.767
 
 Operations on the spectra data, such as peak picking, smoothing,
 cleaning, … are cleverly cached and only applied when the data is

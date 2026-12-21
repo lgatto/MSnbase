@@ -7,9 +7,6 @@ intended as a starting point for developers or users who would like to
 learn more or further develop/extend mass spectrometry and proteomics
 data structures.
 
-    ## Warning: replacing previous import 'S4Arrays::makeNindexFromArrayViewport' by
-    ## 'DelayedArray::makeNindexFromArrayViewport' when loading 'SummarizedExperiment'
-
 ## Foreword
 
 This software is free and open-source software. If you use it, please

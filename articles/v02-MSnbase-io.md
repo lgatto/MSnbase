@@ -4,9 +4,6 @@ Abstract
 
 This vignette describes *MSnbase*’s input and output capabilities.
 
-    ## Warning: replacing previous import 'S4Arrays::makeNindexFromArrayViewport' by
-    ## 'DelayedArray::makeNindexFromArrayViewport' when loading 'SummarizedExperiment'
-
 ## Foreword
 
 This software is free and open-source software. If you use it, please
@@ -277,7 +274,7 @@ shown above and specifying that the data is comma-separated (with
     ## experimentData: use 'experimentData(object)'
     ## Annotation:  
     ## - - - Processing information - - -
-    ## Quantitation data loaded: Mon Dec 21 12:42:27 2026  using readMSnSet. 
+    ## Quantitation data loaded: Mon Dec 21 13:05:08 2026  using readMSnSet. 
     ##  MSnbase version: 2.41.3
 
 #### The `MSnSet` class
