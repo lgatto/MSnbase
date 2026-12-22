@@ -69,6 +69,14 @@ fl <- MsDataHub::X20171016_POOL_POS_3_105.134.mzML()
 data_prof <- readMSData(fl, mode = "onDisk", centroided. = FALSE)
 ```
 
+To speed-up processing time of this vignette we further restrict the data set to
+a retention time range from 160 to 195 seconds. All commands could however
+equally well be applied to the full data set instead.
+
+```{r rt-subset}
+data_prof <- filterRt(data_prof, c(160, 195))
+```
+
 We next extract the profile MS data for the [M+H]+ adduct of serine
 with the expected m/z of 106.049871. We thus filter the `data_prof`
 object using an m/z range containing the signal for the metabolite and

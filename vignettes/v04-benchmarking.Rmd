@@ -35,13 +35,12 @@ and in
 > Sebastian Gibb, Johannes Rainer. bioRxiv 2020.04.29.067868; doi:
 > https://doi.org/10.1101/2020.04.29.067868
 
-As a benchmarking dataset, we are going to use a subset of an TMT
-6-plex experiment acquired on an LTQ Orbitrap Velos, that is
-distributed with the `r Biocexptpkg("MsDataHub")` package
+As a benchmarking dataset, we are going to use a subset of LC-MS data file from
+a human serum pool samples recorded in profile mode.
 
 ```{r msdatahub}
 library("MsDataHub")
-f <- TMT_Erwinia_1uLSike_Top10HCD_isol2_45stepped_60min_01.20141210.mzML.gz()
+f <- X20171016_POOL_POS_1_105.134.mzML()
 ```
 
 We need to load the `r Biocpkg("MSnbase")` package and set the
@@ -62,7 +61,7 @@ an in-memory representation of the MS2-level raw data and measure the
 time needed for this operation.
 
 ```{r read1}
-system.time(inmem <- readMSData(f, msLevel. = 2,
+system.time(inmem <- readMSData(f, msLevel. = 1,
                                 mode = "inMemory",
                                 centroided. = TRUE))
 ```
@@ -71,9 +70,9 @@ Next, we use the `readMSData` function to generate an on-disk
 representation of the same data by setting `mode = "onDisk"`.
 
 ```{r read2}
-system.time(ondisk <- readMSData(f, msLevel. = 2,
-                                  mode = "onDisk",
-                                  centroided. = TRUE))
+system.time(ondisk <- readMSData(f, msLevel. = 1,
+                                 mode = "onDisk",
+                                 centroided. = TRUE))
 ```
 
 Creating the on-disk experiment is considerable faster and scales to
@@ -102,14 +101,14 @@ are not created and stored in memory; they are access on disk when
 needed, such as for example for plotting:
 
 ```{r plot0, eval=FALSE}
-plot(inmem[[200]], full = TRUE)
-plot(ondisk[[200]], full = TRUE)
+plot(inmem[[200]])
+plot(ondisk[[200]])
 ```
 
 ```{r plot1, echo=FALSE, fig.wide=TRUE, fig.cap = "Plotting in-memory and on-disk spectra"}
 suppressMessages(requireNamespace("gridExtra"))
-gridExtra::grid.arrange(plot(inmem[[200]],  full = TRUE),
-                        plot(ondisk[[200]], full = TRUE),
+gridExtra::grid.arrange(plot(inmem[[200]]),
+                        plot(ondisk[[200]]),
                         ncol = 2)
 ```
 
@@ -163,20 +162,6 @@ cleaning, ... are cleverly cached and only applied when the data is
 accessed, to minimise file access overhead. Finally, specific
 operations such as for example quantitation (see next section) are
 optimised for speed.
-
-## MS2 quantitation
-
-Below, we perform TMT 6-plex reporter ions quantitation on the first
-100 spectra and verify that the results are identical (ignoring
-feature names).
-
-```{r qnt, cache=TRUE}
-system.time(eim <- quantify(inmem[1:100], reporters = TMT6,
-                            method = "max"))
-system.time(eod <- quantify(ondisk[1:100], reporters = TMT6,
-                            method = "max"))
-all.equal(eim, eod, check.attributes = FALSE)
-```
 
 # Notable differences *on-disk* and *in-memory* implementations
 
