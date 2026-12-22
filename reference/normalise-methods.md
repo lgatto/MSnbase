@@ -111,6 +111,6 @@ msnset.nrm
 #> - - - Processing information - - -
 #> Data loaded: Wed May 11 18:54:39 2011 
 #> iTRAQ4 quantification by trapezoidation: Wed Apr  1 21:41:53 2015 
-#> Normalised (quantiles): Mon Dec 21 13:03:05 2026 
+#> Normalised (quantiles): Tue Dec 22 15:35:19 2026 
 #>  MSnbase version: 1.1.22 
 ```

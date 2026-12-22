@@ -198,7 +198,7 @@ msnset
 #> - - - Processing information - - -
 #> Data loaded: Wed May 11 18:54:39 2011 
 #> Updated from version 0.3.0 to 0.3.1 [Fri Jul  8 20:23:25 2016] 
-#> iTRAQ4 quantification by trapezoidation: Mon Dec 21 13:03:19 2026 
+#> iTRAQ4 quantification by trapezoidation: Tue Dec 22 15:35:31 2026 
 #>  MSnbase version: 1.1.22 
 
 ## specifying a custom parallel framework
@@ -235,11 +235,11 @@ fData(msexp)$DatabaseAccess
 si <- quantify(msexp, method = "SIn")
 processingData(si)
 #> - - - Processing information - - -
-#> Data loaded: Mon Dec 21 13:03:20 2026 
-#> Filtered 2 unidentified peptides out [Mon Dec 21 13:03:20 2026] 
-#> Quantitation by total ion current [Mon Dec 21 13:03:20 2026] 
-#> Combined 3 features into 3 using sum: Mon Dec 21 13:03:20 2026 
-#> Quantification by SIn [Mon Dec 21 13:03:20 2026] 
+#> Data loaded: Tue Dec 22 15:35:32 2026 
+#> Filtered 2 unidentified peptides out [Tue Dec 22 15:35:32 2026] 
+#> Quantitation by total ion current [Tue Dec 22 15:35:32 2026] 
+#> Combined 3 features into 3 using sum: Tue Dec 22 15:35:32 2026 
+#> Quantification by SIn [Tue Dec 22 15:35:32 2026] 
 #>  MSnbase version: 2.41.3 
 exprs(si)
 #>         dummyiTRAQ.mzXML
@@ -250,12 +250,12 @@ exprs(si)
 saf <- quantify(msexp, method = "NSAF")
 processingData(saf)
 #> - - - Processing information - - -
-#> Data loaded: Mon Dec 21 13:03:20 2026 
-#> Filtered 2 unidentified peptides out [Mon Dec 21 13:03:20 2026] 
-#> Filtered 0 unidentified peptides out [Mon Dec 21 13:03:20 2026] 
-#> Quantitation by count [Mon Dec 21 13:03:20 2026] 
-#> Combined 3 features into 3 using user-defined function: Mon Dec 21 13:03:20 2026 
-#> Quantification by NSAF [Mon Dec 21 13:03:20 2026] 
+#> Data loaded: Tue Dec 22 15:35:32 2026 
+#> Filtered 2 unidentified peptides out [Tue Dec 22 15:35:32 2026] 
+#> Filtered 0 unidentified peptides out [Tue Dec 22 15:35:32 2026] 
+#> Quantitation by count [Tue Dec 22 15:35:32 2026] 
+#> Combined 3 features into 3 using user-defined function: Tue Dec 22 15:35:32 2026 
+#> Quantification by NSAF [Tue Dec 22 15:35:32 2026] 
 #>  MSnbase version: 2.41.3 
 exprs(saf)
 #>         dummyiTRAQ.mzXML

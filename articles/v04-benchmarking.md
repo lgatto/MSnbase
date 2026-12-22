@@ -47,7 +47,7 @@ needed for this operation.
 `                                centroided. ``=`` ``TRUE``)``)`
 
     ##    user  system elapsed 
-    ##   4.817   0.094   4.928
+    ##   3.337   0.132   3.469
 
 Next, we use the `readMSData` function to generate an on-disk
 representation of the same data by setting `mode = "onDisk"`.
@@ -58,7 +58,7 @@ representation of the same data by setting `mode = "onDisk"`.
 `                                 centroided. ``=`` ``TRUE``)``)`
 
     ##    user  system elapsed 
-    ##  18.671   0.445  19.076
+    ##  16.532   0.328  16.853
 
 Creating the on-disk experiment is considerable faster and scales to
 much bigger, multi-file data, both in terms of object creation time, but
@@ -125,15 +125,15 @@ spectrum in-memory (i.e. pre-loaded and constructed) and on-disk
 
     ## Unit: microseconds
     ##             expr        min         lq        mean      median         uq
-    ##   spectra(inmem)    102.142    113.659    230.1753    276.3750    292.905
-    ##     inmem[[200]]     12.438     13.881     35.3335     33.8255     53.329
-    ##  spectra(ondisk) 255572.723 261944.671 278510.6217 272223.5460 292948.880
-    ##    ondisk[[200]] 426054.273 432516.354 441235.9018 441641.0305 446696.628
+    ##   spectra(inmem)     59.398     64.757    221.9970    236.4825    250.063
+    ##     inmem[[200]]      8.934      9.465     32.8581     33.5950     48.403
+    ##  spectra(ondisk) 183795.923 190737.989 204242.5327 198912.6290 215738.465
+    ##    ondisk[[200]] 276401.705 297545.023 307132.2853 310548.4730 316886.605
     ##         max neval
-    ##     302.709    10
-    ##      63.635    10
-    ##  311647.695    10
-    ##  460747.041    10
+    ##     612.093    10
+    ##      68.372    10
+    ##  233593.480    10
+    ##  327125.553    10
 
 While it takes order or magnitudes more time to access the data
 on-the-fly rather than a pre-generated spectrum, accessing all spectra
@@ -159,13 +159,13 @@ for on-disk data:
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``inmem``[``i``]``)`
 
     ##    user  system elapsed 
-    ##   0.062   0.000   0.063
+    ##   0.043   0.000   0.043
 
 \
 [`system.time`](https://rdrr.io/r/base/system.time.html)`(``ondisk``[``i``]``)`
 
     ##    user  system elapsed 
-    ##   0.747   0.019   0.767
+    ##   0.538   0.012   0.550
 
 Operations on the spectra data, such as peak picking, smoothing,
 cleaning, … are cleverly cached and only applied when the data is

@@ -664,7 +664,7 @@ Methods that process raw data, i.e. spectra should be implemented for
     ## [33] limma_4.1.5                 GenomicRanges_1.67.0       
     ## [35] jquerylib_0.1.4             iterators_1.0.14           
     ## [37] Seqinfo_1.5.0               bookdown_0.48              
-    ## [39] SummarizedExperiment_1.45.0 knitr_1.52                 
+    ## [39] SummarizedExperiment_1.45.1 knitr_1.52                 
     ## [41] IRanges_2.49.0              Matrix_1.7-8               
     ## [43] igraph_2.3.4                tidyselect_1.2.1           
     ## [45] abind_1.4-8                 yaml_2.3.12                
